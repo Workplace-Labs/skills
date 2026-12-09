@@ -101,4 +101,4 @@ Rules:
 
 ## Releasing
 
-Pushing a tag `v*` runs `.github/workflows/release.yml`, which builds `dist/*.zip` and attaches the files to a GitHub release. The `download_url` values in the catalog point at the latest release. The workflow ran successfully for `v0.2.0`. While the repository is private, those links return 404 to anyone not signed in with access.
+Pushing a tag `v*` runs `.github/workflows/release.yml`, which builds `dist/*.zip` and attaches the files to a GitHub release. The `download_url` values in the catalog point at the latest release. The workflow last ran for `v0.4.0`. Cut a new tag whenever a skill's version changes, or the download links serve the old version.

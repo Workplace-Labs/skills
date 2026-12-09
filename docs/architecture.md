@@ -101,7 +101,8 @@ Verified by running it:
 - The `skills` CLI lists exactly `wl-pip` and `my-meeting-partner` from this repository, with and without `--full-depth`, and ignores `blueprints/` and Pip's bundled copies.
 - Installing `wl-pip` with the CLI carries the bundled catalog, blueprints and library.
 - Build, staleness check, ZIP layout and research files (eight tests), and the same check in GitHub Actions.
-- The release workflow: tag `v0.2.0` produced `wl-pip.zip` and `wl-meeting-prep.zip` as release files. That release predates the Milo rename and still carries the old example skill.
+- The release workflow: tag `v0.4.0` produced `wl-pip.zip` and `my-meeting-partner.zip` as release files.
+- The public links, checked without signing in on 2026-12-09: both release downloads and the raw `catalog.json` return 200, and the `skills` CLI lists both skills from `Workplace-Labs/skills`.
 
 Verified in vendor documentation only: the platform capabilities in `skills/wl-pip/references/platforms.md`.
 
@@ -110,7 +111,6 @@ Tested by simulation only: twelve scenario runs in which a model played both Pip
 Not yet verified:
 
 - Pip running inside Claude, ChatGPT, Copilot or Gemini.
-- The public download links. The repository is private, so they return 404 until it is made public.
 - Whether Copilot accepts a ZIP with the skill folder at its top level.
 - Runtime fetch from any platform.
 
