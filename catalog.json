@@ -3,11 +3,6 @@
   "publisher": "Workplace Labs",
   "repository": "https://github.com/Workplace-Labs/skills",
   "catalog_url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/catalog.json",
-  "plugin": {
-    "name": "workplace-labs-toolkit",
-    "marketplace": "workplace-labs",
-    "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/workplace-labs-toolkit-plugin.zip"
-  },
   "skills": [
     {
       "id": "my-meeting-partner",
@@ -19,7 +14,6 @@
       "path": "skills/my-meeting-partner",
       "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/my-meeting-partner",
       "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/my-meeting-partner.zip",
-      "download_url_flat": "https://github.com/Workplace-Labs/skills/releases/latest/download/my-meeting-partner-flat.zip",
       "research": {
         "path": "skills/my-meeting-partner/RESEARCH.md",
         "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/skills/my-meeting-partner/RESEARCH.md",
@@ -38,7 +32,6 @@
       "path": "skills/wl-pip",
       "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/wl-pip",
       "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/wl-pip.zip",
-      "download_url_flat": "https://github.com/Workplace-Labs/skills/releases/latest/download/wl-pip-flat.zip",
       "research": {
         "path": "skills/wl-pip/RESEARCH.md",
         "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/skills/wl-pip/RESEARCH.md",

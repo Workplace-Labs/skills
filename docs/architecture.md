@@ -42,23 +42,6 @@ So Pip carries a generated copy and works with no network at all. Where fetching
 
 Pip also carries the other Workplace Labs skills (as `SKILL.source.md`). A scenario test showed that without them he could not review a skill, or offer it as a saved prompt, on a platform with no network and no skill support. If the library grows large, bundle a marked subset instead of everything.
 
-## Packaging for each platform
-
-Platforms disagree on how a skill arrives, so the build produces every form from the same source:
-
-| Platform | Form | Status |
-|---|---|---|
-| Coding agents (`skills` CLI) | The repository itself | Verified |
-| Claude Code plugins | `.claude-plugin/marketplace.json` | Passes `claude plugin validate`. Install not tried |
-| Claude apps | `<name>.zip`, skill folder inside | Per Claude's help center. Upload not tried |
-| Microsoft 365 Copilot | `<name>-flat.zip`, `SKILL.md` at the top | Per Microsoft's docs. Upload not tried |
-| ChatGPT | Workspace import of this repository as a marketplace, or `workplace-labs-toolkit-plugin.zip` | Per OpenAI's docs. Not tried |
-| Gemini | `SKILL.md`, a folder, or a zip with `SKILL.md` in its main folder | Per Google's docs. Not tried |
-
-The repository is one plugin: root `plugin.json` plus `skills/`. Its version follows Pip's. One plugin means a plugin install brings every skill. If the library grows past what one person wants, split it into one plugin per skill in the marketplace file.
-
-Known risks, unresolved: Claude's help center gives a 200 character limit for a skill description, while the open specification allows 1024 and Pip's is longer. An installer update replaces the whole skill folder, so edits to `## My preferences` are lost (tested with the `skills` CLI).
-
 ## Installing skills: two paths
 
 1. **Direct installation.** Where the assistant has internet and file access, Pip fetches the skill, reviews it, checks for overlap, asks for approval, and installs it. The person never sees GitHub or a ZIP.
@@ -130,6 +113,8 @@ Not yet verified:
 - Pip running inside Claude, ChatGPT, Copilot or Gemini.
 - Whether Copilot accepts a ZIP with the skill folder at its top level.
 - Runtime fetch from any platform.
+
+Deferred work is listed in [roadmap.md](roadmap.md).
 
 ## Deliberately not built
 

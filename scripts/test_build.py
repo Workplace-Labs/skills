@@ -187,24 +187,3 @@ def test_zip_puts_the_skill_folder_at_the_archive_root(tmp_path):
     assert "wl-pip/SKILL.md" in names
     assert "wl-pip/blueprints/first/BLUEPRINT.md" in names
     assert all(name.startswith("wl-pip/") for name in names)
-
-
-def test_plugin_files_and_all_three_zip_layouts(tmp_path):
-    root = make_library(tmp_path)
-
-    assert build.main(["--zip"], root) == 0
-
-    plugin = json.loads((root / "plugin.json").read_text())
-    market = json.loads((root / ".claude-plugin/marketplace.json").read_text())
-    assert plugin["name"] == market["plugins"][0]["name"] == build.PLUGIN_NAME
-    assert market["plugins"][0]["source"] == "./"
-    assert plugin["version"] == market["plugins"][0]["version"]
-
-    def names(zip_name):
-        with zipfile.ZipFile(root / "dist" / zip_name) as archive:
-            return set(archive.namelist())
-
-    assert "wl-thing/SKILL.md" in names("wl-thing.zip")
-    assert "SKILL.md" in names("wl-thing-flat.zip")
-    plugin_zip = names(f"{build.PLUGIN_NAME}-plugin.zip")
-    assert {"plugin.json", "skills/wl-thing/SKILL.md", "skills/wl-pip/SKILL.md"} <= plugin_zip

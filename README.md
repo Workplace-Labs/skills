@@ -12,7 +12,15 @@ He is a mentor, not a product catalog. Ask him to set up your assistant so it kn
 npx skills add Workplace-Labs/skills --skill wl-pip
 ```
 
-**If you use a chat app** (Claude, Gemini, Copilot, ChatGPT for work): download [wl-pip.zip](https://github.com/Workplace-Labs/skills/releases/latest/download/wl-pip.zip) and upload it in your assistant's Skills settings.
+**If you use a chat app** (Claude, ChatGPT, Gemini, Copilot):
+
+1. Download [wl-pip.zip](https://github.com/Workplace-Labs/skills/releases/latest/download/wl-pip.zip).
+2. Drop it into a chat with your assistant.
+3. Say: "This is Pip. Read it and help me get started."
+
+Pip takes it from there, including helping you save him so he is there next time.
+
+If your assistant cannot open the ZIP, unzip it and drop in the `wl-pip` folder, or only the `SKILL.md` file inside it. If you already know where your assistant's Skills settings are, you can upload the ZIP there instead.
 
 Then say: "Pip, help me get started."
 
@@ -23,14 +31,6 @@ Then say: "Pip, help me get started."
 | `skills/` | Installable skills in the [Agent Skills](https://agentskills.io) format. Pip is one of them. |
 | `blueprints/` | Guided sessions that Pip leads you through. They are never installed. |
 | `catalog.json` | The generated list of both. |
-
-Install as a plugin in Claude Code:
-
-```
-/plugin install workplace-labs-toolkit --marketplace Workplace-Labs/skills
-```
-
-ChatGPT workspace admins can import this repository as a plugin marketplace (Admin, Plugins, Add, Import marketplace).
 
 Have a skill that works well for you? See [CONTRIBUTING.md](CONTRIBUTING.md). Agent instructions are in [AGENTS.md](AGENTS.md). The design is in [docs/architecture.md](docs/architecture.md).
 

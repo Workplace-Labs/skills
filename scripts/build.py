@@ -41,10 +41,6 @@ RAW_BASE = "https://raw.githubusercontent.com/Workplace-Labs/skills/main"
 DOWNLOAD_URL = REPOSITORY + "/releases/latest/download/{name}.zip"
 
 PIP_SKILL = "wl-pip"
-FLAT_DOWNLOAD_URL = REPOSITORY + "/releases/latest/download/{name}-flat.zip"
-PLUGIN_NAME = "workplace-labs-toolkit"
-MARKETPLACE_NAME = "workplace-labs"
-PLUGIN_DESCRIPTION = "Pip, the personal AI toolkit mentor, and the Workplace Labs skills he helps people adopt."
 BUNDLED_SKILL_FILE = "SKILL.source.md"
 BUNDLE_FOLDERS = ("blueprints", "library")
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -154,7 +150,6 @@ def load_skills(root: Path, problems: list[str]) -> list[dict]:
                 "path": f"skills/{name}",
                 "source_url": f"{REPOSITORY}/tree/main/skills/{name}",
                 "download_url": DOWNLOAD_URL.format(name=name),
-                "download_url_flat": FLAT_DOWNLOAD_URL.format(name=name),
                 "research": load_research(folder, root, problems),
             }
         )
@@ -216,53 +211,8 @@ def build_catalog(root: Path) -> dict:
         "publisher": "Workplace Labs",
         "repository": REPOSITORY,
         "catalog_url": f"{RAW_BASE}/catalog.json",
-        "plugin": {
-            "name": PLUGIN_NAME,
-            "marketplace": MARKETPLACE_NAME,
-            "download_url": DOWNLOAD_URL.format(name=f"{PLUGIN_NAME}-plugin"),
-        },
         "skills": skills,
         "blueprints": blueprints,
-    }
-
-
-def to_json(data: dict) -> bytes:
-    return (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode()
-
-
-def plugin_version(catalog: dict) -> str:
-    """The plugin moves with Pip, whose version is bumped whenever anything in the library changes."""
-    return next((s["version"] for s in catalog["skills"] if s["id"] == PIP_SKILL), "0.0.0")
-
-
-def plugin_manifest(catalog: dict) -> dict:
-    """Root plugin.json: the whole repository is one portable plugin whose skills live in skills/."""
-    return {
-        "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-        "name": PLUGIN_NAME,
-        "version": plugin_version(catalog),
-        "description": PLUGIN_DESCRIPTION,
-        "author": {"name": catalog["publisher"], "url": "https://workplacelabs.io"},
-        "homepage": REPOSITORY,
-        "repository": REPOSITORY,
-        "license": "Apache-2.0",
-    }
-
-
-def marketplace_manifest(catalog: dict) -> dict:
-    """.claude-plugin/marketplace.json: read by Claude Code, the skills CLI and ChatGPT workspace import."""
-    return {
-        "name": MARKETPLACE_NAME,
-        "owner": {"name": catalog["publisher"], "url": "https://workplacelabs.io"},
-        "metadata": {"description": PLUGIN_DESCRIPTION, "version": plugin_version(catalog)},
-        "plugins": [
-            {
-                "name": PLUGIN_NAME,
-                "source": "./",
-                "description": PLUGIN_DESCRIPTION,
-                "version": plugin_version(catalog),
-            }
-        ],
     }
 
 
@@ -272,8 +222,6 @@ def generated_files(root: Path, catalog: dict) -> dict[Path, bytes]:
     files = {
         Path("catalog.json"): catalog_bytes,
         Path("skills") / PIP_SKILL / "catalog.json": catalog_bytes,
-        Path("plugin.json"): to_json(plugin_manifest(catalog)),
-        Path(".claude-plugin") / "marketplace.json": to_json(marketplace_manifest(catalog)),
     }
     pip = Path("skills") / PIP_SKILL
     for source in sorted((root / "blueprints").rglob("*")):
@@ -312,46 +260,29 @@ def write_files(root: Path, files: dict[Path, bytes]) -> None:
         target.write_bytes(data)
 
 
-def write_zip(target: Path, entries: list[tuple[str, bytes]]) -> Path:
-    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
-        for name, data in entries:
-            info = zipfile.ZipInfo(name, ZIP_TIMESTAMP)
-            info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = 0o644 << 16
-            archive.writestr(info, data)
-    return target
-
-
 def write_zips(root: Path, catalog: dict) -> list[Path]:
-    """Upload packages. Platforms disagree on layout, so each skill gets two:
-
-    <name>.zip        skill folder at the archive root (Claude)
-    <name>-flat.zip   SKILL.md at the archive root (Microsoft 365 Copilot)
-
-    plus <plugin>-plugin.zip: plugin.json and skills/ for ChatGPT plugin upload.
-    """
+    """One upload package per skill, with the skill folder at the archive root."""
     dist = root / "dist"
     dist.mkdir(exist_ok=True)
     written = []
-    plugin_entries = [("plugin.json", to_json(plugin_manifest(catalog)))]
     for skill in catalog["skills"]:
         folder = root / skill["path"]
-        files = [
-            (source.relative_to(folder).as_posix(), source.read_bytes())
-            for source in sorted(folder.rglob("*"))
-            if source.is_file() and source.name != ".DS_Store"
-        ]
-        written.append(write_zip(dist / f"{skill['id']}.zip", [(f"{skill['id']}/{n}", d) for n, d in files]))
-        written.append(write_zip(dist / f"{skill['id']}-flat.zip", files))
-        plugin_entries += [(f"skills/{skill['id']}/{n}", d) for n, d in files]
-    written.append(write_zip(dist / f"{PLUGIN_NAME}-plugin.zip", plugin_entries))
+        target = dist / f"{skill['id']}.zip"
+        with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
+            for source in sorted(folder.rglob("*")):
+                if source.is_file() and source.name != ".DS_Store":
+                    info = zipfile.ZipInfo(str(Path(skill["id"]) / source.relative_to(folder)), ZIP_TIMESTAMP)
+                    info.compress_type = zipfile.ZIP_DEFLATED
+                    info.external_attr = 0o644 << 16
+                    archive.writestr(info, source.read_bytes())
+        written.append(target)
     return written
 
 
 def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="fail if generated files are stale; write nothing")
-    parser.add_argument("--zip", action="store_true", help="also write the upload packages to dist/")
+    parser.add_argument("--zip", action="store_true", help="also write dist/<name>.zip for every skill")
     args = parser.parse_args(argv)
     root = root or Path(__file__).resolve().parent.parent
 
