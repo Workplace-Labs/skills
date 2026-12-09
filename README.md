@@ -24,7 +24,7 @@ Then say: "Pip, help me get started."
 | `blueprints/` | Guided sessions that Pip leads you through. They are never installed. |
 | `catalog.json` | The generated list of both. |
 
-Contributor and agent instructions are in [AGENTS.md](AGENTS.md). The design is in [docs/architecture.md](docs/architecture.md).
+Have a skill that works well for you? See [CONTRIBUTING.md](CONTRIBUTING.md). Agent instructions are in [AGENTS.md](AGENTS.md). The design is in [docs/architecture.md](docs/architecture.md).
 
 ## License
 

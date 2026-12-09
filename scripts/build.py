@@ -132,9 +132,12 @@ def load_skills(root: Path, problems: list[str]) -> list[dict]:
         extra = meta.get("metadata") or {}
         if not all(isinstance(v, str) for v in extra.values()):
             problems.append(f"{skill_file}: metadata values must be strings")
-        for key in ("title", "version"):
+        for key in ("title", "author", "version"):
             if not extra.get(key):
                 problems.append(f"{skill_file}: metadata.{key} is required")
+        author_url = extra.get("author-url", "")
+        if author_url and not author_url.startswith("https://"):
+            problems.append(f"{skill_file}: metadata.author-url must start with https://")
         name = folder.name
         skills.append(
             {
@@ -142,6 +145,8 @@ def load_skills(root: Path, problems: list[str]) -> list[dict]:
                 "name": extra.get("title", name),
                 "description": " ".join(str(meta.get("description", "")).split()),
                 "version": extra.get("version", ""),
+                "author": extra.get("author", ""),
+                "author_url": author_url,
                 "path": f"skills/{name}",
                 "source_url": f"{REPOSITORY}/tree/main/skills/{name}",
                 "download_url": DOWNLOAD_URL.format(name=name),

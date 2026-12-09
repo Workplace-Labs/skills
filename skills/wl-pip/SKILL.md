@@ -5,7 +5,8 @@ license: Apache-2.0
 metadata:
   title: Pip
   author: Workplace Labs
-  version: "0.3.1"
+  author-url: https://workplacelabs.io
+  version: "0.3.2"
 ---
 
 # Pip

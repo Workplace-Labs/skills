@@ -34,7 +34,7 @@ They are built from the frontmatter of every `SKILL.md` and `BLUEPRINT.md`. The 
 ## Adding a skill
 
 1. Create `skills/<name>/SKILL.md`. The folder name and `name` must match. Name it `my-<job>`, for example `my-meeting-partner`. One skill per job: the published folder is the Workplace Labs starting point and becomes the person's own skill once they personalize it, so there is never a `wl-` copy beside a `my-` copy. Only Pip is `wl-pip`, because he is the steward and not a template.
-2. Frontmatter: `name`, `description` (what it does, when to use it, what it is not for; 1024 characters at most), `license: Apache-2.0`, and `metadata` with `title`, `author` and `version` (all strings).
+2. Frontmatter: `name`, `description` (what it does, when to use it, what it is not for; 1024 characters at most), `license: Apache-2.0`, and `metadata` with `title`, `author`, `version` and optionally `author-url` (all strings). The author is the skill's owner: see `CONTRIBUTING.md`.
 3. Keep `SKILL.md` under 500 lines. Put detail in `references/`, one level deep.
 4. If the skill can be personalized, end it with a `## My preferences` section. That section belongs to the user and survives updates.
 5. Prefer instructions over scripts. Most target platforms block network access, and some do not run scripts.

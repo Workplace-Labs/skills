@@ -20,6 +20,8 @@ name: {name}
 description: Does a thing. Use when the thing is needed.
 metadata:
   title: A Thing
+  author: Dana Smith
+  author-url: https://example.com/dana
   version: "1.0.0"
 ---
 
@@ -96,6 +98,19 @@ evaluated: {evaluated}
 
 ## Validation
 """
+
+
+def test_author_credit_reaches_the_catalog_and_a_skill_without_one_is_rejected(tmp_path, capsys):
+    root = make_library(tmp_path)
+
+    assert build.main([], root) == 0
+    skill = json.loads((root / "catalog.json").read_text())["skills"][1]
+    assert (skill["author"], skill["author_url"]) == ("Dana Smith", "https://example.com/dana")
+
+    skill_file = root / "skills/wl-thing/SKILL.md"
+    skill_file.write_text(skill_file.read_text().replace("  author: Dana Smith\n", ""))
+    assert build.main([], root) == 1
+    assert "metadata.author is required" in capsys.readouterr().err
 
 
 def test_research_file_is_listed_in_the_catalog_and_carried_by_pip(tmp_path):

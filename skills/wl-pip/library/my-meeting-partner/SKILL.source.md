@@ -5,6 +5,7 @@ license: Apache-2.0
 metadata:
   title: Meeting Partner (Milo Mentor)
   author: Workplace Labs
+  author-url: https://workplacelabs.io
   version: "0.3.0"
 ---
 
