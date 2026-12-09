@@ -20,7 +20,7 @@ Updated: 2026-12-09
 - Last updated: 2026-12-09
 
 ## Skills
-- wl-meeting-prep 0.1.0, Workplace Labs, installed 2026-12-09, personalized, used for weekly 1:1s
+- wl-meeting-partner 0.1.0 (Milo), Workplace Labs, installed 2026-12-09, tuned, used for a weekly 1:1
 
 ## Blueprints
 - sidekick: done 2026-12-09

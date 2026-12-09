@@ -81,10 +81,10 @@ Covey's four-part definition was confirmed from a publisher description. The per
 
 Verified by running it:
 
-- The `skills` CLI lists exactly `wl-pip` and `wl-meeting-prep` from this repository, with and without `--full-depth`, and ignores `blueprints/` and Pip's bundled copies.
+- The `skills` CLI lists exactly `wl-pip` and `wl-meeting-partner` from this repository, with and without `--full-depth`, and ignores `blueprints/` and Pip's bundled copies.
 - Installing `wl-pip` with the CLI carries the bundled catalog, blueprints and library.
 - Build, staleness check and ZIP layout (six tests), and the same check in GitHub Actions.
-- The release workflow: tag `v0.2.0` produced `wl-pip.zip` and `wl-meeting-prep.zip` as release files.
+- The release workflow: tag `v0.2.0` produced `wl-pip.zip` and `wl-meeting-prep.zip` as release files. That release predates the Milo rename and still carries the old example skill.
 
 Verified in vendor documentation only: the platform capabilities in `skills/wl-pip/references/platforms.md`.
 

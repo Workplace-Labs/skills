@@ -5,13 +5,13 @@
   "catalog_url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/catalog.json",
   "skills": [
     {
-      "id": "wl-meeting-prep",
-      "name": "Meeting Prep",
-      "description": "Prepares a short, usable brief for an upcoming meeting, with the aim, the minimum context, the questions that matter and what to leave with. Use when the person asks to prepare for a meeting, a call, a 1:1 or an interview, or asks what they should cover with someone. Not for writing meeting notes or summaries after a meeting, and not for scheduling.",
+      "id": "wl-meeting-partner",
+      "name": "Milo, Meeting Partner",
+      "description": "Milo, a warm, practical meeting coach. Sharpens the goal of a meeting, trims the attendee list, drafts a decision-focused invite or micro-agenda, suggests an async update instead of a meeting when live time is wasted, and prepares a one-screen brief for a meeting the person is about to run or join. Use when the person asks for meeting prep, a call brief, help preparing for a meeting, a meeting agenda, a tighter invite, fewer attendees, or whether a meeting should happen at all. Not for writing notes or summaries from a transcript, not for scheduling or changing calendar events, and not for workshop run-of-shows.",
       "version": "0.1.0",
-      "path": "skills/wl-meeting-prep",
-      "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/wl-meeting-prep",
-      "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/wl-meeting-prep.zip"
+      "path": "skills/wl-meeting-partner",
+      "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/wl-meeting-partner",
+      "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/wl-meeting-partner.zip"
     },
     {
       "id": "wl-pip",
@@ -25,16 +25,16 @@
   ],
   "blueprints": [
     {
-      "id": "adopt-meeting-prep",
-      "name": "Make Meeting Prep a Habit",
-      "description": "Installs the Meeting Prep skill, tunes it to the person's recurring meetings, and uses it on a real upcoming meeting, so preparing takes two minutes instead of being skipped.",
-      "outcome": "The Meeting Prep skill installed, personalized, and used to prepare for one real meeting.",
+      "id": "adopt-meeting-partner",
+      "name": "Meet Milo, Your Meeting Partner",
+      "description": "Installs Milo, the meeting coach, and uses it on a real upcoming meeting so the person sharpens the goal, trims the room and walks in prepared. Use it when meetings keep running long or without a clear decision.",
+      "outcome": "Milo installed, tuned to the person's recurring meetings, and used to prepare for one real meeting, with a clear goal line and a brief they used.",
       "prerequisites": [],
       "installs": [
-        "wl-meeting-prep"
+        "wl-meeting-partner"
       ],
-      "path": "blueprints/adopt-meeting-prep/BLUEPRINT.md",
-      "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/adopt-meeting-prep/BLUEPRINT.md"
+      "path": "blueprints/adopt-meeting-partner/BLUEPRINT.md",
+      "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/adopt-meeting-partner/BLUEPRINT.md"
     },
     {
       "id": "create-a-skill",
