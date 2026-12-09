@@ -67,7 +67,7 @@ Use their words. Keep the steps few.
 
 For a skill, write a `SKILL.md` that follows the Agent Skills format:
 
-- `name`: lowercase letters, numbers and hyphens, the same as the folder name. Choose a specific name that will not collide with other skills. Do not start a personal skill's name with `wl-`, which marks skills published by Workplace Labs.
+- `name`: lowercase letters, numbers and hyphens, the same as the folder name. Name it `my-<job>`, for example `my-headcount-page`. Check that the name is not already taken by a skill they have. Do not use the `wl-` prefix, which is reserved for Pip.
 - `description`: what it does, when to use it, and when not to. The assistant chooses a skill by this line alone, so make it specific.
 - Body: the steps, the output format, the checks, and the points where the person decides. Keep it short. Move long examples into a `references/` file.
 - End with a `## My preferences` section for their personal details.

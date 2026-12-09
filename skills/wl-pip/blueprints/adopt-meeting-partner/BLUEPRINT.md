@@ -5,7 +5,7 @@ description: Installs Milo, the meeting coach, and uses it on a real upcoming me
 outcome: Milo installed, tuned to the person's recurring meetings, and used to prepare for one real meeting, with a clear goal line and a brief they used.
 prerequisites: []
 installs:
-  - wl-meeting-partner
+  - my-meeting-partner
 ---
 
 # Meet Milo, Your Meeting Partner
@@ -66,7 +66,7 @@ Mark the win: they walked into a meeting prepared, and the goal is written down.
 
 ## Outputs
 
-- `wl-meeting-partner` installed, with `## My preferences` filled in if they chose to tune it.
+- `my-meeting-partner` installed, with `## My preferences` filled in if they chose to tune it.
 - One real brief or goal line for the meeting they named.
 - A line in Pip's toolkit notes.
 

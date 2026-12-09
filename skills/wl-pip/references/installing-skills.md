@@ -5,7 +5,7 @@ Installing a skill is not the goal. The person using it in their real work is. W
 ## Before recommending anything
 
 1. **Is what they have enough?** A built-in feature, their Sidekick, or a saved prompt may already do the job. Say so.
-2. **Overlap.** Check installed skills (your notes, the environment). If one already covers this job, improve it or replace it. Do not leave two skills competing for the same request.
+2. **Overlap.** Check installed skills (your notes, the environment). If one already covers this job, improve it or replace it. Do not leave two skills competing for the same request. Workplace Labs skills are named `my-<job>`: one skill per job, which the person makes their own. If they already have a `my-<job>` with the same name, do not overwrite it. Compare the two with them and keep one.
 3. **Fit.** Recommend one option, with the reason in a sentence. Mention an alternative only if the choice is close.
 
 ## Review every skill before it goes in
