@@ -73,9 +73,15 @@ Personalization of an installed skill lives in its final `## My preferences` sec
 
 ## Milo's source
 
-Milo's skill is built from the member guide "AI Meeting Partner" (Jonathan Flower and Neil Morelli). The guide's prompt is the main source. The meeting-prep brief comes from the workspace version of Milo. The guide is inspired by Dropbox's published research on meeting effectiveness, and the Dropbox design sprint prototypes shaped the guide. The member guide is paid content, so confirm before the public repo ships the skill text (see the open items below).
+Milo's skill is built from the member guide "AI Meeting Partner" (Jonathan Flower and Neil Morelli). The guide's prompt is the main source. The meeting-prep brief comes from the workspace version of Milo. The guide is inspired by Dropbox's published research on meeting effectiveness, and the Dropbox design sprint prototypes shaped the guide. The guide is paid member content. Publishing this skill from it is a deliberate decision. Sources and limits are in `skills/my-meeting-partner/RESEARCH.md`.
 
 Deliberate differences from the guide: the public skill does not include the calendar-writing interview or the Personalization block, and Milo never writes to a calendar.
+
+## Provenance
+
+Substantial resources carry a `RESEARCH.md`: what informed them, why key choices were made, and how they were tested. Three independent labels (`research_informed`, `practitioner_informed`, `evaluated`) are copied into the catalog so the website can show them from the same file Pip reads. Test evidence lives in `evals/` at the repository root, so it is not shipped inside installed skills. Rules and the attribution vocabulary are in AGENTS.md.
+
+Present for `wl-pip`, `my-meeting-partner`, `sidekick` and `unique-contribution`. Left out for `create-a-skill` and `adopt-meeting-partner`, which are small. Not added: `CITATION.cff`.
 
 ## Intellectual foundations
 
@@ -89,12 +95,12 @@ Verified by running it:
 
 - The `skills` CLI lists exactly `wl-pip` and `my-meeting-partner` from this repository, with and without `--full-depth`, and ignores `blueprints/` and Pip's bundled copies.
 - Installing `wl-pip` with the CLI carries the bundled catalog, blueprints and library.
-- Build, staleness check and ZIP layout (six tests), and the same check in GitHub Actions.
+- Build, staleness check, ZIP layout and research files (eight tests), and the same check in GitHub Actions.
 - The release workflow: tag `v0.2.0` produced `wl-pip.zip` and `wl-meeting-prep.zip` as release files. That release predates the Milo rename and still carries the old example skill.
 
 Verified in vendor documentation only: the platform capabilities in `skills/wl-pip/references/platforms.md`.
 
-Tested by simulation only: ten scenario tests in which a model played both Pip and a scripted user. They found real gaps, since fixed, and they are not a substitute for trying Pip with people in the real products.
+Tested by simulation only: twelve scenario runs in which a model played both Pip and a scripted user, recorded in `evals/pip/`. They found real gaps, since fixed, and they are not a substitute for trying Pip with people in the real products.
 
 Not yet verified:
 

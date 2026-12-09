@@ -11,7 +11,7 @@ uv run scripts/build.py --zip      # also write dist/<skill>.zip upload packages
 uv run --with pyyaml --with pytest pytest scripts
 ```
 
-Run `uv run scripts/build.py` after any change under `skills/` or `blueprints/`, and commit the result.
+Run `uv run scripts/build.py` after any change under `skills/` or `blueprints/`, and commit the result. `evals/` holds test evidence and is not read by the build.
 
 ## Two kinds of resource
 
@@ -58,6 +58,37 @@ They are built from the frontmatter of every `SKILL.md` and `BLUEPRINT.md`. The 
 3. Required sections: `## Outcome`, `## When it fits`, `## Facilitation`, `## Done when`, `## Never`. Recommended: `## Look first`, `## Outputs`.
 4. Write it for Pip to follow in conversation: one question at a time, look before asking, do the work in the conversation instead of handing over prompts to paste.
 5. A blueprint needs a meaningful outcome the person can recognize. Installing something is not an outcome. Using it on real work is.
+
+## Where a resource comes from
+
+A substantial skill or blueprint carries a `RESEARCH.md` beside its `SKILL.md` or `BLUEPRINT.md`. Start from `docs/research-template.md`. Small resources do not need one. The build reads it into the catalog as `research`, and Pip carries it.
+
+Frontmatter has three labels. They are independent, and none implies another:
+
+| Label | True or set when |
+|---|---|
+| `research_informed` | It draws on published work named under `## Sources` |
+| `practitioner_informed` | Named people's professional experience shaped it |
+| `evaluated` | `none`, `simulated` or `piloted`. Describes testing of this resource, never of its sources. Evidence goes in `evals/` |
+
+Required sections: `## Sources` and `## Validation`. Add a design rationale table when choices trace to specific sources.
+
+Use these words for attribution, and no stronger word than the facts support:
+
+| Phrase | Means |
+|---|---|
+| Inspired by | We took an idea and built our own thing. No involvement from the author |
+| Informed by | Published findings shaped specific choices |
+| Adapted from | We reworked a specific source into this one |
+| Developed in collaboration with | They worked on this resource with us and agreed to be named |
+| Validated by | They tested this resource, and the result is written down |
+
+Rules:
+
+- Never invent a source, contributor, evaluation or endorsement. If you cannot confirm it, leave it out or say it is unconfirmed.
+- Do not write "research-backed", "evidence-based" or "proven". Say what informed it and how it was tested.
+- Cite only published material. Unpublished working material from sprints, workshops or client work is not cited, quoted or summarized, even when we took part.
+- Naming a person or organization as a source is not an endorsement. Say so under `## Independence`.
 
 ## Gotchas
 

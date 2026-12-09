@@ -84,6 +84,43 @@ def test_build_writes_catalog_and_pip_bundle(tmp_path):
     assert build.main(["--check"], root) == 0
 
 
+RESEARCH = """---
+research_informed: true
+practitioner_informed: false
+evaluated: {evaluated}
+---
+
+# Research
+
+## Sources
+
+## Validation
+"""
+
+
+def test_research_file_is_listed_in_the_catalog_and_carried_by_pip(tmp_path):
+    root = make_library(tmp_path)
+    (root / "skills/wl-thing/RESEARCH.md").write_text(RESEARCH.format(evaluated="simulated"))
+
+    assert build.main([], root) == 0
+
+    catalog = json.loads((root / "catalog.json").read_text())
+    research = catalog["skills"][1]["research"]
+    assert research["path"] == "skills/wl-thing/RESEARCH.md"
+    assert (research["research_informed"], research["practitioner_informed"]) == (True, False)
+    assert research["evaluated"] == "simulated"
+    assert catalog["skills"][0]["research"] is None
+    assert (root / "skills/wl-pip/library/wl-thing/RESEARCH.md").exists()
+
+
+def test_research_file_with_an_unknown_evaluated_value_is_rejected(tmp_path, capsys):
+    root = make_library(tmp_path)
+    (root / "blueprints/first/RESEARCH.md").write_text(RESEARCH.format(evaluated="proven"))
+
+    assert build.main([], root) == 1
+    assert "evaluated must be one of" in capsys.readouterr().err
+
+
 def test_check_fails_when_a_blueprint_changes_after_the_build(tmp_path):
     root = make_library(tmp_path)
     build.main([], root)

@@ -8,6 +8,7 @@
 Canonical sources (edit these):
     skills/<name>/SKILL.md          installable skills
     blueprints/<id>/BLUEPRINT.md    guided experiences Pip facilitates
+    <either>/RESEARCH.md            optional: what informed the resource and how it was checked
 
 Generated outputs (never edit by hand):
     catalog.json                    the one list of skills and blueprints
@@ -48,6 +49,8 @@ MAX_DESCRIPTION = 1024
 MAX_SKILL_LINES = 500
 BLUEPRINT_HEADINGS = ("## Outcome", "## When it fits", "## Facilitation", "## Done when", "## Never")
 ZIP_TIMESTAMP = (2026, 1, 1, 0, 0, 0)
+RESEARCH_HEADINGS = ("## Sources", "## Validation")
+EVALUATED_VALUES = ("none", "simulated", "piloted")
 
 
 class LibraryError(Exception):
@@ -82,6 +85,34 @@ def check_description(value: object, folder: Path, problems: list[str]) -> None:
         problems.append(f"{folder}: description is {len(value)} characters, limit is {MAX_DESCRIPTION}")
 
 
+def load_research(folder: Path, root: Path, problems: list[str]) -> dict | None:
+    """Catalog entry for a resource's RESEARCH.md, or None when it has none.
+
+    The three quality labels are independent. "evaluated" describes testing of
+    this resource itself, never the research it draws on.
+    """
+    research_file = folder / "RESEARCH.md"
+    if not research_file.exists():
+        return None
+    meta, body = read_frontmatter(research_file)
+    for key in ("research_informed", "practitioner_informed"):
+        if not isinstance(meta.get(key), bool):
+            problems.append(f"{research_file}: {key} must be true or false")
+    if meta.get("evaluated") not in EVALUATED_VALUES:
+        problems.append(f"{research_file}: evaluated must be one of {', '.join(EVALUATED_VALUES)}")
+    for heading in RESEARCH_HEADINGS:
+        if f"\n{heading}\n" not in body:
+            problems.append(f"{research_file}: missing section {heading!r}")
+    relative = research_file.relative_to(root).as_posix()
+    return {
+        "path": relative,
+        "url": f"{RAW_BASE}/{relative}",
+        "research_informed": meta.get("research_informed"),
+        "practitioner_informed": meta.get("practitioner_informed"),
+        "evaluated": meta.get("evaluated"),
+    }
+
+
 def load_skills(root: Path, problems: list[str]) -> list[dict]:
     skills = []
     for folder in sorted(p for p in (root / "skills").iterdir() if p.is_dir()):
@@ -114,6 +145,7 @@ def load_skills(root: Path, problems: list[str]) -> list[dict]:
                 "path": f"skills/{name}",
                 "source_url": f"{REPOSITORY}/tree/main/skills/{name}",
                 "download_url": DOWNLOAD_URL.format(name=name),
+                "research": load_research(folder, root, problems),
             }
         )
     return skills
@@ -152,6 +184,7 @@ def load_blueprints(root: Path, skill_ids: set[str], problems: list[str]) -> lis
                 "installs": list(installs),
                 "path": f"blueprints/{folder.name}/BLUEPRINT.md",
                 "url": f"{RAW_BASE}/blueprints/{folder.name}/BLUEPRINT.md",
+                "research": load_research(folder, root, problems),
             }
         )
     known = {b["id"] for b in blueprints}

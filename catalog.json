@@ -8,19 +8,33 @@
       "id": "my-meeting-partner",
       "name": "Meeting Partner (Milo Mentor)",
       "description": "Drafts decision-focused meeting invites, micro-agendas, attendee lists, and async alternatives, and prepares a short brief for a meeting already on the calendar. Use when scheduling a meeting, writing or tightening an invite, trimming attendees, deciding whether a meeting should be async, or preparing for a meeting. Not for writing notes from a transcript, not for creating or changing calendar events, and not for workshop run-of-shows.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "path": "skills/my-meeting-partner",
       "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/my-meeting-partner",
-      "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/my-meeting-partner.zip"
+      "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/my-meeting-partner.zip",
+      "research": {
+        "path": "skills/my-meeting-partner/RESEARCH.md",
+        "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/skills/my-meeting-partner/RESEARCH.md",
+        "research_informed": true,
+        "practitioner_informed": true,
+        "evaluated": "none"
+      }
     },
     {
       "id": "wl-pip",
       "name": "Pip",
       "description": "Pip is a personal AI toolkit mentor from Workplace Labs. He helps a person set up and personalize their AI assistant (their Sidekick), find, vet, install and adopt skills, create their own skills and reusable prompts, build small AI-powered tools, improve their AI fluency, and keep their toolkit small and working. Use when the person mentions Pip, wants to set up or personalize their AI, asks to find, review, install, create, fix or remove a skill or reusable prompt, asks what to improve next in how they work with AI, or wants to discover their unique contribution. Not for doing the everyday work itself, which belongs to the person's own assistant. Not related to Python's pip package installer.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "path": "skills/wl-pip",
       "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/wl-pip",
-      "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/wl-pip.zip"
+      "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/wl-pip.zip",
+      "research": {
+        "path": "skills/wl-pip/RESEARCH.md",
+        "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/skills/wl-pip/RESEARCH.md",
+        "research_informed": false,
+        "practitioner_informed": true,
+        "evaluated": "simulated"
+      }
     }
   ],
   "blueprints": [
@@ -34,7 +48,8 @@
         "my-meeting-partner"
       ],
       "path": "blueprints/adopt-meeting-partner/BLUEPRINT.md",
-      "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/adopt-meeting-partner/BLUEPRINT.md"
+      "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/adopt-meeting-partner/BLUEPRINT.md",
+      "research": null
     },
     {
       "id": "create-a-skill",
@@ -44,7 +59,8 @@
       "prerequisites": [],
       "installs": [],
       "path": "blueprints/create-a-skill/BLUEPRINT.md",
-      "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/create-a-skill/BLUEPRINT.md"
+      "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/create-a-skill/BLUEPRINT.md",
+      "research": null
     },
     {
       "id": "sidekick",
@@ -54,7 +70,14 @@
       "prerequisites": [],
       "installs": [],
       "path": "blueprints/sidekick/BLUEPRINT.md",
-      "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/sidekick/BLUEPRINT.md"
+      "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/sidekick/BLUEPRINT.md",
+      "research": {
+        "path": "blueprints/sidekick/RESEARCH.md",
+        "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/sidekick/RESEARCH.md",
+        "research_informed": false,
+        "practitioner_informed": true,
+        "evaluated": "simulated"
+      }
     },
     {
       "id": "unique-contribution",
@@ -66,7 +89,14 @@
       ],
       "installs": [],
       "path": "blueprints/unique-contribution/BLUEPRINT.md",
-      "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/unique-contribution/BLUEPRINT.md"
+      "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/unique-contribution/BLUEPRINT.md",
+      "research": {
+        "path": "blueprints/unique-contribution/RESEARCH.md",
+        "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/unique-contribution/RESEARCH.md",
+        "research_informed": true,
+        "practitioner_informed": true,
+        "evaluated": "simulated"
+      }
     }
   ]
 }
