@@ -4,7 +4,7 @@ What we chose to defer, and why. The rule for now: do what works for most people
 
 ## Now
 
-- One ZIP per skill. Download it and drop it into a chat, or upload it in the assistant's Skills settings.
+- One ZIP per skill, uploaded in the assistant's Skills settings. Fallback: drop the skill's `SKILL.md` into a chat.
 - `npx skills add` for assistants that can run commands.
 - Preferences live in each skill's `## My preferences` section. Pip carries them over when he updates a skill.
 
@@ -12,6 +12,7 @@ What we chose to defer, and why. The rule for now: do what works for most people
 
 | Item | Why it is deferred | What we already know |
 |---|---|---|
+| Findings from outside research (December 2026) | Kept for when we revisit packaging | A bare `SKILL.md` is the only upload format Claude, Gemini and Copilot all document. Packs that target several products ship several ZIPs. A ZIP dropped into a Gemini chat fails for some users. ChatGPT personal plans have no skill upload, and a Project is the usual workaround. Other packs keep personal context outside the skill. Nobody was found to have tested one package across all four products |
 | Try Pip in the real products | Needs hands-on time in Claude, ChatGPT, Copilot and Gemini | Nothing has been tried in a chat product. The drop-in-chat path is the first thing to check |
 | Pip's description length | Claude's help center gives a 200 character limit for a skill description. Pip's is about 700, within the open specification's 1024 | Unknown whether Claude's upload rejects it. Shorten it if so |
 | Preferences that survive updates | An update with the `skills` CLI replaces the whole skill folder, so edits inside it are lost. Tested | A file outside the skill folder survives. Chat products give a skill no lasting file of its own. One idea: a small personal skill the person owns, holding preferences for all their skills. A test kit exists and has not been run |

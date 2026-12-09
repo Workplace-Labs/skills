@@ -14,13 +14,11 @@ npx skills add Workplace-Labs/skills --skill wl-pip
 
 **If you use a chat app** (Claude, ChatGPT, Gemini, Copilot):
 
-1. Download [wl-pip.zip](https://github.com/Workplace-Labs/skills/releases/latest/download/wl-pip.zip).
-2. Drop it into a chat with your assistant.
-3. Say: "This is Pip. Read it and help me get started."
+1. Download [wl-pip.zip](https://github.com/Workplace-Labs/skills/releases/latest/download/wl-pip.zip). Do not unzip it.
+2. Open your assistant's Skills settings and upload it. In Claude, turn on code execution in Settings first.
+3. Turn the skill on.
 
-Pip takes it from there, including helping you save him so he is there next time.
-
-If your assistant cannot open the ZIP, unzip it and drop in the `wl-pip` folder, or only the `SKILL.md` file inside it. If you already know where your assistant's Skills settings are, you can upload the ZIP there instead.
+No Skills setting, or the upload fails? Unzip the file, drop `SKILL.md` from the `wl-pip` folder into a chat, and say "Add this skill for me." If your assistant cannot save it, Pip still works for that chat.
 
 Then say: "Pip, help me get started."
 

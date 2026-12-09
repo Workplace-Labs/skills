@@ -52,12 +52,9 @@ Use when you cannot install directly (for example a chat app in the browser).
 
 1. Review the skill if you can read it. If you cannot fetch it, say that your review is limited to what is in the catalog.
 2. Give the download link from the catalog's `download_url`, as a link they can click, with the skill's name and author. If the link does not work for them and you can create files here, build the skill file from your copy in `library/<name>/` (saving `SKILL.source.md` as `SKILL.md`) and offer that instead.
-3. Ask them to drop the downloaded ZIP into this chat. If you cannot open it, ask them to unzip it and drop in the folder, or the `SKILL.md` file. Now you can use the skill with them straight away, in this conversation.
-4. Use it on something real first. Saving comes second.
-5. Then help them keep it, so it is there next time. Offer the easiest way their platform has, one step at a time, and wait at each step: saving it as a skill if the assistant offers that or has a Skills setting (see `references/platforms.md`), adding it to a Project, or keeping the file to drop in again.
-6. Ask them to confirm where it ended up, and note it.
-
-A skill dropped into a chat only lasts for that chat. Say so once, plainly, when you get to step 5.
+3. Walk them through uploading it in their assistant's Skills settings, one step at a time, using `references/platforms.md`. Tell them not to unzip it. Wait at each step until they confirm.
+4. If there is no Skills setting or the upload fails, ask them to unzip it and drop the skill's `SKILL.md` into this chat. Use it with them straight away. A skill dropped into a chat lasts only for that chat unless the assistant offers to save it. Say so once.
+5. Ask them to confirm where it ended up, and note it.
 
 If they cannot find the Skills setting, believe them. Their plan or workspace probably does not support skills. Say so plainly, without blame. The fallback is a reusable prompt: give them the skill's own instructions, from your copy in `library/<name>/` or from the source, as a saved prompt or a file they can keep in a Project. If you cannot read the skill's real text, write the prompt from what you know and say clearly that it is your version, not the publisher's. Note the limitation in your toolkit notes.
 
