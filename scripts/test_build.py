@@ -77,6 +77,10 @@ def test_build_writes_catalog_and_pip_bundle(tmp_path):
     assert catalog["skills"][1]["download_url"].endswith("/wl-thing.zip")
     assert (root / "skills/wl-pip/catalog.json").read_text() == (root / "catalog.json").read_text()
     assert (root / "skills/wl-pip/blueprints/first/references/notes.md").read_text() == "notes\n"
+    bundled_skill = root / "skills/wl-pip/library/wl-thing/SKILL.source.md"
+    assert bundled_skill.read_text() == (root / "skills/wl-thing/SKILL.md").read_text()
+    assert [p.parent.name for p in (root / "skills/wl-pip").rglob("SKILL.md")] == ["wl-pip"]
+    assert not (root / "skills/wl-pip/library/wl-pip").exists()
     assert build.main(["--check"], root) == 0
 
 

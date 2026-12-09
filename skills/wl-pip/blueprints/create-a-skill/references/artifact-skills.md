@@ -17,6 +17,7 @@ The skill is still a `SKILL.md`. It tells the assistant what to ask for, how to 
 4. **Interactions.** Only what helps: a filter, a sort, a toggle. Each one should serve the question.
 5. **Look.** Plain and readable. The person's or organization's colors if they gave them. Works on a laptop screen and when printed.
 6. **Checks.** Totals match the input. Nothing invented. Any estimate is labeled as an estimate.
+7. **Rules that apply everywhere.** A rule such as "describe, do not judge" or "no recommendations" goes near the top of the skill, stated for the whole artifact. A rule tucked under one section tends to be applied to that section only. Test that it holds across the page.
 
 ## Rules for the artifact
 

@@ -40,6 +40,8 @@ Suggest something else when:
 
 Ask what they keep doing, or confirm the one you can already see. Get a real recent example: the actual input and what a good result looked like. Without a real example, stop and find one.
 
+Check what you know about what they want to get better at (their Sidekick's instructions may say). If this task sits in an area they are developing, say so once, as a question: do they want it done for them, or do they want to keep the part that builds the capability? If they want both speed and growth, propose one design: the skill handles the mechanical parts and coaches them through the part they are developing, with questions and feedback instead of a finished draft. Then follow their decision.
+
 ### 2. Choose the smallest form that works
 
 Recommend one and say why in a sentence:
@@ -74,11 +76,15 @@ Do not put confidential information, sensitive data about individuals, or any se
 
 ### 5. Test it clean
 
-Run it on the real example in a fresh context, without the conversation that produced it. Where you cannot start a clean conversation yourself, ask them to open a new one and try it. Compare with what good looked like. Fix the instruction that caused any miss, and test again.
+Run it on the real example in a fresh context, without the conversation that produced it. If you can start a clean context yourself, do the test for them. Where you cannot, ask them to open a new conversation, try it, and come back.
+
+If a fresh conversation can only find the skill once it is installed, ask permission to install the draft first, call it a draft in your notes, and then test.
+
+Compare with what good looked like. Fix the instruction that caused any miss, and test again.
 
 ### 6. Save it and use it
 
-With permission, install the skill by the path their environment allows (Pip's `references/installing-skills.md`), or save the prompt where they keep such things. Give them the phrase that calls it. Record it in your toolkit notes.
+With permission, install the skill by the path their environment allows (Pip's `references/installing-skills.md`), or save the prompt where they keep such things. Give them the phrase that calls it. Record it in your toolkit notes. Mark the win: they have made their first reusable piece of their own work.
 
 Tell them how to improve it: when a result disappoints, say what was wrong and you will adjust the skill together.
 

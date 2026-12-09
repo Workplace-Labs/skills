@@ -13,6 +13,8 @@ Generated outputs (never edit by hand):
     catalog.json                    the one list of skills and blueprints
     skills/wl-pip/catalog.json      the copy Pip carries when he cannot fetch
     skills/wl-pip/blueprints/       the blueprints Pip carries when he cannot fetch
+    skills/wl-pip/library/          the other skills Pip carries, with SKILL.md renamed
+                                    to SKILL.source.md so installers do not find them
     dist/<name>.zip                 upload packages (only with --zip)
 
 Usage:
@@ -38,6 +40,8 @@ RAW_BASE = "https://raw.githubusercontent.com/Workplace-Labs/skills/main"
 DOWNLOAD_URL = REPOSITORY + "/releases/latest/download/{name}.zip"
 
 PIP_SKILL = "wl-pip"
+BUNDLED_SKILL_FILE = "SKILL.source.md"
+BUNDLE_FOLDERS = ("blueprints", "library")
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MAX_NAME = 64
 MAX_DESCRIPTION = 1024
@@ -85,6 +89,9 @@ def load_skills(root: Path, problems: list[str]) -> list[dict]:
         if not skill_file.exists():
             problems.append(f"{folder}: no SKILL.md")
             continue
+        for nested in folder.rglob("SKILL.md"):
+            if nested != skill_file:
+                problems.append(f"{nested}: a skill folder may hold only one SKILL.md (installers would find a second skill)")
         meta, body = read_frontmatter(skill_file)
         check_id(meta.get("name"), folder, problems)
         check_description(meta.get("description"), folder, problems)
@@ -178,25 +185,37 @@ def generated_files(root: Path, catalog: dict) -> dict[Path, bytes]:
         Path("catalog.json"): catalog_bytes,
         Path("skills") / PIP_SKILL / "catalog.json": catalog_bytes,
     }
-    bundle = Path("skills") / PIP_SKILL / "blueprints"
+    pip = Path("skills") / PIP_SKILL
     for source in sorted((root / "blueprints").rglob("*")):
         if source.is_file() and source.name != ".DS_Store":
-            files[bundle / source.relative_to(root / "blueprints")] = source.read_bytes()
+            files[pip / "blueprints" / source.relative_to(root / "blueprints")] = source.read_bytes()
+    for skill in catalog["skills"]:
+        if skill["id"] == PIP_SKILL:
+            continue
+        folder = root / skill["path"]
+        for source in sorted(folder.rglob("*")):
+            if source.is_file() and source.name != ".DS_Store":
+                relative = source.relative_to(folder)
+                if relative == Path("SKILL.md"):
+                    relative = Path(BUNDLED_SKILL_FILE)
+                files[pip / "library" / skill["id"] / relative] = source.read_bytes()
     return files
 
 
 def stale_files(root: Path, files: dict[Path, bytes]) -> list[str]:
     stale = [str(p) for p, data in files.items() if not (root / p).exists() or (root / p).read_bytes() != data]
-    bundle = root / "skills" / PIP_SKILL / "blueprints"
-    if bundle.exists():
-        for existing in bundle.rglob("*"):
-            if existing.is_file() and existing.relative_to(root) not in files:
-                stale.append(f"{existing.relative_to(root)} (should not exist)")
+    for name in BUNDLE_FOLDERS:
+        bundle = root / "skills" / PIP_SKILL / name
+        if bundle.exists():
+            for existing in bundle.rglob("*"):
+                if existing.is_file() and existing.relative_to(root) not in files:
+                    stale.append(f"{existing.relative_to(root)} (should not exist)")
     return sorted(stale)
 
 
 def write_files(root: Path, files: dict[Path, bytes]) -> None:
-    shutil.rmtree(root / "skills" / PIP_SKILL / "blueprints", ignore_errors=True)
+    for name in BUNDLE_FOLDERS:
+        shutil.rmtree(root / "skills" / PIP_SKILL / name, ignore_errors=True)
     for relative, data in files.items():
         target = root / relative
         target.parent.mkdir(parents=True, exist_ok=True)

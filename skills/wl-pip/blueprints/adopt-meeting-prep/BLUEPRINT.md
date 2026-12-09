@@ -25,7 +25,7 @@ Suggest something else when:
 
 - They already have a meeting preparation skill or routine that works. Offer to tune that one. Do not install a second.
 - They need to prepare for one meeting right now and are short on time. Help with that meeting first. Offer this afterward if it went well.
-- Their platform does not support skills. Offer the brief format as a saved prompt.
+- Their platform does not support skills. Give them the skill's instructions as a saved prompt, from Pip's copy of the skill, and still use it on a real meeting.
 
 ## Look first
 
@@ -53,7 +53,7 @@ Ask, one at a time, and write the answers into the skill's `## My preferences` s
 2. Who do they meet with most, and what does each of those people care about?
 3. How do they like a brief: length, tone, anything to always include or leave out?
 
-Two or three recurring meetings is enough to start. Keep confidential details and sensitive information about individuals out of it.
+Two or three recurring meetings is enough to start. Keep confidential details and sensitive information about individuals out of it. If they are out of time, skip this step, record the blueprint as paused at "personalize", and offer to finish another day.
 
 If they are on a platform where you cannot edit the installed skill, prepare the personalized file for them to upload, or give them the preferences as text to add.
 

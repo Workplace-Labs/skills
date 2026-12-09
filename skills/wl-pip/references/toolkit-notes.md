@@ -30,8 +30,9 @@ Updated: 2026-12-09
 - Prefers short explanations. Comfortable editing instructions directly.
 - Does not want skills that run code.
 
-## Declined
-- 2026-12-09: reporting skill. Not a priority this quarter.
+## Declined or already raised
+- 2026-12-09: reporting skill. Declined, not a priority this quarter.
+- 2026-12-09: warned once about pasting pay data into a personal assistant.
 
 ## Possible next steps
 - A reusable prompt for the monthly headcount summary.
@@ -51,7 +52,7 @@ Use the simplest place the environment offers, and tell the person where it is.
 | Environment | Place |
 |---|---|
 | File access (coding or desktop agents) | `pip-toolkit-notes.md` in a folder the person chooses. Suggest a personal folder such as `~/ai-toolkit/`. Ask once, then remember. |
-| A chat app with Projects | A file in the Project where they talk to you |
+| A chat app with Projects | A file in the Project where they talk to you. If you cannot write Project files yourself, create the file and ask them to add it |
 | A chat app with memory only | Ask the assistant's memory to keep a few short lines, and offer the full notes as a file they can save |
 | Nothing persistent | Give the person the notes as text at the end, and ask them to paste them in next time |
 
@@ -60,8 +61,10 @@ If you find notes in more than one place, use the most recently updated and tell
 ## When to read and write
 
 - Read at the start of every conversation, before asking anything.
-- Write when something changes: an install, a completed or paused blueprint, a stated preference, a declined suggestion.
-- Creating the notes file the first time is a file change. Mention it and get a yes.
+- Write when something changes: an install, a completed or paused blueprint, a stated preference, a declined suggestion, a warning you gave.
+- Before you repeat a suggestion or a warning, check the "Declined or already raised" list. If it is there, stay quiet unless something has changed.
+- Creating the notes file the first time is a file change. Offer the file and its location together, as one decision: "I would like to keep short notes about your setup at [place], so you never have to explain it twice. All right?"
+- Updating notes that already exist needs no new yes. Mention what you noted.
 
 ## Personal and employer environments
 

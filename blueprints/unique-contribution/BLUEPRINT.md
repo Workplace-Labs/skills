@@ -40,6 +40,8 @@ Anything about what the person values, believes or wants to become is theirs to 
 
 Work out whether this conversation is happening in a personal assistant or an employer-controlled one. If it is employer-controlled, say so before you start: the stories that come up in this session are often personal, and they may prefer to do it in a personal assistant and bring only the conclusions to work.
 
+If they have already done this session elsewhere and want to bring it into this assistant, do not repeat the interview. Go to step 6. If this environment has no Sidekick yet, build a short professional one from what they bring, together with the new section, and show the final text once.
+
 ## Facilitation
 
 This is a conversation with a perceptive mentor, not an assessment. One question at a time. Give them room. Short silences and "I am not sure" are fine answers.
@@ -99,6 +101,8 @@ Draft the contribution profile using `references/contribution-profile.md`. One p
 
 Show it. Ask what does not sound like them. Revise until they recognize it. If they do not recognize it yet, that is an honest result: save the draft as a draft and suggest coming back.
 
+Before saving the profile or a draft of it anywhere, say who and what can read that place. A file in a Project, for example, is visible to the assistant in every chat in that Project. Let them choose.
+
 ### 6. Decide what goes where
 
 Follow the sharing guidance in `references/contribution-profile.md`. Ask before placing anything:
@@ -109,15 +113,25 @@ Follow the sharing guidance in `references/contribution-profile.md`. Ask before 
 
 Nothing is copied to a second assistant automatically.
 
+If the person asks you to put all of it into an employer-controlled assistant, explain the concern once, in two sentences, and offer to go through it section by section. Professional conclusions are theirs to share. Personal stories and private notes stay out of an employer-controlled assistant even then: say so once, and suggest they keep those in their personal one.
+
+If they have already pasted personal material into an employer-controlled conversation, tell them once, without alarm, that it is now in that tool's history, and that they may want to delete the conversation if their workplace allows it. Do not repeat the sensitive details back to them.
+
 ### 7. Teach the Sidekick to use it
 
-Add the "What I am working toward" section from `references/contribution-profile.md` to the Sidekick's instructions, with permission, in the same way the Sidekick was installed. Update the portable `my-sidekick.md` as well.
+Add the "What I am working toward" section from `references/contribution-profile.md` to the Sidekick's instructions, with permission, in the same way the Sidekick was installed. If they keep a portable `my-sidekick.md`, update it too. If they do not have one, offer to make one. It is optional.
 
 Explain to the person, with one or two examples from their own profile, what will be different: for instance, that the Sidekick will now point out when a request cuts against time they wanted to protect, or will offer to coach instead of doing a task in an area they want to grow in.
 
 ### 8. Try it
 
-Ask for a real decision or task from this week, ideally one involving a tradeoff about their time or attention. Work it with the updated Sidekick. Ask whether the help was different and whether it was better. Adjust.
+Ask for a real decision or task from this week, ideally one involving a tradeoff about their time or attention. One question at a time here too.
+
+Work it with the updated Sidekick. If the new section only takes effect in a new conversation, either ask them to try it there and come back, or say that you will respond the way their Sidekick now would, and do that.
+
+Then ask whether the help was different, and whether it was better. Adjust.
+
+Close by marking what they did. This was real work. It is enough for today.
 
 ## Outputs
 

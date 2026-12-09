@@ -27,6 +27,7 @@ Run `uv run scripts/build.py` after any change under `skills/` or `blueprints/`,
 - `catalog.json`
 - `skills/wl-pip/catalog.json`
 - `skills/wl-pip/blueprints/**`
+- `skills/wl-pip/library/**` (every other skill, with `SKILL.md` renamed to `SKILL.source.md` so installers do not find a second skill)
 
 They are built from the frontmatter of every `SKILL.md` and `BLUEPRINT.md`. The catalog is the only list of resources. Do not add a second list to the README, to Pip's instructions, or anywhere else. Pip's bundled copy exists because most chat apps block a skill from fetching files at runtime.
 
@@ -62,7 +63,8 @@ They are built from the frontmatter of every `SKILL.md` and `BLUEPRINT.md`. The 
 
 - Never put a file named `SKILL.md` anywhere under `blueprints/`. Installers find skills by that file name, and it would make the blueprint installable. The build fails if one exists.
 - Do not edit a blueprint under `skills/wl-pip/blueprints/`. Edit the original in `blueprints/` and rebuild.
-- When a skill's content changes, bump its `metadata.version`. When a blueprint changes, bump Pip's version, because the blueprint ships inside Pip.
+- When a skill's content changes, bump its `metadata.version`. When a blueprint or any other skill changes, bump Pip's version too, because Pip carries a copy.
+- A skill folder may contain exactly one file named `SKILL.md`, at its top level.
 - No client names, internal tools, personal details or secrets. This repository is public.
 - Writing style for anything a user reads: plain words, short sentences, no em dashes, no horizontal rules.
 

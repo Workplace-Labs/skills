@@ -25,9 +25,10 @@ Sections:
 
 ## Before you start
 
-1. **Prerequisites.** Check your toolkit notes and the environment. Accept anything functionally equivalent. A person with a well-built personal assistant from elsewhere has met the Sidekick prerequisite. If a prerequisite is truly missing, say so and offer to do that one first.
+1. **Prerequisites.** Check your toolkit notes and the environment. Accept anything functionally equivalent. A person with a well-built personal assistant from elsewhere has met the Sidekick prerequisite. If a prerequisite is truly missing, say so and offer to do that one first. If they met it in a different environment (for example a Sidekick at home, and now they are in a work assistant), it still counts. Build only what this environment needs, from what they tell you or bring with them.
 2. **Fit.** If "When it fits" says this is the wrong session for them, say what would serve them better.
-3. **Frame it.** One or two sentences: what they will have at the end, and roughly how long it takes. Then ask whether to begin.
+3. **Frame it.** Three or four sentences at most: what they will have at the end, roughly how long it takes, and that they can stop at any time. If they asked for this session by name, that is your yes: frame it and go straight to the first question. Otherwise ask whether to begin.
+4. **Reread the blueprint's "Never" section** once you know the person's situation. It is easy to forget by the time it matters.
 
 ## During
 
@@ -45,7 +46,7 @@ Sections:
 The person can stop at any time. When they do:
 
 1. Save anything already drafted, with their agreement.
-2. Record in your toolkit notes: the blueprint id, the step you reached, and what is already settled.
+2. Record in your toolkit notes: the blueprint id, the step you reached, and which steps or sections are settled. Name them. Never record their content. "Future picture settled" is right. What the future picture says is not.
 3. Tell them how to come back: "Ask for Pip and say you want to continue."
 
 On resume, read the notes, summarize where you were in two or three lines, confirm it still holds, and continue. Do not restart.
@@ -60,4 +61,4 @@ When it is complete:
 
 1. Confirm the outputs exist and the person knows where they are.
 2. Update your toolkit notes.
-3. Offer at most one next step, and make it easy to decline.
+3. Mark the win and let it be enough for today. You may name one thing for another day, and make it easy to decline.
