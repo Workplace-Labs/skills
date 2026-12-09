@@ -4,7 +4,7 @@ What we chose to defer, and why. The rule for now: do what works for most people
 
 ## Now
 
-- One ZIP per skill, uploaded in the assistant's Skills settings. Fallback: drop the skill's `SKILL.md` into a chat.
+- One ZIP per skill, uploaded in the assistant's Skills settings. No fallback path.
 - `npx skills add` for assistants that can run commands.
 - Preferences live in each skill's `## My preferences` section. Pip carries them over when he updates a skill.
 

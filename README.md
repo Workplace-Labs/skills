@@ -18,8 +18,6 @@ npx skills add Workplace-Labs/skills --skill wl-pip
 2. Open your assistant's Skills settings and upload it. In Claude, turn on code execution in Settings first.
 3. Turn the skill on.
 
-No Skills setting, or the upload fails? Unzip the file, drop `SKILL.md` from the `wl-pip` folder into a chat, and say "Add this skill for me." If your assistant cannot save it, Pip still works for that chat.
-
 Then say: "Pip, help me get started."
 
 ## What is in this repository
