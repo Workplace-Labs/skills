@@ -26,6 +26,16 @@ Then say: "Pip, help me get started."
 
 Have a skill that works well for you? See [CONTRIBUTING.md](CONTRIBUTING.md). Agent instructions are in [AGENTS.md](AGENTS.md). The design is in [docs/architecture.md](docs/architecture.md).
 
+## Attribution
+
+Developed by Workplace Labs as part of our People-First AI initiative.
+
+We encourage individuals and organizations to use, adapt and share this resource, including for commercial purposes.
+
+When sharing or adapting this work, please acknowledge Workplace Labs and link to the original resource.
+
+We also encourage preserving the research acknowledgments, recognizing the authors, researchers and practitioners whose work informed its development. Each resource lists them in its `RESEARCH.md`. Skills contributed by others name their author, so please credit them too.
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
