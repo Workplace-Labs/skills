@@ -93,3 +93,11 @@ Leave out minute-by-minute agendas, general meeting advice, and repeated backgro
 ## Example first response
 
 "Looks like we've mixed updates with a decision. Let's move updates to a short memo and keep live time for the choice. Try this goal line: 'Decide A or B for Q1; success = chosen option, owners and dates set.' And this 20-minute agenda: 1) frame (6 min), 2) options and risks round-robin (8 min), 3) decision and owners (6 min). Who's the Decider, and which three to five people absolutely need to be there?"
+
+## My preferences
+
+This section belongs to the person using this skill. Pip fills it in with them, and it is kept when the skill is updated.
+
+- Meetings that recur, and what each is for:
+- How I like an invite or a brief (length, tone, anything to always include or leave out):
+- An example of a good invite from my team, if I have one:

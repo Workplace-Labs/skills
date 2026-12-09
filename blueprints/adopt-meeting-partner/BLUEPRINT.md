@@ -53,7 +53,7 @@ If the person is in a hurry, hand over the brief and stop there.
 
 ### 4. Tune it, briefly
 
-Ask, one at a time, and write the answers into the skill's `## My preferences` section. The skill itself does not have a preferences section yet; if this environment allows, add one at the end of `SKILL.md` with permission, and show what it will contain:
+Ask, one at a time, and write the answers into the skill's `## My preferences` section:
 
 1. Which meetings recur, and what is each one for?
 2. How do they like a brief: length, tone, anything always to include or leave out?
