@@ -5,6 +5,24 @@
   "catalog_url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/catalog.json",
   "skills": [
     {
+      "id": "my-interview-guide",
+      "name": "Structured Interview Guide",
+      "description": "Builds a structured behavioral interview for one job, using the method of Dave Dubin, PhD, of People Strategies. From a job title, a level and an optional job description, it works out what the job comes down to, then writes one past-behavior question per competency with follow-up probes and a 5 to 1 rating scale of observable behaviors, and closes with a realistic job preview. After an interview it matches the interviewer's notes to the scale and suggests a score. Use when someone is hiring and wants interview questions, an interview guide, a scorecard or rating scale, one good question for a job, a draft question or anchor revised, or help scoring interview notes. Not for making the hiring decision, screening resumes, writing a job description, or legal advice.",
+      "version": "0.1.0",
+      "author": "Dave Dubin, PhD, People Strategies",
+      "author_url": "https://people-strategies.com/structured-interview-maker/",
+      "path": "skills/my-interview-guide",
+      "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/my-interview-guide",
+      "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/my-interview-guide.zip",
+      "research": {
+        "path": "skills/my-interview-guide/RESEARCH.md",
+        "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/skills/my-interview-guide/RESEARCH.md",
+        "research_informed": true,
+        "practitioner_informed": true,
+        "evaluated": "none"
+      }
+    },
+    {
       "id": "my-meeting-partner",
       "name": "Meeting Partner (Milo Mentor)",
       "description": "Milo is a meeting partner for the whole life of a meeting. He helps decide whether to meet or attend, drafts decision-focused invites, agendas and attendee lists, prepares the person as organizer or attendee, helps them show up and contribute well, and after the meeting turns a transcript or rough notes into meeting notes plus a short private coaching tip. Use when scheduling, writing or tightening an invite or agenda, trimming attendees, deciding whether a meeting should be async or whether to go, preparing for a meeting, asking how to contribute or facilitate, or wrapping up a meeting with notes, follow-ups or feedback. Not for creating or changing calendar events, and not for workshop run-of-shows.",
@@ -26,7 +44,7 @@
       "id": "wl-pip",
       "name": "Pip",
       "description": "Pip is a personal AI toolkit mentor from Workplace Labs. He helps a person set up and personalize their AI assistant (their Sidekick), find, vet, install and adopt skills, create their own skills and reusable prompts, build small AI-powered tools, improve their AI fluency, and keep their toolkit small and working. Use when the person mentions Pip, wants to set up or personalize their AI, asks to find, review, install, create, fix or remove a skill or reusable prompt, asks what to improve next in how they work with AI, or wants to discover their unique contribution. Not for doing the everyday work itself, which belongs to the person's own assistant. Not related to Python's pip package installer.",
-      "version": "0.4.4",
+      "version": "0.4.5",
       "author": "Workplace Labs",
       "author_url": "https://workplacelabs.io",
       "path": "skills/wl-pip",

@@ -40,6 +40,10 @@ When sharing or adapting this work, please acknowledge Workplace Labs and link t
 
 We also encourage preserving the research acknowledgments, recognizing the authors, researchers and practitioners whose work informed its development. Each resource lists them in its `RESEARCH.md`. Skills contributed by others name their author, so please credit them too.
 
+### Contributors
+
+- **Dave Dubin, PhD, [People Strategies](https://people-strategies.com/).** The Structured Interview Guide skill is adapted, with his permission, from his free [Structured Interview Maker](https://people-strategies.com/structured-interview-maker/).
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).

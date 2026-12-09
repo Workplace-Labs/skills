@@ -86,7 +86,7 @@ Decisions:
 
 Substantial resources carry a `RESEARCH.md`: what informed them, why key choices were made, and how they were tested. Three independent labels (`research_informed`, `practitioner_informed`, `evaluated`) are copied into the catalog so the website can show them from the same file Pip reads. Test evidence lives in `evals/` at the repository root, so it is not shipped inside installed skills. Rules and the attribution vocabulary are in AGENTS.md.
 
-Present for `wl-pip`, `my-meeting-partner`, `sidekick`, `unique-contribution` and `job-description-assistant`. Left out for `create-a-skill` and `adopt-meeting-partner`, which are small. Not added: `CITATION.cff`.
+Present for `wl-pip`, `my-meeting-partner`, `my-interview-guide`, `sidekick`, `unique-contribution` and `job-description-assistant`. Left out for `create-a-skill` and `adopt-meeting-partner`, which are small. Not added: `CITATION.cff`.
 
 ## Intellectual foundations
 
