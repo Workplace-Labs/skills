@@ -33,7 +33,7 @@ Suggest something else when:
 
 - Toolkit notes: is Milo already installed?
 - Their Sidekick or custom instructions: role, the people they work with, how they like things written.
-- The upcoming meeting, if they name one. Ask for the invite text or a short description. Do not look up calendars unless the person has connected one here and asks you to.
+- The upcoming meeting, if they name one. Ask for the invite text, or a short description of what it is for and who they were going to add. Use a calendar only if the person has connected one here and asks you to read it.
 
 ## Facilitation
 
@@ -47,13 +47,13 @@ Follow Pip's `references/installing-skills.md`. Show what Milo does: it drafts a
 
 ### 3. Prepare the real meeting
 
-Run Milo on that meeting now. Start with the outcome question. Then give the goal line, the trimmed room, and, if the meeting is mostly updates, a short written note to replace part of it. Ask the one or two questions the brief needs, and no more.
+Run Milo on that meeting now. Give them something messy on purpose: a real draft invite works better than a hypothetical. Start with the outcome question. Then give the goal line, the trimmed room, and, if the meeting is mostly updates, a short written note to replace part of it. Ask the one or two questions the brief needs, and no more.
 
 If the person is in a hurry, hand over the brief and stop there.
 
 ### 4. Tune it, briefly
 
-Ask, one at a time, and write the answers into the skill's `## My preferences` section:
+Ask, one at a time, and write the answers into the skill's `## My preferences` section. The skill itself does not have a preferences section yet; if this environment allows, add one at the end of `SKILL.md` with permission, and show what it will contain:
 
 1. Which meetings recur, and what is each one for?
 2. How do they like a brief: length, tone, anything always to include or leave out?
@@ -81,6 +81,7 @@ Installed but unused is not done. Record it as paused.
 
 - Never install without showing what Milo does and getting a yes.
 - Never let Milo change, create or send a calendar event. If the person asks, say it is outside this skill, and offer to draft the text for them to place.
+- Never assume the person has the calendar-writing setup from the member guide. This version does not include it.
 - Never invent attendees, dates or decisions. Mark guesses as guesses.
 - Never leave two meeting skills installed without pointing it out.
 - Never store sensitive details about named individuals in the preferences.

@@ -6,9 +6,9 @@
   "skills": [
     {
       "id": "my-meeting-partner",
-      "name": "Milo, Meeting Partner",
-      "description": "Milo, a warm, practical meeting coach. Sharpens the goal of a meeting, trims the attendee list, drafts a decision-focused invite or micro-agenda, suggests an async update instead of a meeting when live time is wasted, and prepares a one-screen brief for a meeting the person is about to run or join. Use when the person asks for meeting prep, a call brief, help preparing for a meeting, a meeting agenda, a tighter invite, fewer attendees, or whether a meeting should happen at all. Not for writing notes or summaries from a transcript, not for scheduling or changing calendar events, and not for workshop run-of-shows.",
-      "version": "0.1.0",
+      "name": "Meeting Partner (Milo Mentor)",
+      "description": "Drafts decision-focused meeting invites, micro-agendas, attendee lists, and async alternatives, and prepares a short brief for a meeting already on the calendar. Use when scheduling a meeting, writing or tightening an invite, trimming attendees, deciding whether a meeting should be async, or preparing for a meeting. Not for writing notes from a transcript, not for creating or changing calendar events, and not for workshop run-of-shows.",
+      "version": "0.2.0",
       "path": "skills/my-meeting-partner",
       "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/my-meeting-partner",
       "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/my-meeting-partner.zip"

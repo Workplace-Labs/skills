@@ -71,6 +71,12 @@ Personalization of an installed skill lives in its final `## My preferences` sec
 - **Fluency.** The five Workplace Labs levels tune how much Pip explains. They are inferred, never tested.
 - **Permission.** Before installs, setting changes, new files, and placing personal information anywhere new.
 
+## Milo's source
+
+Milo's skill is built from the member guide "AI Meeting Partner" (Jonathan Flower and Neil Morelli). The guide's prompt is the main source. The meeting-prep brief comes from the workspace version of Milo. The guide is inspired by Dropbox's published research on meeting effectiveness, and the Dropbox design sprint prototypes shaped the guide. The member guide is paid content, so confirm before the public repo ships the skill text (see the open items below).
+
+Deliberate differences from the guide: the public skill does not include the calendar-writing interview or the Personalization block, and Milo never writes to a calendar.
+
 ## Intellectual foundations
 
 `unique-contribution` is a Workplace Labs synthesis inspired by Stephen R. Covey (talent, passion, need and conscience; the contribution statement), Todd Henry (identity, vision and mastery; development as a cycle; stability and challenge) and Daniel Miessler's TELOS (short, persistent, plain-text context). The three are kept distinct in `blueprints/unique-contribution/references/foundations.md`. We use "unique contribution", not "voice", in files and instructions.
