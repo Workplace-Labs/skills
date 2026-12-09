@@ -1,0 +1,133 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["pyyaml>=6", "pytest>=9"]
+# ///
+"""End-to-end checks for build.py against a small throwaway library.
+
+Run: uv run --with pyyaml --with pytest pytest scripts
+"""
+
+from __future__ import annotations
+
+import json
+import zipfile
+from pathlib import Path
+
+import build
+
+SKILL = """---
+name: {name}
+description: Does a thing. Use when the thing is needed.
+metadata:
+  title: A Thing
+  version: "1.0.0"
+---
+
+# A thing
+"""
+
+BLUEPRINT = """---
+id: {id}
+name: Do The Thing
+description: Guides the person through the thing.
+outcome: The thing is done.
+prerequisites: {prerequisites}
+installs: {installs}
+---
+
+# Do the thing
+
+## Outcome
+
+## When it fits
+
+## Facilitation
+
+## Done when
+
+## Never
+"""
+
+
+def make_library(root: Path) -> Path:
+    for name in ("wl-pip", "wl-thing"):
+        (root / "skills" / name).mkdir(parents=True)
+        (root / "skills" / name / "SKILL.md").write_text(SKILL.format(name=name))
+    (root / "blueprints" / "first" / "references").mkdir(parents=True)
+    (root / "blueprints" / "first" / "BLUEPRINT.md").write_text(
+        BLUEPRINT.format(id="first", prerequisites="[]", installs="[wl-thing]")
+    )
+    (root / "blueprints" / "first" / "references" / "notes.md").write_text("notes\n")
+    (root / "blueprints" / "second").mkdir()
+    (root / "blueprints" / "second" / "BLUEPRINT.md").write_text(
+        BLUEPRINT.format(id="second", prerequisites="[first]", installs="[]")
+    )
+    return root
+
+
+def test_build_writes_catalog_and_pip_bundle(tmp_path):
+    root = make_library(tmp_path)
+
+    assert build.main([], root) == 0
+
+    catalog = json.loads((root / "catalog.json").read_text())
+    assert [s["id"] for s in catalog["skills"]] == ["wl-pip", "wl-thing"]
+    assert [b["id"] for b in catalog["blueprints"]] == ["first", "second"]
+    assert catalog["blueprints"][1]["prerequisites"] == ["first"]
+    assert catalog["skills"][1]["download_url"].endswith("/wl-thing.zip")
+    assert (root / "skills/wl-pip/catalog.json").read_text() == (root / "catalog.json").read_text()
+    assert (root / "skills/wl-pip/blueprints/first/references/notes.md").read_text() == "notes\n"
+    assert build.main(["--check"], root) == 0
+
+
+def test_check_fails_when_a_blueprint_changes_after_the_build(tmp_path):
+    root = make_library(tmp_path)
+    build.main([], root)
+
+    with (root / "blueprints/first/BLUEPRINT.md").open("a") as handle:
+        handle.write("\nA new line.\n")
+
+    assert build.main(["--check"], root) == 1
+
+
+def test_check_fails_when_a_removed_blueprint_is_still_bundled(tmp_path):
+    root = make_library(tmp_path)
+    build.main([], root)
+
+    (root / "blueprints/second/BLUEPRINT.md").unlink()
+    (root / "blueprints/second").rmdir()
+
+    assert build.main(["--check"], root) == 1
+
+
+def test_a_skill_file_inside_blueprints_is_rejected(tmp_path, capsys):
+    root = make_library(tmp_path)
+    (root / "blueprints/first/SKILL.md").write_text(SKILL.format(name="first"))
+
+    assert build.main([], root) == 1
+    assert "must never contain SKILL.md" in capsys.readouterr().err
+
+
+def test_unknown_prerequisite_and_mismatched_name_are_rejected(tmp_path, capsys):
+    root = make_library(tmp_path)
+    (root / "blueprints/second/BLUEPRINT.md").write_text(
+        BLUEPRINT.format(id="second", prerequisites="[missing]", installs="[]")
+    )
+    (root / "skills/wl-thing/SKILL.md").write_text(SKILL.format(name="other-name"))
+
+    assert build.main([], root) == 1
+    errors = capsys.readouterr().err
+    assert "prerequisite 'missing' is not a blueprint" in errors
+    assert "must match the folder name" in errors
+
+
+def test_zip_puts_the_skill_folder_at_the_archive_root(tmp_path):
+    root = make_library(tmp_path)
+
+    assert build.main(["--zip"], root) == 0
+
+    with zipfile.ZipFile(root / "dist/wl-pip.zip") as archive:
+        names = archive.namelist()
+    assert "wl-pip/SKILL.md" in names
+    assert "wl-pip/blueprints/first/BLUEPRINT.md" in names
+    assert all(name.startswith("wl-pip/") for name in names)

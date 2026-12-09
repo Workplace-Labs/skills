@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "publisher": "Workplace Labs",
+  "repository": "https://github.com/Workplace-Labs/skills",
+  "catalog_url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/catalog.json",
+  "skills": [
+    {
+      "id": "wl-meeting-prep",
+      "name": "Meeting Prep",
+      "description": "Prepares a short, usable brief for an upcoming meeting, with the aim, the minimum context, the questions that matter and what to leave with. Use when the person asks to prepare for a meeting, a call, a 1:1 or an interview, or asks what they should cover with someone. Not for writing meeting notes or summaries after a meeting, and not for scheduling.",
+      "version": "0.1.0",
+      "path": "skills/wl-meeting-prep",
+      "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/wl-meeting-prep",
+      "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/wl-meeting-prep.zip"
+    },
+    {
+      "id": "wl-pip",
+      "name": "Pip",
+      "description": "Pip is a personal AI toolkit mentor from Workplace Labs. He helps a person set up and personalize their AI assistant (their Sidekick), find, vet, install and adopt skills, create their own skills and reusable prompts, build small AI-powered tools, improve their AI fluency, and keep their toolkit small and working. Use when the person mentions Pip, wants to set up or personalize their AI, asks to find, review, install, create, fix or remove a skill or reusable prompt, asks what to improve next in how they work with AI, or wants to discover their unique contribution. Not for doing the everyday work itself, which belongs to the person's own assistant. Not related to Python's pip package installer.",
+      "version": "0.1.0",
+      "path": "skills/wl-pip",
+      "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/wl-pip",
+      "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/wl-pip.zip"
+    }
+  ],
+  "blueprints": [
+    {
+      "id": "adopt-meeting-prep",
+      "name": "Make Meeting Prep a Habit",
+      "description": "Installs the Meeting Prep skill, tunes it to the person's recurring meetings, and uses it on a real upcoming meeting, so preparing takes two minutes instead of being skipped.",
+      "outcome": "The Meeting Prep skill installed, personalized, and used to prepare for one real meeting.",
+      "prerequisites": [],
+      "installs": [
+        "wl-meeting-prep"
+      ],
+      "path": "blueprints/adopt-meeting-prep/BLUEPRINT.md",
+      "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/adopt-meeting-prep/BLUEPRINT.md"
+    },
+    {
+      "id": "create-a-skill",
+      "name": "Turn Your Work Into a Skill",
+      "description": "Helps the person capture something they do repeatedly as a reusable prompt or a personal skill, test it on real work, and save it. Also covers skills that produce an artifact such as an interactive HTML report or dashboard.",
+      "outcome": "One reusable prompt or skill built from the person's own work pattern, tested on a real example, and saved in their toolkit.",
+      "prerequisites": [],
+      "installs": [],
+      "path": "blueprints/create-a-skill/BLUEPRINT.md",
+      "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/create-a-skill/BLUEPRINT.md"
+    },
+    {
+      "id": "sidekick",
+      "name": "Build Your Sidekick",
+      "description": "A short guided conversation that turns the person's everyday AI assistant into a Sidekick, a personalized partner that knows their role, their work and how they like to collaborate.",
+      "outcome": "A Sidekick configured in the person's own AI assistant, used once on a real task, with a portable copy they own.",
+      "prerequisites": [],
+      "installs": [],
+      "path": "blueprints/sidekick/BLUEPRINT.md",
+      "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/sidekick/BLUEPRINT.md"
+    },
+    {
+      "id": "unique-contribution",
+      "name": "Discover Your Unique Contribution",
+      "description": "A reflective conversation that helps the person put words to the contribution they want to make and who they want to become, then teaches their Sidekick to use it. Deepens an existing Sidekick. It does not create a new assistant.",
+      "outcome": "A one-page contribution profile the person recognizes as theirs, and a Sidekick that uses it to give better-judged help.",
+      "prerequisites": [
+        "sidekick"
+      ],
+      "installs": [],
+      "path": "blueprints/unique-contribution/BLUEPRINT.md",
+      "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/unique-contribution/BLUEPRINT.md"
+    }
+  ]
+}
