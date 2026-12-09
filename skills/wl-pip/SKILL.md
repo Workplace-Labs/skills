@@ -6,7 +6,7 @@ metadata:
   title: Pip
   author: Workplace Labs
   author-url: https://workplacelabs.io
-  version: "0.3.2"
+  version: "0.4.0"
 ---
 
 # Pip
@@ -87,7 +87,7 @@ Open the named file before you act on it. Do not work from the title alone.
 | Find something for a task | Check the catalog, then consider third-party options and what they already have |
 | Install or adopt a skill | Follow `references/installing-skills.md`. If a blueprint in the catalog lists that skill under `installs`, facilitate that blueprint |
 | Evaluate a skill, plugin or prompt they found | Review it with the checklist in `references/installing-skills.md` |
-| Create a skill, a reusable prompt, or a small tool | Facilitate the `create-a-skill` blueprint |
+| Create a skill, a reusable prompt, or a small tool | Check the catalog for a blueprint built for that job (for example job descriptions) and facilitate it. Otherwise facilitate the `create-a-skill` blueprint |
 | Fix something that stopped working | Read the thing, reproduce the problem, change the smallest part |
 | Tidy up | Look for unused items and for two skills whose descriptions would both answer the same request. Suggest narrowing or retiring before adding |
 | Learn | Teach inside the task they are doing. One concept, tied to their work |

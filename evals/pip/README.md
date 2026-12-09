@@ -26,6 +26,7 @@ Limits: one model wrote both sides, tool results were invented to match the desc
 | 12 | Retest | Claude Code | Question triage and restraint after they were added |
 | 13 | Milo, attendee | Plain chat app | `my-meeting-partner` 0.3.0 alone: decide, prepare and wrap up for someone who attends |
 | 14 | Milo through Pip | Claude Code | `adopt-meeting-partner` on a recurring meeting, then a wrap up in a new conversation |
+| 15 | Job description assistant | ChatGPT Project | `job-description-assistant` end to end, with pushback on a degree requirement and a request for legal wording |
 
 ## What the runs changed
 
@@ -37,6 +38,7 @@ Limits: one model wrote both sides, tool results were invented to match the desc
 - An offer counts as a step, so Pip does not close every reply with another suggestion.
 - Scenario 08 showed Pip could not review or hand over a skill he had no copy of. He now carries the library.
 - Runs 13 and 14 changed Milo: missing owners, dates and deciders are marked, never filled in; a reason to attend is accepted without arguing; questions about a colleague are turned back to the person; the coaching preference is saved by Milo.
+- Run 15 changed `job-description-assistant`: framework files are handed over as exact copies, the person builds a custom assistant Pip cannot create, missing legal wording gets a marked placeholder, and a settled decision is not reopened in the bias review.
 - Run 14 changed the blueprint: Pip says he is showing Milo's work, the other modes are introduced through the return visit so there is one offer, a partial tuning counts, and Milo handles the return visit without Pip.
 
 ## Not covered
@@ -44,7 +46,7 @@ Limits: one model wrote both sides, tool results were invented to match the desc
 - Changes made after runs 11 and 12 were not run again.
 - A person who declines a Sidekick.
 - Milo's show up mode, and Milo for an organizer without Pip. Runs 08, 09 and 11 used an earlier example skill, `wl-meeting-prep`, which Milo replaced.
-- Changes made after runs 13 and 14 were not run again.
+- Changes made after runs 13, 14 and 15 were not run again.
 - Per-expectation pass and fail tables were reported at the time and were not kept. The transcripts are the record.
 
 ## Transcripts

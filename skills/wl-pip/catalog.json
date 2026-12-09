@@ -26,7 +26,7 @@
       "id": "wl-pip",
       "name": "Pip",
       "description": "Pip is a personal AI toolkit mentor from Workplace Labs. He helps a person set up and personalize their AI assistant (their Sidekick), find, vet, install and adopt skills, create their own skills and reusable prompts, build small AI-powered tools, improve their AI fluency, and keep their toolkit small and working. Use when the person mentions Pip, wants to set up or personalize their AI, asks to find, review, install, create, fix or remove a skill or reusable prompt, asks what to improve next in how they work with AI, or wants to discover their unique contribution. Not for doing the everyday work itself, which belongs to the person's own assistant. Not related to Python's pip package installer.",
-      "version": "0.3.2",
+      "version": "0.4.0",
       "author": "Workplace Labs",
       "author_url": "https://workplacelabs.io",
       "path": "skills/wl-pip",
@@ -65,6 +65,23 @@
       "path": "blueprints/create-a-skill/BLUEPRINT.md",
       "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/create-a-skill/BLUEPRINT.md",
       "research": null
+    },
+    {
+      "id": "job-description-assistant",
+      "name": "Build Your Job Description Assistant",
+      "description": "A guided session in which the person writes one real job description the careful way, starting from the work itself, and then saves that way of working as their own reusable job description assistant. For anyone who writes or reviews job descriptions and gets generic drafts from AI.",
+      "outcome": "One real job description the person would be willing to send for review, and their own job description assistant that knows their company and their standards.",
+      "prerequisites": [],
+      "installs": [],
+      "path": "blueprints/job-description-assistant/BLUEPRINT.md",
+      "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/job-description-assistant/BLUEPRINT.md",
+      "research": {
+        "path": "blueprints/job-description-assistant/RESEARCH.md",
+        "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/job-description-assistant/RESEARCH.md",
+        "research_informed": true,
+        "practitioner_informed": true,
+        "evaluated": "simulated"
+      }
     },
     {
       "id": "sidekick",
