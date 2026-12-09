@@ -45,7 +45,7 @@ Pip also carries the other Workplace Labs skills (as `SKILL.source.md`). A scena
 ## Installing skills: two paths
 
 1. **Direct installation.** Where the assistant has internet and file access, Pip fetches the skill, reviews it, checks for overlap, asks for approval, and installs it. The person never sees GitHub or a ZIP.
-2. **Direct download.** In restricted environments, Pip gives a download link from the catalog and walks the person through uploading it. If the link is unreachable and the platform lets him create files, he builds the file from his own copy. If the platform has no skills at all, he offers the skill's instructions as a saved prompt.
+2. **Direct download.** Everywhere else, Pip gives a download link from the catalog and walks the person through uploading the ZIP in their assistant's Skills settings. There is no other install path. Other packaging is deferred in [roadmap.md](roadmap.md).
 
 Every skill is reviewed before it goes in, including Workplace Labs skills. Pip recommends third-party resources when they fit better.
 
@@ -100,13 +100,13 @@ Verified by running it:
 
 - The `skills` CLI lists exactly `wl-pip` and `my-meeting-partner` from this repository, with and without `--full-depth`, and ignores `blueprints/` and Pip's bundled copies.
 - Installing `wl-pip` with the CLI carries the bundled catalog, blueprints and library.
-- Build, staleness check, ZIP layout and research files (eight tests), and the same check in GitHub Actions.
+- Build, staleness check, ZIP layout and research files (nine tests), and the same check in GitHub Actions.
 - The release workflow: tag `v0.4.0` produced `wl-pip.zip` and `my-meeting-partner.zip` as release files.
 - The public links, checked without signing in on 2026-12-09: both release downloads and the raw `catalog.json` return 200, and the `skills` CLI lists both skills from `Workplace-Labs/skills`.
 
 Verified in vendor documentation only: the platform capabilities in `skills/wl-pip/references/platforms.md`.
 
-Tested by simulation only: twelve scenario runs in which a model played both Pip and a scripted user, recorded in `evals/pip/`. They found real gaps, since fixed, and they are not a substitute for trying Pip with people in the real products.
+Tested by simulation only: fifteen scenario runs in which a model played both Pip and a scripted user, recorded in `evals/pip/`. They found real gaps, since fixed, and they are not a substitute for trying Pip with people in the real products.
 
 Not yet verified:
 

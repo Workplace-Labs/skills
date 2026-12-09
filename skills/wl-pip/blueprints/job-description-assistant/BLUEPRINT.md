@@ -100,7 +100,7 @@ Show the draft. Point to the two or three lines that matter most. Revise until t
 Then put it in place, with permission, in the form their platform supports (see Pip's `references/platforms.md`):
 
 - **Where skills work:** a skill named `my-job-descriptions`, with the two framework files in its `references/` folder. Follow Pip's `references/installing-skills.md`.
-- **Where custom assistants work** (a custom GPT, a Project, a Gem, a Copilot agent): the instructions as system instructions, and the two framework files uploaded as knowledge. If you cannot create the assistant yourself, the person builds it. Give them the instructions and the two files, and walk them through it one step at a time.
+- **Where custom assistants work** (a Project, a Copilot agent, or whatever their tool calls a custom assistant): the instructions as system instructions, and the two framework files uploaded as knowledge. If you cannot create the assistant yourself, the person builds it. Give them the instructions and the two files, and walk them through it one step at a time.
 - **Anywhere else:** a saved prompt they paste at the start of a chat. The template works without the framework files.
 
 Hand over the two framework files exactly as they are in your copy of this blueprint, as downloads or as text to save. Do not rewrite them from memory.
