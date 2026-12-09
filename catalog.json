@@ -7,8 +7,8 @@
     {
       "id": "my-interview-guide",
       "name": "Structured Interview Guide",
-      "description": "Builds a structured behavioral interview for one job, using the method of Dave Dubin, PhD, of People Strategies. From a job title, a level and an optional job description, it works out what the job comes down to, then writes one past-behavior question per competency with follow-up probes and a 5 to 1 rating scale of observable behaviors, and closes with a realistic job preview. After an interview it matches the interviewer's notes to the scale and suggests a score. Use when someone is hiring and wants interview questions, an interview guide, a scorecard or rating scale, one good question for a job, a draft question or anchor revised, or help scoring interview notes. Not for making the hiring decision, screening resumes, writing a job description, or legal advice.",
-      "version": "0.2.0",
+      "description": "Builds a structured behavioral interview for one job, using the method of Dave Dubin, PhD, of People Strategies. From a job title, a level and an optional job description, it works out what the job comes down to, then writes one past-behavior question per competency with follow-up probes and a 5 to 1 rating scale of observable behaviors, and closes with a realistic job preview. After an interview it matches the interviewer's notes to the scale and suggests a score. It includes the Structured Interview Maker app, which runs in the person's browser with their own Claude API key, and it can also do the work in conversation. Use when someone is hiring and wants interview questions, an interview guide, a scorecard or rating scale, one good question for a job, a draft question or anchor revised, or help scoring interview notes. Not for making the hiring decision, screening resumes, writing a job description, or legal advice.",
+      "version": "0.3.0",
       "author": "Dave Dubin, PhD, People Strategies",
       "author_url": "https://people-strategies.com/structured-interview-maker/",
       "path": "skills/my-interview-guide",
@@ -63,7 +63,7 @@
     {
       "id": "adopt-interview-guide",
       "name": "Build Your First Structured Interview",
-      "description": "A session that installs the Structured Interview Guide skill by Dave Dubin, PhD, builds one real interview for a job the person is hiring for, and teaches the skill about their company, their interview standards and the guides they already use. For hiring managers, recruiters and HR people who interview from gut feel or from a list of favorite questions.",
+      "description": "A session that installs the Structured Interview Guide skill by Dave Dubin, PhD, teaches it about the person's company and interview standards, sets up the Structured Interview Maker app in their browser with their own Claude API key, and builds one real interview for a job they are hiring for. For hiring managers, recruiters and HR people who interview from gut feel or from a list of favorite questions.",
       "outcome": "One structured interview guide for a real open job, and an interview skill that knows the person's company and its hiring standards.",
       "prerequisites": [],
       "installs": [
