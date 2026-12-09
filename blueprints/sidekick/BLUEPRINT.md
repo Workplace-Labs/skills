@@ -67,7 +67,7 @@ Show the draft. For someone newer to AI, say in a sentence what it is (a note th
 
 Ask for permission, then install the instructions in the place their environment loads every time (see Pip's `references/platforms.md`):
 
-- Where you can write the file or setting yourself, show what will change, get a yes, and do it.
+- Where you can write the file or setting yourself, show what will change, get a yes, and do it. Read it back to check it saved. That counts as confirmation.
 - Where you cannot, give them the text and the exact place to paste it, one step at a time, and wait until they confirm it is saved.
 
 Also give them the portable copy: the same instructions as a file or text block named `my-sidekick.md` that they keep somewhere of their own. Explain in one sentence why: it is theirs, and it works in any AI tool.

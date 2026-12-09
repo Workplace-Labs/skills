@@ -19,7 +19,7 @@ Produce a brief the person can read in two minutes and use in the room. Preparat
    - What do you need from this meeting?
    - Is there anything difficult about it?
 3. **Write the brief** in the format below.
-4. **Offer one follow-up** if it would help: rehearse the hard part, draft an opening line, or tighten the invite. Only one.
+4. **Offer one follow-up** if it would help and the person is not in a hurry: rehearse the hard part, draft an opening line, or tighten the invite. Only one.
 
 If the aim of the meeting is unclear even to the person, say so. Suggest they settle it first, or ask whether the meeting is needed at all.
 
