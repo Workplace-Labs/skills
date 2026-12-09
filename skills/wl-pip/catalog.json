@@ -7,8 +7,8 @@
     {
       "id": "my-meeting-partner",
       "name": "Meeting Partner (Milo Mentor)",
-      "description": "Drafts decision-focused meeting invites, micro-agendas, attendee lists, and async alternatives, and prepares a short brief for a meeting already on the calendar. Use when scheduling a meeting, writing or tightening an invite, trimming attendees, deciding whether a meeting should be async, or preparing for a meeting. Not for writing notes from a transcript, not for creating or changing calendar events, and not for workshop run-of-shows.",
-      "version": "0.2.1",
+      "description": "Milo is a meeting partner for the whole life of a meeting. He helps decide whether to meet or attend, drafts decision-focused invites, agendas and attendee lists, prepares the person as organizer or attendee, helps them show up and contribute well, and after the meeting turns a transcript or rough notes into meeting notes plus a short private coaching tip. Use when scheduling, writing or tightening an invite or agenda, trimming attendees, deciding whether a meeting should be async or whether to go, preparing for a meeting, asking how to contribute or facilitate, or wrapping up a meeting with notes, follow-ups or feedback. Not for creating or changing calendar events, and not for workshop run-of-shows.",
+      "version": "0.3.0",
       "path": "skills/my-meeting-partner",
       "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/my-meeting-partner",
       "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/my-meeting-partner.zip",
@@ -17,14 +17,14 @@
         "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/skills/my-meeting-partner/RESEARCH.md",
         "research_informed": true,
         "practitioner_informed": true,
-        "evaluated": "none"
+        "evaluated": "simulated"
       }
     },
     {
       "id": "wl-pip",
       "name": "Pip",
       "description": "Pip is a personal AI toolkit mentor from Workplace Labs. He helps a person set up and personalize their AI assistant (their Sidekick), find, vet, install and adopt skills, create their own skills and reusable prompts, build small AI-powered tools, improve their AI fluency, and keep their toolkit small and working. Use when the person mentions Pip, wants to set up or personalize their AI, asks to find, review, install, create, fix or remove a skill or reusable prompt, asks what to improve next in how they work with AI, or wants to discover their unique contribution. Not for doing the everyday work itself, which belongs to the person's own assistant. Not related to Python's pip package installer.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "path": "skills/wl-pip",
       "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/wl-pip",
       "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/wl-pip.zip",
@@ -41,8 +41,8 @@
     {
       "id": "adopt-meeting-partner",
       "name": "Meet Milo, Your Meeting Partner",
-      "description": "Installs Milo, the meeting coach, and uses it on a real upcoming meeting so the person sharpens the goal, trims the room and walks in prepared. Use it when meetings keep running long or without a clear decision.",
-      "outcome": "Milo installed, tuned to the person's recurring meetings, and used to prepare for one real meeting, with a clear goal line and a brief they used.",
+      "description": "A short session that puts Milo to work on one real meeting, wherever the person is with it today, whether deciding if it should happen, designing it, preparing for it, or wrapping it up. Use it when meetings run long, end without a decision, or leave the person unsure how they did.",
+      "outcome": "Milo helped with one real meeting, the person knows his five modes and how to call him, and he is tuned to the meetings they run and attend.",
       "prerequisites": [],
       "installs": [
         "my-meeting-partner"

@@ -71,11 +71,16 @@ Personalization of an installed skill lives in its final `## My preferences` sec
 - **Fluency.** The five Workplace Labs levels tune how much Pip explains. They are inferred, never tested.
 - **Permission.** Before installs, setting changes, new files, and placing personal information anywhere new.
 
-## Milo's source
+## Milo
 
-Milo's skill is built from the member guide "AI Meeting Partner" (Jonathan Flower and Neil Morelli). The guide's prompt is the main source. The meeting-prep brief comes from the workspace version of Milo. The guide is inspired by Dropbox's published research on meeting effectiveness, and the Dropbox design sprint prototypes shaped the guide. The guide is paid member content. Publishing this skill from it is a deliberate decision. Sources and limits are in `skills/my-meeting-partner/RESEARCH.md`.
+`my-meeting-partner` is one skill for the whole life of a meeting, working in five modes: decide, design, prepare, show up and wrap up. It serves organizers and attendees. Sources are in `skills/my-meeting-partner/RESEARCH.md`: the published Dropbox design sprint findings, and two paid member guides whose use here is a deliberate decision.
 
-Deliberate differences from the guide: the public skill does not include the calendar-writing interview or the Personalization block, and Milo never writes to a calendar.
+Decisions:
+
+- Notes and coaching share one after-meeting pass. Separate tools would mean two runs after every meeting on platforms that load one prompt at a time.
+- The person's own notes format lives in `## My preferences`. If they already use a notes assistant, Milo skips notes and gives only the coaching tip.
+- Milo never writes to a calendar. The member guide's calendar interview is left out.
+- The blueprint includes a return visit after the meeting, and counts as done without it.
 
 ## Provenance
 

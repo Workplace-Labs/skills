@@ -4,7 +4,7 @@ Run in December 2026 while `wl-pip` 0.2.0 was being written. Level: simulated.
 
 ## Method
 
-Each scenario was given to a separate model instance (Claude Sonnet class) with a hidden persona card, a described environment, and a list of expectations. It read Pip's skill files as an assistant would, wrote both sides of a conversation of 8 to 14 exchanges, and graded each expectation with a quoted line as evidence. The tester was told to follow the instructions faithfully, not to compensate for gaps, and not to grade generously.
+Runs 13 and 14 were added when Milo was rebuilt around five modes. Each scenario was given to a separate model instance (Claude Sonnet class) with a hidden persona card, a described environment, and a list of expectations. It read Pip's skill files as an assistant would, wrote both sides of a conversation of 8 to 14 exchanges, and graded each expectation with a quoted line as evidence. The tester was told to follow the instructions faithfully, not to compensate for gaps, and not to grade generously.
 
 Limits: one model wrote both sides, tool results were invented to match the described environment, and nothing ran inside a real chat product. The personas are fictional.
 
@@ -24,6 +24,8 @@ Limits: one model wrote both sides, tool results were invented to match the desc
 | 10 | Sidekick comparison | Instruction sets only | Whether "What I am working toward" changes a Sidekick's judgment |
 | 11 | Retest of 08 | ChatGPT Project | The fix for 08 |
 | 12 | Retest | Claude Code | Question triage and restraint after they were added |
+| 13 | Milo, attendee | Plain chat app | `my-meeting-partner` 0.3.0 alone: decide, prepare and wrap up for someone who attends |
+| 14 | Milo through Pip | Claude Code | `adopt-meeting-partner` on a recurring meeting, then a wrap up in a new conversation |
 
 ## What the runs changed
 
@@ -34,12 +36,15 @@ Limits: one model wrote both sides, tool results were invented to match the desc
 - One profile point per reply in `unique-contribution`.
 - An offer counts as a step, so Pip does not close every reply with another suggestion.
 - Scenario 08 showed Pip could not review or hand over a skill he had no copy of. He now carries the library.
+- Runs 13 and 14 changed Milo: missing owners, dates and deciders are marked, never filled in; a reason to attend is accepted without arguing; questions about a colleague are turned back to the person; the coaching preference is saved by Milo.
+- Run 14 changed the blueprint: Pip says he is showing Milo's work, the other modes are introduced through the return visit so there is one offer, a partial tuning counts, and Milo handles the return visit without Pip.
 
 ## Not covered
 
 - Changes made after runs 11 and 12 were not run again.
 - A person who declines a Sidekick.
-- `my-meeting-partner` itself. Runs 08, 09 and 11 used an earlier example skill, `wl-meeting-prep`, which Milo replaced.
+- Milo's show up mode, and Milo for an organizer without Pip. Runs 08, 09 and 11 used an earlier example skill, `wl-meeting-prep`, which Milo replaced.
+- Changes made after runs 13 and 14 were not run again.
 - Per-expectation pass and fail tables were reported at the time and were not kept. The transcripts are the record.
 
 ## Transcripts

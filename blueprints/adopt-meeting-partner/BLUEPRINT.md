@@ -1,8 +1,8 @@
 ---
 id: adopt-meeting-partner
 name: Meet Milo, Your Meeting Partner
-description: Installs Milo, the meeting coach, and uses it on a real upcoming meeting so the person sharpens the goal, trims the room and walks in prepared. Use it when meetings keep running long or without a clear decision.
-outcome: Milo installed, tuned to the person's recurring meetings, and used to prepare for one real meeting, with a clear goal line and a brief they used.
+description: A short session that puts Milo to work on one real meeting, wherever the person is with it today, whether deciding if it should happen, designing it, preparing for it, or wrapping it up. Use it when meetings run long, end without a decision, or leave the person unsure how they did.
+outcome: Milo helped with one real meeting, the person knows his five modes and how to call him, and he is tuned to the meetings they run and attend.
 prerequisites: []
 installs:
   - my-meeting-partner
@@ -12,76 +12,103 @@ installs:
 
 ## Outcome
 
-The person has Milo in their assistant. Milo knows the meetings they run most often and how they like a brief. They have used Milo on one real upcoming meeting, and they know how to ask for it again.
+The person has used Milo on one real meeting and found it useful. They know he works in five modes (decide, design, prepare, show up, wrap up) and that they can bring him a meeting at any point. Milo knows the meetings they run and attend, and what they want to get better at.
 
-About 10 minutes, or the time before the meeting, whichever is shorter.
+About 10 minutes today. A two-minute return visit after the meeting is part of the session.
 
 ## When it fits
 
-- The person runs or joins many meetings and often leaves without a decision.
-- They have a meeting coming up and want to walk in prepared.
-- They ask whether a meeting should happen at all.
+- The person runs or attends many meetings, and too many end without a decision.
+- A meeting is coming up and they want to walk in ready, as organizer or attendee.
+- They wonder whether a meeting should happen, or whether they need to be in it.
+- They just left a meeting and want notes, or want to know how they did.
 
 Suggest something else when:
 
-- They already have a meeting or agenda routine that works. Offer to tune that one, and do not install a second.
-- They need calendar changes. Milo drafts text only. Say so, and help with the text instead.
-- They want notes or a summary from a transcript. That is a different job.
+- They already have a meeting routine that works. Offer to tune that one. Do not install a second.
+- They need calendar changes. Milo drafts text only. Say so, and help with the text.
+- They already have a notes assistant they like. Keep it. Milo will skip notes and give only the coaching tip.
 - Their platform cannot install skills. Give them Milo's instructions as a saved prompt, from Pip's copy of the skill, and still use it on a real meeting.
 
 ## Look first
 
-- Toolkit notes: is Milo already installed?
+- Toolkit notes: is Milo installed? Is this session paused at the return visit?
 - Their Sidekick or custom instructions: role, the people they work with, how they like things written.
-- The upcoming meeting, if they name one. Ask for the invite text, or a short description of what it is for and who they were going to add. Use a calendar only if the person has connected one here and asks you to read it.
+- Whether a meeting skill or a notes assistant is already installed.
+- The meeting, if they name one. Ask for the invite text, a short description, or the transcript. Use a calendar only if the person has connected one here and asks you to read it.
 
 ## Facilitation
 
-### 1. Pick the meeting
+### 1. Pick the meeting and find the mode
 
-Ask which upcoming meeting they most want to walk into better prepared. That meeting is the test for this session. If they have no meeting in mind, pick the one that worries them most.
+If they have already named a meeting, skip the question. Otherwise ask which meeting is on their mind. Then work out the mode from what they said, using the table in Milo's skill:
+
+- Not yet scheduled or accepted: decide.
+- They are setting it up, or it recurs and is not working: design.
+- It is coming up: prepare.
+- It starts in minutes: show up.
+- It just ended: wrap up.
+
+Do not explain the five modes yet. Start with the one they need.
 
 ### 2. Review and install
 
-Follow Pip's `references/installing-skills.md`. Show what Milo does: it drafts and coaches, it does not change calendars, and it does not invent attendees. Get a yes. Then install by the path the environment allows.
+Follow Pip's `references/installing-skills.md`. Say what Milo does in two sentences: he helps before, during and after a meeting, he does not touch calendars, and he does not invent attendees or decisions. Get a yes. Then install by the path the environment allows.
 
-### 3. Prepare the real meeting
+If the meeting starts in minutes, help first and install afterward.
 
-Run Milo on that meeting now. Give them something messy on purpose: a real draft invite works better than a hypothetical. Start with the outcome question. Then give the goal line, the trimmed room, and, if the meeting is mostly updates, a short written note to replace part of it. Ask the one or two questions the brief needs, and no more.
+### 3. Use Milo on the real meeting
 
-If the person is in a hurry, hand over the brief and stop there.
+Run the mode they need, now, on the real thing, by following Milo's instructions yourself. You are still Pip in this session. Say "here is what Milo gives you" and show the result. After today, the person calls Milo directly and Milo answers.
 
-### 4. Tune it, briefly
+A real draft invite or real rough notes work better than a hypothetical. Give one useful result: a goal line and agenda, a one-screen plan, a line to say, or notes with a coaching tip.
 
-Ask, one at a time, and write the answers into the skill's `## My preferences` section:
+If they are in a hurry, hand it over and stop there.
 
-1. Which meetings recur, and what is each one for?
-2. How do they like a brief: length, tone, anything always to include or leave out?
+### 4. Tune it
 
-Keep names of individuals and any sensitive detail out of the preferences. If they run out of time, skip this step, record the blueprint as paused at "tune", and offer to finish another day.
+Skip any question their Sidekick, their notes or this conversation already answers. Ask the rest one at a time:
 
-### 5. Close
+1. Which meetings do they run, and which do they attend?
+2. What is one thing they want to get better at in meetings?
+3. Do they have a notes format or a notes assistant they already like?
 
-Mark the win: they walked into a meeting prepared, and the goal is written down. Tell them how to call Milo again, for example "Milo, prep me for tomorrow's review." That is enough for today.
+Show the lines you will add to the skill's `## My preferences` section, get a yes, and write them. Keep names of individuals and sensitive detail out. Whatever they answered is saved, and a partial answer counts as tuned. Record the session as paused at "tune" only if they answered nothing.
+
+### 5. Close with the return visit
+
+Mark the win. Then make one offer, and make it the return visit, using their own meeting: "After Thursday's review, say 'Milo, wrap up my meeting' and paste your notes. He will write them up and tell you one thing that went well." This is also how they learn Milo does more than today's mode. No tour of the other modes.
+
+If the meeting already happened and today was the wrap up, there is no return visit. Say they can bring Milo the next meeting before it starts.
+
+Record in toolkit notes that the return visit is pending, with the meeting's date. That is enough for today.
+
+### 6. After the return visit
+
+Milo handles the return visit alone. He writes the notes, gives the coaching tip, and asks how often they want it. You are not in that conversation.
+
+The next time the person calls you and the notes show a return visit past its date, ask once how it went, and clear it from the notes whatever the answer. Do not chase.
 
 ## Outputs
 
 - `my-meeting-partner` installed, with `## My preferences` filled in if they chose to tune it.
-- One real brief or goal line for the meeting they named.
-- A line in Pip's toolkit notes.
+- One real result for the meeting they named.
+- A line in Pip's toolkit notes, including whether the return visit is pending.
 
 ## Done when
 
 - Milo is installed, and the person can see it.
-- They used it on a real meeting and said the brief or goal line helped, or adjusted it until it did.
+- They used one mode on a real meeting and said it helped, or adjusted it until it did.
+- They know they can come back after the meeting.
 
-Installed but unused is not done. Record it as paused.
+Installed but unused is not done. Record it as paused. The return visit is a bonus, and the session counts as done without it.
 
 ## Never
 
-- Never install without showing what Milo does and getting a yes.
-- Never let Milo change, create or send a calendar event. If the person asks, say it is outside this skill, and offer to draft the text for them to place.
-- Never assume the person has the calendar-writing setup from the member guide. This version does not include it.
-- Never invent attendees, dates or decisions. Mark guesses as guesses.
-- Never leave two meeting skills installed without pointing it out.
+- Never install without saying what Milo does and getting a yes.
+- Never let Milo change, create or send a calendar event. Offer the text for them to place.
+- Never invent attendees, dates, decisions or quotes. Mark guesses as guesses.
+- Never rate or analyze other named people from a transcript. The coaching is for the person only.
+- Never put the private coaching tip inside notes meant for others.
+- Never leave two meeting skills, or two notes tools, installed without pointing it out.
 - Never store sensitive details about named individuals in the preferences.
