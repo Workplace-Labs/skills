@@ -70,4 +70,4 @@ They are built from the frontmatter of every `SKILL.md` and `BLUEPRINT.md`. The 
 
 ## Releasing
 
-Pushing a tag `v*` runs `.github/workflows/release.yml`, which builds `dist/*.zip` and attaches the files to a GitHub release. The `download_url` values in the catalog point at the latest release. Not yet exercised: the repository has no remote.
+Pushing a tag `v*` runs `.github/workflows/release.yml`, which builds `dist/*.zip` and attaches the files to a GitHub release. The `download_url` values in the catalog point at the latest release. The workflow ran successfully for `v0.2.0`. While the repository is private, those links return 404 to anyone not signed in with access.

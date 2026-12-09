@@ -83,7 +83,8 @@ Verified by running it:
 
 - The `skills` CLI lists exactly `wl-pip` and `wl-meeting-prep` from this repository, with and without `--full-depth`, and ignores `blueprints/` and Pip's bundled copies.
 - Installing `wl-pip` with the CLI carries the bundled catalog, blueprints and library.
-- Build, staleness check and ZIP layout (six tests).
+- Build, staleness check and ZIP layout (six tests), and the same check in GitHub Actions.
+- The release workflow: tag `v0.2.0` produced `wl-pip.zip` and `wl-meeting-prep.zip` as release files.
 
 Verified in vendor documentation only: the platform capabilities in `skills/wl-pip/references/platforms.md`.
 
@@ -92,7 +93,7 @@ Tested by simulation only: ten scenario tests in which a model played both Pip a
 Not yet verified:
 
 - Pip running inside Claude, ChatGPT, Copilot or Gemini.
-- The release workflow and download links. They need a public GitHub repository.
+- The public download links. The repository is private, so they return 404 until it is made public.
 - Whether Copilot accepts a ZIP with the skill folder at its top level.
 - Runtime fetch from any platform.
 
