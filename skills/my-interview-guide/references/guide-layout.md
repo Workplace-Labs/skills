@@ -58,7 +58,7 @@ Keep the scorecards. Once you have enough hires, you can check whether higher in
 Built with the method of the Structured Interview Maker from People Strategies (people-strategies.com).
 ```
 
-Print one copy per candidate, or keep one blank guide and a scorecard for each candidate.
+Print one copy per candidate, or keep one blank guide and a scorecard for each candidate. With a panel, each interviewer takes their own notes on their own copy and scores before comparing with the others.
 
 ## Scorecard for comparing candidates
 

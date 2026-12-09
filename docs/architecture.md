@@ -106,7 +106,7 @@ Verified by running it:
 
 Verified in vendor documentation only: the platform capabilities in `skills/wl-pip/references/platforms.md`.
 
-Tested by simulation only: fifteen scenario runs in which a model played both Pip and a scripted user, recorded in `evals/pip/`. They found real gaps, since fixed, and they are not a substitute for trying Pip with people in the real products.
+Tested by simulation only: seventeen scenario runs in which a model played both Pip and a scripted user, recorded in `evals/pip/`. They found real gaps, since fixed, and they are not a substitute for trying Pip with people in the real products.
 
 Not yet verified:
 

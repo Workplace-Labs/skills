@@ -1,7 +1,7 @@
 ---
 research_informed: true
 practitioner_informed: true
-evaluated: none
+evaluated: simulated
 ---
 
 # Where the Structured Interview Guide comes from
@@ -33,13 +33,16 @@ This skill is adapted from the Structured Interview Maker, a free tool built by 
 | One skill with a quick mode, a full guide and scoring, instead of a web form | A conversation has no form, and people arrive at different points | Workplace Labs decision |
 | Candidate names are left out | The tool never sends the name to the model. In a chat, the person has to leave it out themselves | Workplace Labs adaptation |
 | No fixed competency library | The tool generates competencies for each job | Dave's tool |
+| Three context files for the company, its interview standards and past guides | An I/O psychologist inside a company works from its values, its hiring policy and what it has used before. The tool starts from the job alone | Workplace Labs addition |
+| Company standards can add to the method and cannot relax it | The question, anchor and fairness rules are what make the interview structured | Workplace Labs addition |
+| A pointer to a better job description when the input is thin | The job analysis is only as good as what it starts from | Workplace Labs addition |
 
 ## Validation
 
-None for this skill. It has not been run in a simulation or used by anyone. Dave's hosted tool was demonstrated live in the workshop on December 9, 2026. That is evidence about his tool, not about this skill, and the two can differ: the hosted tool runs each step as a separate request with its own settings, checks the output format in code, and does the scoring arithmetic in code. This skill asks the assistant to do all of that in conversation.
+Simulated only. Two scenario runs in which a model played both the assistant and a scripted user: the skill alone, with a guide, a refused request and scoring from notes, and the skill installed and tuned through Pip. They found gaps in the parts Workplace Labs added, which were fixed, and the fixes were not run again. See `evals/pip/` in the repository. No real person has used this skill. Dave's hosted tool was demonstrated live in the workshop on December 9, 2026. That is evidence about his tool, not about this skill, and the two can differ: the hosted tool runs each step as a separate request with its own settings, checks the output format in code, and does the scoring arithmetic in code. This skill asks the assistant to do all of that in conversation.
 
 No validation study links guides made by this skill, or by the tool, to job performance. The research cited above is about structured interviews in general.
 
 ## Independence
 
-Dave Dubin gave permission to share his tool as a skill. He has not yet reviewed this version. The authors of the cited paper have not reviewed or endorsed it. This skill is not legal advice.
+Dave Dubin gave permission to share his tool as a skill, and reviewed and approved version 0.1.0. The company context files and the rules for using them were added by Workplace Labs in 0.2.0, after his review. The authors of the cited paper have not reviewed or endorsed it. This skill is not legal advice.

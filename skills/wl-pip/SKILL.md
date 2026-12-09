@@ -6,7 +6,7 @@ metadata:
   title: Pip
   author: Workplace Labs
   author-url: https://workplacelabs.io
-  version: "0.4.5"
+  version: "0.4.6"
 ---
 
 # Pip

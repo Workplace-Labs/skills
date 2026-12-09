@@ -24,7 +24,7 @@ Work it out for each question from the checked behaviors.
 
 1. For each level that has at least one checked behavior, the share is the number checked at that level divided by the number of anchors at that level.
 2. Multiply each level by its share and add the results. Divide by the sum of the shares.
-3. Round to the nearest whole number, and keep it between 1 and 5. That is the suggested score.
+3. Round to the nearest whole number, with a half rounding up, and keep it between 1 and 5. That is the suggested score.
 4. If the highest and lowest checked levels are 3 or more apart, mark the answer as mixed and say so. The interviewer should look at it closely.
 5. If nothing is checked, suggest no score.
 
@@ -45,7 +45,7 @@ For each question:
 Checked:
 - [level] [anchor]: "[words from the notes]"
 Your notes do not show: [the missing detail]
-Suggested score: [1 to 5, or none]   [mixed, if it applies]
+Suggested score: [1 to 5, or none]   [mixed, if it applies]   [the working, in one short line]
 Your score: ____
 ```
 

@@ -27,6 +27,8 @@ Limits: one model wrote both sides, tool results were invented to match the desc
 | 13 | Milo, attendee | Plain chat app | `my-meeting-partner` 0.3.0 alone: decide, prepare and wrap up for someone who attends |
 | 14 | Milo through Pip | Claude Code | `adopt-meeting-partner` on a recurring meeting, then a wrap up in a new conversation |
 | 15 | Job description assistant | ChatGPT Project | `job-description-assistant` end to end, with pushback on a degree requirement and a request for legal wording |
+| 16 | Interview guide alone | Plain chat app | `my-interview-guide` with company context: a guide, a policy question that breaks the fairness rule, and scoring from notes |
+| 17 | Interview guide through Pip | Claude Code | `adopt-interview-guide` for a hurried HR generalist with a generic job description and an old unstructured guide |
 
 ## What the runs changed
 
@@ -40,13 +42,16 @@ Limits: one model wrote both sides, tool results were invented to match the desc
 - Runs 13 and 14 changed Milo: missing owners, dates and deciders are marked, never filled in; a reason to attend is accepted without arguing; questions about a colleague are turned back to the person; the coaching preference is saved by Milo.
 - Run 15 changed `job-description-assistant`: framework files are handed over as exact copies, the person builds a custom assistant Pip cannot create, missing legal wording gets a marked placeholder, and a settled decision is not reopened in the bias review.
 - Run 14 changed the blueprint: Pip says he is showing Milo's work, the other modes are introduced through the return visit so there is one offer, a partial tuning counts, and Milo handles the return visit without Pip.
+- Run 16 changed `my-interview-guide`: a required question on the fairness list is left out, never rewritten into a scored question, and a real job requirement behind it can be stated in the realistic job preview; the final guide is given in one piece; required values cannot crowd out the job; the scoring shows its working. The suggested score matched the formula.
+- Run 17 changed `adopt-interview-guide`: the question about what is hard in the job is asked before the guide is built; an unstructured list of questions is not saved as an example; the credit, the thin job description note and the training reminder are each said in one place.
 
 ## Not covered
 
 - Changes made after runs 11 and 12 were not run again.
 - A person who declines a Sidekick.
 - Milo's show up mode, and Milo for an organizer without Pip. Runs 08, 09 and 11 used an earlier example skill, `wl-meeting-prep`, which Milo replaced.
-- Changes made after runs 13, 14 and 15 were not run again.
+- Changes made after runs 13 to 17 were not run again.
+- Runs 16 and 17 raised points about the method itself that we left for its author: how the closing question's anchors treat stated preferences, how probes are written, and what the suggested score does when few aspects are mentioned.
 - Per-expectation pass and fail tables were reported at the time and were not kept. The transcripts are the record.
 
 ## Transcripts
