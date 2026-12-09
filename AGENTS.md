@@ -25,6 +25,7 @@ Run `uv run scripts/build.py` after any change under `skills/` or `blueprints/`,
 ## Generated files: do not edit
 
 - `catalog.json`
+- `plugin.json` and `.claude-plugin/marketplace.json` (the repository as one plugin, for Claude Code, ChatGPT and Codex)
 - `skills/wl-pip/catalog.json`
 - `skills/wl-pip/blueprints/**`
 - `skills/wl-pip/library/**` (every other skill, with `SKILL.md` renamed to `SKILL.source.md` so installers do not find a second skill)
@@ -101,4 +102,4 @@ Rules:
 
 ## Releasing
 
-Pushing a tag `v*` runs `.github/workflows/release.yml`, which builds `dist/*.zip` and attaches the files to a GitHub release. The `download_url` values in the catalog point at the latest release. The workflow last ran for `v0.4.0`. Cut a new tag whenever a skill's version changes, or the download links serve the old version.
+Pushing a tag `v*` runs `.github/workflows/release.yml`, which builds `dist/*.zip` and attaches the files to a GitHub release. Each skill gets `<name>.zip` (skill folder inside, for Claude) and `<name>-flat.zip` (`SKILL.md` at the top, for Microsoft 365 Copilot). `workplace-labs-toolkit-plugin.zip` holds `plugin.json` and `skills/` for ChatGPT plugin upload. The `download_url` values in the catalog point at the latest release. The workflow last ran for `v0.4.0`. Cut a new tag whenever a skill's version changes, or the download links serve the old version.

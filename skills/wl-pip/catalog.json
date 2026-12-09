@@ -3,6 +3,11 @@
   "publisher": "Workplace Labs",
   "repository": "https://github.com/Workplace-Labs/skills",
   "catalog_url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/catalog.json",
+  "plugin": {
+    "name": "workplace-labs-toolkit",
+    "marketplace": "workplace-labs",
+    "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/workplace-labs-toolkit-plugin.zip"
+  },
   "skills": [
     {
       "id": "my-meeting-partner",
@@ -14,6 +19,7 @@
       "path": "skills/my-meeting-partner",
       "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/my-meeting-partner",
       "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/my-meeting-partner.zip",
+      "download_url_flat": "https://github.com/Workplace-Labs/skills/releases/latest/download/my-meeting-partner-flat.zip",
       "research": {
         "path": "skills/my-meeting-partner/RESEARCH.md",
         "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/skills/my-meeting-partner/RESEARCH.md",
@@ -26,12 +32,13 @@
       "id": "wl-pip",
       "name": "Pip",
       "description": "Pip is a personal AI toolkit mentor from Workplace Labs. He helps a person set up and personalize their AI assistant (their Sidekick), find, vet, install and adopt skills, create their own skills and reusable prompts, build small AI-powered tools, improve their AI fluency, and keep their toolkit small and working. Use when the person mentions Pip, wants to set up or personalize their AI, asks to find, review, install, create, fix or remove a skill or reusable prompt, asks what to improve next in how they work with AI, or wants to discover their unique contribution. Not for doing the everyday work itself, which belongs to the person's own assistant. Not related to Python's pip package installer.",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "author": "Workplace Labs",
       "author_url": "https://workplacelabs.io",
       "path": "skills/wl-pip",
       "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/wl-pip",
       "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/wl-pip.zip",
+      "download_url_flat": "https://github.com/Workplace-Labs/skills/releases/latest/download/wl-pip-flat.zip",
       "research": {
         "path": "skills/wl-pip/RESEARCH.md",
         "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/skills/wl-pip/RESEARCH.md",

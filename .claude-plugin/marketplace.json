@@ -1,0 +1,19 @@
+{
+  "name": "workplace-labs",
+  "owner": {
+    "name": "Workplace Labs",
+    "url": "https://workplacelabs.io"
+  },
+  "metadata": {
+    "description": "Pip, the personal AI toolkit mentor, and the Workplace Labs skills he helps people adopt.",
+    "version": "0.4.1"
+  },
+  "plugins": [
+    {
+      "name": "workplace-labs-toolkit",
+      "source": "./",
+      "description": "Pip, the personal AI toolkit mentor, and the Workplace Labs skills he helps people adopt.",
+      "version": "0.4.1"
+    }
+  ]
+}

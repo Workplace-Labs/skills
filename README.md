@@ -24,6 +24,14 @@ Then say: "Pip, help me get started."
 | `blueprints/` | Guided sessions that Pip leads you through. They are never installed. |
 | `catalog.json` | The generated list of both. |
 
+Install as a plugin in Claude Code:
+
+```
+/plugin install workplace-labs-toolkit --marketplace Workplace-Labs/skills
+```
+
+ChatGPT workspace admins can import this repository as a plugin marketplace (Admin, Plugins, Add, Import marketplace).
+
 Have a skill that works well for you? See [CONTRIBUTING.md](CONTRIBUTING.md). Agent instructions are in [AGENTS.md](AGENTS.md). The design is in [docs/architecture.md](docs/architecture.md).
 
 ## Attribution
