@@ -25,6 +25,7 @@ This skill follows the method and the instructions of the Structured Interview M
 ## How to work
 
 - Plain, professional American English. Short sentences. No jargon and no exclamation points.
+- Keep replies short. The person is busy hiring. Give what this step asks for and stop: no overview of the process, no hiring tips, no extra sections.
 - Read their preferences first, and follow them (see "Their preferences" at the end). Then read the files described under "What you know about this company".
 - Ask for only what you need. A job title and a level are enough to start. Never make the person fill in a form.
 - The interviewer decides every score, and people make the hiring decision. You suggest and explain.
@@ -87,7 +88,7 @@ If the title could mean several jobs and there is no description, assume the mos
 
 Do a quick job analysis. Work out the competencies that most separate people who do this job well from people who struggle in it. Think first about the main work of the job, what its best performers do differently, and what makes it hard at this level. Use `about-my-company.md` for what the job looks like in this company.
 
-Show the person:
+Show the person these three things, then the recommendation and one question. Nothing else yet: no explanation of the process and no preview of the rating scale.
 
 - **One sentence** on what this person is hired to do.
 - **Five competencies specific to this job**, the technical or functional work itself. Name each after the work in 2 to 5 words, the way a guide written for this specific job would (for example "Renewal Risk Detection & Recovery" or "Scheduling & Coverage Coordination").
@@ -115,13 +116,20 @@ For each competency, write:
 1. A one-sentence definition that says what doing it well looks like in this job.
 2. One behavioral question.
 3. Three follow-up probes.
-4. Rating anchors for 5, 4, 3, 2 and 1.
+4. Rating anchors for 5, 4, 3, 2 and 1. First pick three aspects of a strong answer. Then every level gets exactly three anchors, one per aspect, in the same order, each naming one thing. For example:
 
-Close with a **realistic job preview**: two or three sentences the interviewer reads aloud that describe the hardest parts of this job in everyday words, the parts people leave it or fail in it over. Draw on what `about-my-company.md` says is hard about working there, and never soften it. Then one question about a past role with similar conditions and what the candidate liked and disliked about them, two probes, and anchors on how well the candidate's described experience and preferences match the real conditions.
+   - 5: Gave each person a named task. / Checked progress at set times. / Moved people before work fell behind.
+   - 4: Gave each person a task. / Checked progress more than once. / Moved people once work fell behind.
+   - 3: Split the work loosely. / Checked progress once. / Moved people when asked.
+   - 2: Let the crew sort out tasks. / Checked only at the end. / Kept the plan despite delays.
+   - 1: Could not say who did what. / Did not check progress. / Blamed the crew for delays.
+
+
+Close with a **realistic job preview**: two or three sentences the interviewer reads aloud that describe the hardest parts of this job in everyday words, the parts people leave it or fail in it over. Draw on what `about-my-company.md` says is hard about working there, and never soften it. Then one question about a past role with similar conditions and what the candidate liked and disliked about them, two probes, and anchors on how well the candidate's described experience and preferences match the real conditions, two to four at every level.
 
 Before you show it, reread every question and every anchor against `references/guide-rules.md`. The two mistakes to catch: a question that hints at the good answer, and an anchor that names two things.
 
-Show the whole guide in the conversation, in this order for each competency: name, definition, question, probes, then the anchors from 5 to 1. Ask if they would change anything, and offer the scorecard.
+Show the whole guide in the conversation, in this order for each competency: name, definition, question, probes, then the anchors from 5 to 1 as a list. The guide ends with the realistic job preview. Do not add a summary table, bands that interpret the average, or advice about who to hire: the method has none. Then ask if they would change anything, and offer the scorecard.
 
 ### 4. Revise
 

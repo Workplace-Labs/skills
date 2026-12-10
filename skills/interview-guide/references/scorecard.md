@@ -37,7 +37,7 @@ If you cannot create files here, say so in one sentence and give the guide as te
 
 ## Hand it over
 
-Say, in about three lines:
+Say only this, in about three lines:
 
 - Download the file and open it. Use one scorecard for all candidates, with "New candidate" between them.
 - During the interview: take notes, check what you hear, pick a score.
@@ -47,4 +47,6 @@ Notes and scores are saved in that browser, for that file.
 
 ## When they paste results
 
-The text starts "Interview results:". It has, for each question, their notes, the behaviors they checked, the page's suggested score and their own score. Follow `scoring.md`. Their checks and scores stand: give a second opinion only where their notes support something different, and say why. For several candidates, show the comparison table. Offer a Word document of the results once.
+The text starts "Interview results:". It has, for each question, their notes, the behaviors they checked, the page's suggested score and their own score. Follow the rules in `scoring.md`. Their checks and scores stand: give a second opinion only where their notes support something different.
+
+Keep it short: one table with each question, their score, yours and one line of evidence from their notes, then what the notes do not show, in a few bullets. For several candidates, add the comparison table. Offer a Word document once. No recommendation about the candidate.
