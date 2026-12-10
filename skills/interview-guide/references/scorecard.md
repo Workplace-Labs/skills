@@ -37,16 +37,20 @@ If you cannot create files here, say so in one sentence and give the guide as te
 
 ## Hand it over
 
-Say only this, in about three lines:
+Say this, briefly, in your own words:
 
-- Download the file and open it. Use one scorecard for all candidates, with "New candidate" between them.
-- During the interview: take notes, check what you hear, pick a score.
-- Afterward: choose "Copy results" and paste them here.
+**How to use it:** Download the file and open it. Take notes, check what you hear and pick a score. Use "New candidate" for the next person. Afterward, choose "Copy results" and paste them here.
+
+**Before your first interview:**
+
+- Ask everyone the same questions, in the same order.
+- Write down what they said and did, not what you thought of them.
+- Score right after each interview, before you talk it over with anyone.
+
+If others will interview, add that each person uses their own copy of the file, and that it helps to walk them through it first. Then end with the next step from `SKILL.md`.
 
 Notes and scores are saved in that browser, for that file.
 
 ## When they paste results
 
-The text starts "Interview results:". It has, for each question, their notes, the behaviors they checked, the page's suggested score and their own score. Follow the rules in `scoring.md`. Their checks and scores stand: give a second opinion only where their notes support something different.
-
-Keep it short: one table with each question, their score, yours and one line of evidence from their notes, then what the notes do not show, in a few bullets. For several candidates, add the comparison table. Offer a Word document once. No recommendation about the candidate.
+The text starts "Interview results:". It has, for each question, their notes, the behaviors they checked, the page's suggested score and their own score. Follow `scoring.md`.

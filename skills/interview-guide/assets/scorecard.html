@@ -122,7 +122,7 @@ function render() {
   app.replaceChildren(
     el('section', {},
       el('h1', {textContent:G.title}),
-      el('p', {className:'muted', textContent:'Ask every candidate the same questions, in order. Write down what they said and did. Rate only what they show they actually did.'}),
+      el('p', {className:'muted', textContent:'Ask every candidate the same questions, in order. Write down what they said and did, not your impression of them. Score right after the interview, before you talk it over with anyone.'}),
       el('div', {className:'row'}, picker,
         el('input', {type:'text', value:cand().name, placeholder:'Candidate initials', ariaLabel:'Candidate initials', oninput(e) { cand().name = e.target.value; picker.options[data.at].textContent = e.target.value || 'Candidate ' + (data.at + 1); save(); }}),
         el('button', {type:'button', textContent:'New candidate', onclick() { data.list.push(blank()); data.at = data.list.length - 1; save(); render(); }}))),

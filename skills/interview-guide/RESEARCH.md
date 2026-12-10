@@ -15,6 +15,10 @@ This skill is adapted from the Structured Interview Maker, a free tool built by 
 - Dave Dubin, PhD, [Structured Interview Maker](https://people-strategies.com/structured-interview-maker/), People Strategies, 2026. Dave is an I/O psychologist with a PhD from the University of Houston and about 15 years in selection and validation work. The job analysis step, the rules for questions, probes and anchors, the level notes, the realistic job preview, the fairness rule, the instructions for the interviewer, the scoring rules and the scoring arithmetic all come from his tool.
 - The short prompt Dave shared for the Workplace Labs workshop "Structured Interviews Made Easy with AI" on December 9, 2026. The quick question mode follows it.
 
+**Published guidance**
+
+- U.S. Office of Personnel Management, [Structured Interviews: A Practical Guide](https://www.opm.gov/policy-data-oversight/assessment-and-selection/structured-interviews/guide.pdf), September 2008. Read on December 10, 2026: the sections on note-taking, rating each candidate, panel interviews, and common rating errors and interviewing mistakes. The coaching toward evidence draws on it: rating right after the interview, panelists rating on their own before discussing, and watching for halo, "similar to me", contrast with earlier candidates, dwelling on the negative, first impressions and pressure to hire.
+
 **Published research**
 
 - Sackett, Zhang, Berry and Lievens, 2022, Journal of Applied Psychology. Dave's tool cites this re-analysis of hiring research for the finding that structured interviews had the strongest link to job performance of the hiring methods studied. We repeat the citation as his tool gives it and did not re-read the paper for this skill.
@@ -30,6 +34,10 @@ This skill is adapted from the Structured Interview Maker, a free tool built by 
 | A realistic job preview closes the interview | It tests fit with the hardest parts of the job | Dave's tool |
 | Scoring uses only the notes, with quoted evidence, and leans to the lower level when unsure | Keeps the score tied to what the candidate said | Dave's tool |
 | The interviewer sets the final score, and the skill never recommends a hire | People make hiring decisions | Dave's tool, and a Workplace Labs guardrail |
+| The skill points out, once and kindly, when notes record an impression or a comparison instead of evidence | The point of structure is to leave less room for bias, and the moment of scoring is when it creeps in | Workplace Labs addition, drawing on the OPM guide |
+| Asked who to hire, it lays out the evidence side by side, unranked, says what is still unknown and hands the question back | A refusal alone leaves the person stuck | Workplace Labs addition |
+| Averages a few tenths apart are treated as too close to separate candidates | One interview is a small sample | Workplace Labs judgment, not from a source |
+| Every reply ends with one next step | People do not know to ask for a scorecard, a Word copy or a comparison | Workplace Labs decision, after a run-through in ChatGPT |
 | One skill with a quick mode, a full guide and scoring, instead of a web form | A conversation has no form, and people arrive at different points | Workplace Labs decision |
 | Candidate names are left out | The tool never sends the name to the model. In a chat, the person has to leave it out themselves | Workplace Labs adaptation |
 | No fixed competency library | The tool generates competencies for each job | Dave's tool |
@@ -50,4 +58,4 @@ No validation study links guides made by this skill, or by the tool, to job perf
 
 ## Independence
 
-Dave Dubin gave permission to share his tool as a skill, and reviewed and approved version 0.1.0. The company context files and the rules for using them were added by Workplace Labs in 0.2.0, after his review. In 0.10.0 Workplace Labs replaced his tool's page with a much smaller scorecard that keeps his rating scale, his scoring arithmetic, his interviewer instructions in shortened form and a credit line. His company's branding is not on it. Those changes were made after his review, and he has not seen them. The authors of the cited paper have not reviewed or endorsed it. This skill is not legal advice.
+Dave Dubin gave permission to share his tool as a skill, and reviewed and approved version 0.1.0. The company context files and the rules for using them were added by Workplace Labs in 0.2.0, after his review. In 0.10.0 Workplace Labs replaced his tool's page with a much smaller scorecard that keeps his rating scale, his scoring arithmetic, his interviewer instructions in shortened form and a credit line. His company's branding is not on it. In 0.11.0 Workplace Labs added the coaching toward evidence and the handling of who-to-hire questions. All of these changes were made after his review, and he has not seen them. The authors of the cited paper have not reviewed or endorsed it. This skill is not legal advice.

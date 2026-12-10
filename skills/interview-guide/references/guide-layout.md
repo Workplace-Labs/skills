@@ -70,4 +70,4 @@ Realistic Job Preview              4             2
 Average across competencies       3.5           3.0
 ```
 
-The average leaves out the realistic job preview.
+The average leaves out the realistic job preview. List candidates in the order interviewed, and mark no winner.

@@ -93,7 +93,7 @@ Offer it once. If the description was good, skip this step.
 
 ### 8. Close with the return visit
 
-Mark the win: they have an interview they can run this week. Say once, here and not earlier, that interviewers need to ask the questions as written and score from their notes, and that a short training for the people who will use the guide is worth planning.
+Mark the win: they have an interview they can run this week. The skill's scorecard handover already covers how to run it, so do not repeat that. If others will interview, say once that a short training for them is worth planning.
 
 Then one offer, the return visit: "After your first interview, choose 'Copy results' on the scorecard and paste them to me. I will give you a second opinion on the scores. The score is still yours." If they have the guide as text instead, the return visit is "say 'score my interview notes' and paste them, with initials instead of the candidate's name".
 
@@ -124,7 +124,7 @@ Installed with no guide is not done. Record it as paused.
 ## Never
 
 - Never install without saying what the skill does, who it is by, and getting a yes.
-- Never recommend who to hire, and never rank candidates as hire or no hire.
+- Never recommend who to hire, never rank candidates, and never call one the stronger.
 - Never write a question or an anchor about anything on the skill's fairness list, even when a policy or past guide asks for it.
 - Never ask for an API key, accept one in conversation, or write one into a file or your notes.
 - Never store a candidate's name, answers or scores in the context files or in your notes.

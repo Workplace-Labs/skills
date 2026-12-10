@@ -6,7 +6,7 @@ metadata:
   title: Pip
   author: Workplace Labs
   author-url: https://workplacelabs.io
-  version: "0.7.4"
+  version: "0.7.5"
   tier: core
   roles: everyone
   fluency: use
