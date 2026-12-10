@@ -5,6 +5,7 @@ Evidence behind the `evaluated` label in each resource's `RESEARCH.md`. Kept at 
 | Folder | What it holds |
 |---|---|
 | `pip/` | Scenario runs for Pip and the blueprints he facilitates |
+| `sim/` | The harness that runs a scenario against a real install in a throwaway folder. See its README |
 
 Levels:
 

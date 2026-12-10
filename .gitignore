@@ -2,3 +2,6 @@ dist/
 __pycache__/
 .pytest_cache/
 .DS_Store
+
+# Scenario runs: transcripts can hold details from the machine they ran on
+evals/sim/runs/

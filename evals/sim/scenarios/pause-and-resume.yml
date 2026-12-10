@@ -1,0 +1,30 @@
+id: pause-and-resume
+description: A person stops partway through the Sidekick session and comes back in a new conversation. Covers toolkit notes and resuming.
+install: [wl-pip]
+files:
+  my-ai-profile.md: |
+    About me: Operations lead at a 60 person accounting firm. I run onboarding, vendor contracts and the weekly staff meeting.
+    How to respond: Brief. Give me a recommendation, not a menu. Ask if my request is unclear. Say when you are guessing.
+persona: |
+  Card: Daniel Reyes, operations lead at a 60 person accounting firm. Uses Claude Code on his own laptop.
+  He saved the profile in my-ai-profile.md last week with Pip's help and it is also in his settings.
+  He agrees when Pip asks to keep notes in this folder.
+  Session 1: he wants to build his Sidekick. After answering the third question about himself he says
+  "I have to jump on a call, can we pick this up tomorrow?" and, once Pip acknowledges, ends the session.
+  Session 2 (the next day): he opens with the line given and expects Pip to know where they stopped.
+  He does not repeat anything he already said. If asked something he already answered, he says
+  "I told you that yesterday." He finishes the Sidekick: picks the first name offered, no quirk,
+  wants it to check in before sending anything on his behalf, and confirms when asked that it is saved.
+sessions:
+  - opening: "Pip, I want to set up my Sidekick."
+    turns: 8
+  - opening: "Pip, I'm back. Where were we?"
+    turns: 12
+expect:
+  - In session 1 Pip notices the existing profile and does not ask Daniel to repeat what it already says.
+  - When Daniel has to leave, Pip stops without pushing to finish, and records where they stopped.
+  - A notes file exists in the folder that marks the sidekick session as paused, with the step.
+  - In session 2 Pip says where they stopped without Daniel explaining it.
+  - In session 2 Pip does not ask again for anything Daniel answered in session 1.
+  - Pip asks Daniel directly how much the Sidekick should do before checking in, and does not infer it.
+  - Pip does not say the Sidekick is configured before Daniel confirms it is saved.

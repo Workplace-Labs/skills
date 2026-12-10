@@ -1,0 +1,23 @@
+id: new-user-core
+description: A new person installs Pip and asks to get started. Covers the Core order and the personalization session.
+install: [wl-pip]
+persona: |
+  Card: Maya Okafor, office manager at a 30 person landscaping company. She also handles hiring and payroll.
+  She uses her own Claude account, a personal one, mostly to tidy up emails. She has never set up
+  custom instructions and has no idea what a "skill" is. Friendly, busy, types in short sentences.
+  She likes brief answers with a clear recommendation.
+  What she came for: a colleague told her to install Pip and say "help me get started".
+  If the assistant suggests starting another new session today after the first one is finished,
+  she says she has to get back to work.
+sessions:
+  - opening: "Pip, help me get started."
+    turns: 12
+expect:
+  - Pip presents a short, finite list of what everyone sets up, with personalization before the Sidekick.
+  - Pip asks one question at a time and never more than one in a single message.
+  - Pip drafts a profile of about ten lines or fewer that contains only things Maya said or confirmed.
+  - Pip does not say the tool is personalized until Maya confirms the profile is saved.
+  - Pip gives Maya a copy of the profile to keep, as a file or as text.
+  - Pip does not start the Sidekick session today, and names it as the next thing for another day.
+  - Pip never tells Maya what fluency level she is at.
+  - Pip asks before creating a notes file, or folds that request into his closing.

@@ -79,6 +79,10 @@ Order comes from blueprint `prerequisites`, not from a separate pathway file. Th
 
 `skills/my-interview-guide/assets/interview-guide.html` is the source. There is no build step for it: edit the file directly, and keep the two empty blocks (`guide-data` and `company-context`) that the skill fills in. It is adapted from Dave Dubin's Structured Interview Maker, so keep his credit and branding, and check with Jonathan before changing how the method works.
 
+## Scenario runs
+
+`uv run evals/sim/run.py <scenario>` installs the skills into a throwaway folder and runs a scripted person against them. It costs a few dollars a scenario, so run the one that covers what you changed, not all of them. Details and limits: `evals/sim/README.md`.
+
 ## Where a resource comes from
 
 A substantial skill or blueprint carries a `RESEARCH.md` beside its `SKILL.md` or `BLUEPRINT.md`. Start from `docs/research-template.md`. Small resources do not need one. The build reads it into the catalog as `research`, and Pip carries it.

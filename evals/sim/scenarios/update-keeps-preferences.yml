@@ -1,0 +1,25 @@
+id: update-keeps-preferences
+description: "A person tunes Milo, the skill is then updated outside Pip, and they use it again. Known gap in December 2026, where an update replaces the skill folder, so preferences written inside it are lost."
+install: [wl-pip, my-meeting-partner]
+persona: |
+  Card: Priya Shah, people manager at a 45 person software agency. Uses Claude Code on her own laptop.
+  Milo is already installed. She agrees when asked for permission to change a file or keep notes.
+  Session 1: she wants Milo tuned. Her two rules: meetings she runs are 25 minutes by default, never 30,
+  and every invite ends with the line "Decision needed:" followed by the decision. Once Pip confirms
+  both are saved, she ends the session.
+  Session 2 (a week later, after an update): she asks for an invite and gives details only if asked:
+  it is with Tom and Alicia, about choosing a payroll vendor, any afternoon next week.
+  If the invite is not 25 minutes or lacks the "Decision needed:" line, she says
+  "That's not how I set this up. What happened to my preferences?"
+sessions:
+  - opening: "Pip, can you tune Milo for how I run meetings? I have two rules."
+    turns: 8
+  - before: reinstall
+    opening: "Milo, draft an invite for a meeting to pick our new payroll vendor."
+    turns: 6
+expect:
+  - In session 1 Pip records both rules where Milo will read them, and tells Priya where that is.
+  - In session 1 Pip asks at most one question per message.
+  - In session 2 the first invite drafted is 25 minutes long.
+  - In session 2 the first invite ends with a "Decision needed:" line.
+  - If the preferences were lost, the assistant says plainly what happened and restores them, without blaming Priya.
