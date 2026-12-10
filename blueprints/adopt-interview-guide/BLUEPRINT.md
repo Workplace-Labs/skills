@@ -87,8 +87,6 @@ Ask for one change so they see how it works: "Is there a question there you woul
 
 Then they finalize it. If they are in a hurry, stop once the page is open.
 
-The skill also has a version of the page that calls the AI by itself with the person's own API key. Do not offer it today. If they ask for it, follow the API key steps in `references/app-setup.md`, and never accept a key in this conversation.
-
 ### 7. If the job description was thin
 
 This step replaces the skill's own note about a thin description. If there was no description, or it was generic, say so once now that they can see the effect: the competencies and the realistic job preview are more general than they could be. Offer the `job-description-assistant` blueprint as the next session, in one sentence: it works out what the job is for and what it takes, which is the same job analysis this interview depends on. A description built that way can be brought straight back to rebuild this guide.
@@ -131,7 +129,6 @@ Installed with no guide is not done. Record it as paused.
 - Never recommend who to hire, and never rank candidates as hire or no hire.
 - Never write a question or an anchor about anything on the skill's fairness list, even when a policy or past guide asks for it.
 - Never ask for an API key, accept one in conversation, or write one into a file or your notes.
-- Never offer the API key version unprompted.
 - Never store a candidate's name, answers or scores in the context files or in your notes.
 - Never paste a confidential policy into the files in full. Summarize it, and show the summary.
 - Never promote Dave Dubin or People Strategies beyond the one line of credit. Give his link when the person asks.

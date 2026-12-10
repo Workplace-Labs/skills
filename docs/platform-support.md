@@ -58,7 +58,7 @@ The goal is simple, compatible and up to date, in that order.
 
 - The upload page is for agents built on the Microsoft Copilot harness and says use may consume Copilot Credits. It does not name the licence, or say whether an admin has to turn the feature on.
 
-**Calling a model from a page in the browser** (for the interview pages)
+**Calling a model from a page in the browser** (kept for reference: the interview page that did this was removed in December 2026, and the one we ship makes no model call)
 
 - Tested on 2026-12-09 without sending a key: the APIs of Anthropic, OpenAI, Google Gemini, OpenRouter and Mistral accept a request made directly from a browser page, including a page opened from a file.
 - Not tested, and we believe not possible without a server in between: Azure OpenAI, AWS Bedrock, Google Vertex.

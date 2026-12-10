@@ -1,15 +1,10 @@
-# The interview pages
+# The interview page
 
-The skill carries two pages in `assets/`. Both are the Structured Interview Maker by Dave Dubin, PhD, of People Strategies, adapted to run as one file in the person's browser. Both hold the whole flow: the draft guide with revisions, the interview with notes and checkboxes, suggested scores worked out by the page, a comparison of candidates, and Word downloads.
+The skill carries one page, `assets/interview-guide.html`. It is the Structured Interview Maker by Dave Dubin, PhD, of People Strategies, adapted to run as one file in the person's browser. It needs no account and no API key. It holds the whole flow: the draft guide with revisions, the interview with notes and checkboxes, suggested scores worked out by the page, a comparison of candidates, and Word downloads.
 
-| Page | Needs | Use it |
-|---|---|---|
-| `interview-guide.html` | Nothing. No account, no key | By default |
-| `interview-maker.html` | The person's own Claude API key, billed by use | Only when the person asks for the version that calls the AI by itself |
+Never retype or rewrite the page. It is about 240 KB. Copy the file and change only the blocks named below.
 
-Never retype or rewrite either page. They are about 240 KB. Copy the file and change only the blocks named below.
-
-## The default page: no API key
+## How it works
 
 You write the guide in this conversation. The page shows it, runs the interview and does the arithmetic. When the page needs an AI again, for a revision or to check notes, it gives the person text to copy to you and a box for your reply.
 
@@ -80,46 +75,6 @@ When the person pastes that text here:
 The candidate's name is never in that text. The interviewer's notes are, so the usual care with notes applies.
 
 To change which competencies the guide covers, or to start a different job, write a new guide here and make a new page.
-
-## The API key page
-
-Only when the person asks for it. The page then calls the Claude API directly from their browser, so they never copy and paste.
-
-### 1. Make their copy
-
-Copy `assets/interview-maker.html` to a place the person chooses. Add the company context to its `company-context` block as above. This page has no `guide-data` block: the person enters the job on the page.
-
-### 2. The API key
-
-The person needs a Claude API key. This is separate from a Claude subscription and is billed by use. Say so before they start, in two sentences, including that each interview they build is charged to their API account and that the cost of one interview is small.
-
-**Never ask for the key, and never let it into this conversation.** If the person pastes a key here, tell them to delete that key in the Console and make a new one, and do not use or repeat it. The key goes into the page's Settings and nowhere else. Do not write it into the file, a note, or a context file.
-
-Walk them through it, one step at a time:
-
-1. Go to the Claude Console at platform.claude.com and sign in or create an account.
-2. Add a payment method or credit, if the account has none. A new account cannot make requests without it.
-3. Open API keys and create a key. Name it something like "Interview Maker".
-4. Copy the key. The Console shows it once.
-5. Open the page. Settings opens by itself the first time. Paste the key and save.
-
-Menus move. If a step does not match what they see, ask what they see and adapt.
-
-Say once:
-
-- The key is saved in that browser on that computer. Anyone who can use that browser profile can use the key. On a shared computer, do not save it.
-- Setting a monthly spend limit in the Console is a good habit.
-- At work, an API account is a new place company and candidate information will go, and their IT or security team may have a rule about that. It is their call.
-
-### 3. If the page shows an error
-
-| The page says | What it means |
-|---|---|
-| Add your Claude API key first | Settings has no key |
-| Claude did not accept that API key | The key was mistyped, cut short, or deleted. Make a new one |
-| Claude sent back an error about credit or billing | The API account has no credit. Add some in the Console |
-| A usage limit for now | Wait a few minutes and try again |
-| Could not reach the tool | No connection, or a network that blocks the Claude API. Common on locked-down work networks |
 
 ## When the skill is updated
 

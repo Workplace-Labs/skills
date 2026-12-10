@@ -26,7 +26,7 @@
       "name": "my-interview-guide",
       "source": "./",
       "description": "Builds a structured behavioral interview for one job, using the method of Dave Dubin, PhD, of People Strategies. From a job title, a level and an optional job description, it works out what the job comes down to, then writes one past-behavior question per competency with follow-up probes and a 5 to 1 rating scale of observable behaviors, and closes with a realistic job preview. After an interview it matches the interviewer's notes to the scale and suggests a score. It hands the guide over as an interview page that runs in the person's browser, with notes, checkboxes and scoring, and needs no account or API key. Use when someone is hiring and wants interview questions, an interview guide, a scorecard or rating scale, one good question for a job, a draft question or anchor revised, or help scoring interview notes. Not for making the hiring decision, screening resumes, writing a job description, or legal advice.",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "author": {
         "name": "Dave Dubin, PhD, People Strategies",
         "url": "https://people-strategies.com/structured-interview-maker/"

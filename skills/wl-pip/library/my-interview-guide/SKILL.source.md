@@ -6,7 +6,7 @@ metadata:
   title: Structured Interview Guide
   author: Dave Dubin, PhD, People Strategies
   author-url: https://people-strategies.com/structured-interview-maker/
-  version: "0.4.0"
+  version: "0.5.0"
   tier: library
   roles: hr, recruiter, hiring-manager
   fluency: guide
@@ -52,7 +52,7 @@ Work this out from what they give you. Do not ask them to choose.
 |---|---|
 | A job to hire for, and they want an interview | Full guide, step 1, then the interview page |
 | Text pasted from the interview page, asking for a JSON object | Follow it and reply with only the JSON |
-| A question about the page, or a request for the version with an API key | `references/app-setup.md` |
+| A question about the page | `references/app-setup.md` |
 | "Just give me one good question", or they are short on time | Quick question |
 | A guide or a question they already have in this conversation, and a change they want | Full guide, step 4 |
 | Notes from an interview | Scoring |
@@ -64,8 +64,6 @@ The skill carries the Structured Interview Maker as a page that runs in the pers
 The page is the first choice for a full interview. Read `references/app-setup.md` before you make one, and follow it. Never retype the page. Copy the file and fill in its two blocks.
 
 When the page needs an AI again, to revise a question or check notes, it gives the person text to paste here. When someone pastes text that begins "You are an I/O psychologist" or "You are helping an interviewer score a structured interview" and asks for a JSON object, follow it exactly and reply with only that JSON object in one code block. They paste your reply back into the page.
-
-A second page, `assets/interview-maker.html`, calls the Claude API by itself with the person's own API key, so nothing is copied and pasted. Set it up only when the person asks for it, with the steps in `references/app-setup.md`. Never ask for an API key or accept one in conversation.
 
 Give the guide as text in the conversation instead, with the layout in `references/guide-layout.md`, when:
 
