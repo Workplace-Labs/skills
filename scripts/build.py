@@ -59,10 +59,42 @@ EVALUATED_VALUES = ("none", "simulated", "piloted")
 
 # Tags every skill and blueprint carries. Pip uses them to choose what to suggest next.
 LIBRARY_FILE = Path("docs") / "library.md"
-TIERS = ("core", "library")
-FLUENCY_LEVELS = ("understand", "use", "guide", "integrate", "expand")
-MODES = ("delegation", "collaboration", "preparation")
-ROLES = ("everyone", "hr", "recruiter", "hiring-manager")
+
+# The one place the tag vocabulary is defined. It is copied into catalog.json as `tags`,
+# which is where Pip and docs/library.md read it. To add a value, add it here.
+# `roles` has no fixed list: use `everyone` or any short role name.
+TAGS = {
+    "tier": {
+        "meaning": "Where it sits in the library.",
+        "values": {
+            "core": "What everyone sets up, in order: Pip, personalization, Sidekick.",
+            "library": "Everything else, chosen to fit the person.",
+        },
+    },
+    "roles": {
+        "meaning": "Who it is for: `everyone`, or one or more role names such as `hr` or `hiring-manager`.",
+    },
+    "fluency": {
+        "meaning": "The Workplace Labs AI Fluency Level at which this is a good next step.",
+        "source": "https://docs.workplacelabs.io/doc/ai-fluency-levels-iDgbnCh7Wd",
+        "values": {
+            "understand": "Unsure what AI can do.",
+            "use": "Uses AI for drafts and summaries, starting from scratch each time.",
+            "guide": "Gives context, asks for options, pushes back on answers.",
+            "integrate": "Has reusable prompts, assistants or skills, and thinks in workflows.",
+            "expand": "Uses AI to take on harder work and improve their judgment.",
+        },
+    },
+    "modes": {
+        "meaning": "Which of the Three Ways to Work with AI it supports.",
+        "source": "https://docs.workplacelabs.io/doc/three-ways-to-work-with-ai-a-framework-for-hr-professionals-LuJKXLM3mm",
+        "values": {
+            "delegation": "AI does it for me.",
+            "collaboration": "AI does it with me.",
+            "preparation": "AI helps me prepare and get better.",
+        },
+    },
+}
 
 
 class LibraryError(Exception):
@@ -110,13 +142,12 @@ def load_tags(source: dict, where: Path, problems: list[str]) -> dict:
     """tier, roles, fluency and modes: required on every skill and blueprint."""
     tier, fluency = source.get("tier"), source.get("fluency")
     roles, modes = as_list(source.get("roles")), as_list(source.get("modes"))
-    if tier not in TIERS:
-        problems.append(f"{where}: tier must be one of {', '.join(TIERS)}")
-    if fluency not in FLUENCY_LEVELS:
-        problems.append(f"{where}: fluency must be one of {', '.join(FLUENCY_LEVELS)}")
-    for label, values, allowed in (("roles", roles, ROLES), ("modes", modes, MODES)):
+    for label, values in (("tier", [tier]), ("fluency", [fluency]), ("modes", modes)):
+        allowed = TAGS[label]["values"]
         if not values or any(v not in allowed for v in values):
-            problems.append(f"{where}: {label} must list one or more of {', '.join(allowed)}")
+            problems.append(f"{where}: {label} must be one of {', '.join(allowed)}")
+    if not roles or not all(NAME_PATTERN.match(role) for role in roles):
+        problems.append(f"{where}: roles must list `everyone` or one or more role names")
     return {"tier": tier, "roles": roles, "fluency": fluency, "modes": modes}
 
 
@@ -267,6 +298,7 @@ def build_catalog(root: Path) -> dict:
         "publisher": "Workplace Labs",
         "repository": REPOSITORY,
         "catalog_url": f"{RAW_BASE}/catalog.json",
+        "tags": TAGS,
         "skills": skills,
         "blueprints": blueprints,
     }
@@ -298,6 +330,13 @@ def build_marketplace(catalog: dict) -> dict:
         "metadata": {"description": "Pip, the personal AI toolkit mentor, and the skills he helps people adopt."},
         "plugins": plugins,
     }
+
+
+def tag_note(tag: str) -> str:
+    """One line for people: what a tag means, its values, and the guide it comes from."""
+    entry = TAGS[tag]
+    values = " ".join(f"**{name}:** {note}" for name, note in entry["values"].items())
+    return f"{entry['meaning']} {values} [Read the guide]({entry['source']})."
 
 
 def build_library_page(catalog: dict) -> str:
@@ -348,11 +387,9 @@ def build_library_page(catalog: dict) -> str:
         lines.append(f"| {skill['name']} | `{skill['id']}` | {skill['author']} | {tags(skill)} |")
     lines += [
         "",
-        (
-            "Fluency is the Workplace Labs AI Fluency Level a resource suits: understand, use, guide, integrate or expand. "
-            "Way of working is one of the Three Ways to Work with AI: delegation (for me), collaboration (with me) "
-            "or preparation (help me prepare)."
-        ),
+        f"Fluency: {tag_note('fluency')}",
+        "",
+        f"Way of working: {tag_note('modes')}",
         "",
     ]
     return "\n".join(lines)

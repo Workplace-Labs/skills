@@ -3,6 +3,38 @@
   "publisher": "Workplace Labs",
   "repository": "https://github.com/Workplace-Labs/skills",
   "catalog_url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/catalog.json",
+  "tags": {
+    "tier": {
+      "meaning": "Where it sits in the library.",
+      "values": {
+        "core": "What everyone sets up, in order: Pip, personalization, Sidekick.",
+        "library": "Everything else, chosen to fit the person."
+      }
+    },
+    "roles": {
+      "meaning": "Who it is for: `everyone`, or one or more role names such as `hr` or `hiring-manager`."
+    },
+    "fluency": {
+      "meaning": "The Workplace Labs AI Fluency Level at which this is a good next step.",
+      "source": "https://docs.workplacelabs.io/doc/ai-fluency-levels-iDgbnCh7Wd",
+      "values": {
+        "understand": "Unsure what AI can do.",
+        "use": "Uses AI for drafts and summaries, starting from scratch each time.",
+        "guide": "Gives context, asks for options, pushes back on answers.",
+        "integrate": "Has reusable prompts, assistants or skills, and thinks in workflows.",
+        "expand": "Uses AI to take on harder work and improve their judgment."
+      }
+    },
+    "modes": {
+      "meaning": "Which of the Three Ways to Work with AI it supports.",
+      "source": "https://docs.workplacelabs.io/doc/three-ways-to-work-with-ai-a-framework-for-hr-professionals-LuJKXLM3mm",
+      "values": {
+        "delegation": "AI does it for me.",
+        "collaboration": "AI does it with me.",
+        "preparation": "AI helps me prepare and get better."
+      }
+    }
+  },
   "skills": [
     {
       "id": "my-interview-guide",

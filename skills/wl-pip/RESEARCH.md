@@ -12,9 +12,9 @@ Pip is a Workplace Labs design. He is built from our experience helping HR and p
 
 **Workplace Labs methodology**
 
-- The five AI fluency levels, which tune how much Pip explains.
+- The five [AI Fluency Levels](https://docs.workplacelabs.io/doc/ai-fluency-levels-iDgbnCh7Wd), which tune how much Pip explains and tag each resource in the library.
 - The member guides "Build Your AI Toolkit" and "Build Your AI Sidekick", which describe the toolkit a person builds and the order they build it in.
-- The three ways of working with AI (for me, with me, help me prepare), used in the Sidekick template Pip helps write.
+- The [Three Ways to Work with AI](https://docs.workplacelabs.io/doc/three-ways-to-work-with-ai-a-framework-for-hr-professionals-LuJKXLM3mm) (for me, with me, help me prepare), used in the Sidekick template Pip helps write and as the `modes` tag on each resource.
 
 **Professional experience**
 

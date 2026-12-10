@@ -67,14 +67,11 @@ They are built from the frontmatter of every `SKILL.md` and `BLUEPRINT.md`. The 
 
 ## Tags
 
-Every skill and blueprint carries four tags. The build rejects a missing or unknown value. Pip uses them to choose what to suggest next, and `docs/library.md` shows them.
+Every skill and blueprint carries four tags: `tier`, `roles`, `fluency` (one value) and `modes`. Pip uses them to choose what to suggest next, and `docs/library.md` shows them.
 
-| Tag | Values | Meaning |
-|---|---|---|
-| `tier` | `core`, `library` | Core is what everyone sets up: Pip, `personalization`, `sidekick`. Do not add to Core without Jonathan's say. |
-| `roles` | `everyone`, `hr`, `recruiter`, `hiring-manager` | Who it is for. New roles are added to `ROLES` in `scripts/build.py`. |
-| `fluency` | `understand`, `use`, `guide`, `integrate`, `expand` | The Workplace Labs AI Fluency Level it suits. One value. |
-| `modes` | `delegation`, `collaboration`, `preparation` | The Three Ways to Work with AI: for me, with me, help me prepare. |
+The values, their meanings and the guides they come from are defined once, in `TAGS` at the top of `scripts/build.py`. The build copies them into `catalog.json` under `tags`. To add or reword a value, change it there and nowhere else. `roles` is open: use `everyone` or any short role name.
+
+Core is Pip, `personalization` and `sidekick`. Do not add to Core without Jonathan's say. A session that installs a skill should carry the same tags as that skill.
 
 Order comes from blueprint `prerequisites`, not from a separate pathway file. The catalog lists blueprints Core first and each one after the ones it needs.
 

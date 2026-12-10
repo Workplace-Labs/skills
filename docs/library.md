@@ -30,4 +30,6 @@ Ask Pip for any of these by name. He suggests one new thing a day, and more only
 | Structured Interview Guide | `my-interview-guide` | Dave Dubin, PhD, People Strategies | hr, recruiter, hiring-manager | guide | collaboration |
 | Meeting Partner (Milo Mentor) | `my-meeting-partner` | Workplace Labs | everyone | guide | collaboration, preparation |
 
-Fluency is the Workplace Labs AI Fluency Level a resource suits: understand, use, guide, integrate or expand. Way of working is one of the Three Ways to Work with AI: delegation (for me), collaboration (with me) or preparation (help me prepare).
+Fluency: The Workplace Labs AI Fluency Level at which this is a good next step. **understand:** Unsure what AI can do. **use:** Uses AI for drafts and summaries, starting from scratch each time. **guide:** Gives context, asks for options, pushes back on answers. **integrate:** Has reusable prompts, assistants or skills, and thinks in workflows. **expand:** Uses AI to take on harder work and improve their judgment. [Read the guide](https://docs.workplacelabs.io/doc/ai-fluency-levels-iDgbnCh7Wd).
+
+Way of working: Which of the Three Ways to Work with AI it supports. **delegation:** AI does it for me. **collaboration:** AI does it with me. **preparation:** AI helps me prepare and get better. [Read the guide](https://docs.workplacelabs.io/doc/three-ways-to-work-with-ai-a-framework-for-hr-professionals-LuJKXLM3mm).

@@ -104,14 +104,14 @@ Verified by running it:
 
 - The `skills` CLI lists exactly `wl-pip` and `my-meeting-partner` from this repository, with and without `--full-depth`, and ignores `blueprints/` and Pip's bundled copies.
 - Installing `wl-pip` with the CLI carries the bundled catalog, blueprints and library.
-- Build, staleness check, ZIP layout and research files (thirteen tests), and the same check in GitHub Actions.
+- Build, staleness check, ZIP layout and research files, and the same check in GitHub Actions.
 - `claude plugin validate .` passes on the generated marketplace file.
 - The release workflow, in its earlier tag-driven form, produced the ZIPs as release files. It now runs on every push to main.
 - The public links, checked without signing in on 2026-12-09: both release downloads and the raw `catalog.json` return 200, and the `skills` CLI lists both skills from `Workplace-Labs/skills`.
 
 Verified in vendor documentation only: the platform capabilities in `skills/wl-pip/references/platforms.md`.
 
-Tested by simulation only: seventeen scenario runs in which a model played both Pip and a scripted user, recorded in `evals/pip/`. They found real gaps, since fixed, and they are not a substitute for trying Pip with people in the real products.
+Tested by simulation only: scenario runs in which a model played both Pip and a scripted user, recorded in `evals/pip/`. They found real gaps, since fixed, and they are not a substitute for trying Pip with people in the real products.
 
 Not yet verified:
 

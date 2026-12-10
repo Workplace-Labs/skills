@@ -226,7 +226,8 @@ def test_tags_reach_the_catalog_and_unknown_values_fail(tmp_path, capsys):
     blueprint = root / "blueprints" / "second" / "BLUEPRINT.md"
     blueprint.write_text(blueprint.read_text().replace("fluency: use", "fluency: wizard"))
     assert build.main([], root) == 1
-    assert "fluency must be one of" in capsys.readouterr().err
+    assert "fluency must be one of understand, use" in capsys.readouterr().err
+    assert set(catalog["tags"]) == {"tier", "roles", "fluency", "modes"}
 
 
 def test_blueprints_are_listed_core_first_and_after_what_they_need(tmp_path):

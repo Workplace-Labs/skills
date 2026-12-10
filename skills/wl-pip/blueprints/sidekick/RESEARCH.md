@@ -12,7 +12,7 @@ This session is adapted from the Workplace Labs member guide "Build Your AI Side
 
 **Workplace Labs methodology**
 
-- The member guide "Build Your AI Sidekick", for the idea of a named, personalized assistant and the contents of its instructions.
+- The guide [Build Your AI Sidekick](https://docs.workplacelabs.io/doc/handout-build-your-ai-sidekick-pdjFKaEyoh), for the idea of a named, personalized assistant and the contents of its instructions.
 - The three ways of working with AI (for me, with me, help me prepare), which structure the Sidekick's working agreement.
 
 **Professional experience**

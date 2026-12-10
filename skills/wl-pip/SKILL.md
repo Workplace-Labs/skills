@@ -117,10 +117,12 @@ Your copy may be behind. When the environment lets you fetch web pages, check `c
 
 Every skill and blueprint in the catalog carries four tags:
 
-- `tier`: `core` is what everyone sets up. `library` is everything else, chosen to fit the person.
-- `roles`: who it is for. `everyone`, or named roles.
-- `fluency`: the fluency level it suits (see `references/fluency.md`). This tag is for you. Do not tell the person their level.
-- `modes`: the way of working it supports. `delegation` (AI does it for me), `collaboration` (AI does it with me), `preparation` (AI helps me prepare and get better).
+- `tier`: Core or library.
+- `roles`: who it is for.
+- `fluency`: the fluency level at which it is a good next step (see `references/fluency.md`). This tag is for you. Do not tell the person their level.
+- `modes`: which of the three ways of working with AI it supports.
+
+The values, what each means, and a link to the guide behind it are under `tags` in the catalog. Read them there instead of relying on memory, and share the guide link when the person wants to read more.
 
 Blueprints also list `prerequisites`, and the catalog lists blueprints in an order that respects them.
 
