@@ -9,7 +9,7 @@ metadata:
   version: "0.4.0"
   tier: library
   roles: hr, recruiter, hiring-manager
-  fluency: use
+  fluency: guide
   modes: collaboration
 ---
 

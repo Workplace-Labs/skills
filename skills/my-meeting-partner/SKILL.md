@@ -9,7 +9,7 @@ metadata:
   version: "0.3.0"
   tier: library
   roles: everyone
-  fluency: use
+  fluency: guide
   modes: collaboration, preparation
 ---
 

@@ -5,7 +5,7 @@ description: A short session that puts Milo to work on one real meeting, whereve
 outcome: Milo helped with one real meeting, the person knows his five modes and how to call him, and he is tuned to the meetings they run and attend.
 tier: library
 roles: [everyone]
-fluency: use
+fluency: guide
 modes: [collaboration, preparation]
 prerequisites: []
 installs:

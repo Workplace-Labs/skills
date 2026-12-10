@@ -17,7 +17,7 @@
         "recruiter",
         "hiring-manager"
       ],
-      "fluency": "use",
+      "fluency": "guide",
       "modes": [
         "collaboration"
       ],
@@ -43,7 +43,7 @@
       "roles": [
         "everyone"
       ],
-      "fluency": "use",
+      "fluency": "guide",
       "modes": [
         "collaboration",
         "preparation"
@@ -70,7 +70,7 @@
       "roles": [
         "everyone"
       ],
-      "fluency": "understand",
+      "fluency": "use",
       "modes": [
         "collaboration",
         "preparation"
@@ -97,7 +97,7 @@
       "roles": [
         "everyone"
       ],
-      "fluency": "understand",
+      "fluency": "use",
       "modes": [
         "collaboration"
       ],
@@ -122,7 +122,7 @@
       "roles": [
         "everyone"
       ],
-      "fluency": "use",
+      "fluency": "guide",
       "modes": [
         "collaboration"
       ],
@@ -151,7 +151,7 @@
         "recruiter",
         "hiring-manager"
       ],
-      "fluency": "use",
+      "fluency": "guide",
       "modes": [
         "collaboration"
       ],
@@ -172,7 +172,7 @@
       "roles": [
         "everyone"
       ],
-      "fluency": "use",
+      "fluency": "guide",
       "modes": [
         "collaboration",
         "preparation"

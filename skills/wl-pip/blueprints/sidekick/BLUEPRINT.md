@@ -5,7 +5,7 @@ description: A short guided conversation that turns the person's everyday AI ass
 outcome: A Sidekick configured in the person's own AI assistant, used once on a real task, with a portable copy they own.
 tier: core
 roles: [everyone]
-fluency: use
+fluency: guide
 modes: [collaboration]
 prerequisites:
   - personalization

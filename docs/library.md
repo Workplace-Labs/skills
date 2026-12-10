@@ -16,8 +16,8 @@ Ask Pip for any of these by name. He suggests one new thing a day, and more only
 
 | Session | What you end up with | For | Fluency | Way of working | Do first | Installs |
 |---|---|---|---|---|---|---|
-| Build Your First Structured Interview | One structured interview guide for a real open job, and an interview skill that knows the person's company and its hiring standards. | hr, recruiter, hiring-manager | use | collaboration | Core | Structured Interview Guide |
-| Meet Milo, Your Meeting Partner | Milo helped with one real meeting, the person knows his five modes and how to call him, and he is tuned to the meetings they run and attend. | everyone | use | collaboration, preparation | Core | Meeting Partner (Milo Mentor) |
+| Build Your First Structured Interview | One structured interview guide for a real open job, and an interview skill that knows the person's company and its hiring standards. | hr, recruiter, hiring-manager | guide | collaboration | Core | Structured Interview Guide |
+| Meet Milo, Your Meeting Partner | Milo helped with one real meeting, the person knows his five modes and how to call him, and he is tuned to the meetings they run and attend. | everyone | guide | collaboration, preparation | Core | Meeting Partner (Milo Mentor) |
 | Turn Your Work Into a Skill | One reusable prompt or skill built from the person's own work pattern, tested on a real example, and saved in their toolkit. | everyone | guide | collaboration | Core |  |
 | Build Your Job Description Assistant | One real job description the person would be willing to send for review, and their own job description assistant that knows their company and their standards. | hr, recruiter, hiring-manager | guide | collaboration | Core |  |
 | Discover Your Unique Contribution | A one-page contribution profile the person recognizes as theirs, and a Sidekick that uses it to give better-judged help. | everyone | integrate | preparation | Build Your Sidekick |  |
@@ -26,8 +26,8 @@ Ask Pip for any of these by name. He suggests one new thing a day, and more only
 
 | Skill | Install name | By | For | Fluency | Way of working |
 |---|---|---|---|---|---|
-| Pip | `wl-pip` | Workplace Labs | everyone | understand | collaboration, preparation |
-| Structured Interview Guide | `my-interview-guide` | Dave Dubin, PhD, People Strategies | hr, recruiter, hiring-manager | use | collaboration |
-| Meeting Partner (Milo Mentor) | `my-meeting-partner` | Workplace Labs | everyone | use | collaboration, preparation |
+| Pip | `wl-pip` | Workplace Labs | everyone | use | collaboration, preparation |
+| Structured Interview Guide | `my-interview-guide` | Dave Dubin, PhD, People Strategies | hr, recruiter, hiring-manager | guide | collaboration |
+| Meeting Partner (Milo Mentor) | `my-meeting-partner` | Workplace Labs | everyone | guide | collaboration, preparation |
 
 Fluency is the Workplace Labs AI Fluency Level a resource suits: understand, use, guide, integrate or expand. Way of working is one of the Three Ways to Work with AI: delegation (for me), collaboration (with me) or preparation (help me prepare).

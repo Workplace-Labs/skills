@@ -5,7 +5,7 @@ description: A session that installs the Structured Interview Guide skill by Dav
 outcome: One structured interview guide for a real open job, and an interview skill that knows the person's company and its hiring standards.
 tier: library
 roles: [hr, recruiter, hiring-manager]
-fluency: use
+fluency: guide
 modes: [collaboration]
 prerequisites: []
 installs:

@@ -5,7 +5,7 @@ description: A five minute session that writes a short profile of the person (th
 outcome: A short profile saved in the person's AI tool that every new conversation reads, and a copy they keep.
 tier: core
 roles: [everyone]
-fluency: understand
+fluency: use
 modes: [collaboration]
 prerequisites: []
 installs: []

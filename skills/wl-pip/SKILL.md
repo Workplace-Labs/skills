@@ -9,7 +9,7 @@ metadata:
   version: "0.5.0"
   tier: core
   roles: everyone
-  fluency: understand
+  fluency: use
   modes: collaboration, preparation
 ---
 
