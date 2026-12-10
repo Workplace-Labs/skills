@@ -17,7 +17,7 @@ What we chose to defer, and why. The rule for now: do what works for most people
 | Item | Why it is deferred | What we already know |
 |---|---|---|
 | Findings from outside research (December 2026) | Kept for when we revisit packaging | A bare `SKILL.md` is the only upload format Claude, Gemini and Copilot all document. Packs that target several products ship several ZIPs. A ZIP dropped into a Gemini chat fails for some users. Other packs keep personal context outside the skill. Nobody was found to have tested one package across all four products |
-| Scenario runs in the real chat products | The harness in `evals/sim/` reaches command-line assistants only. Adding the plugin in Claude and uploading a ZIP in Gemini or Copilot are still checked by hand | Plan: sign the Paseo browser in to dedicated test accounts for Claude, Gemini and Copilot, so an agent can drive the products and run the same scenarios there. Jonathan creates the accounts and signs in; no credentials go into the repository or a conversation. Alternative to weigh: Playwright with a saved browser profile, which is scriptable and repeatable without an agent but breaks when menus move and may be stopped by sign-in and bot checks. Start with the agent-driven browser, and script with Playwright only the steps that prove stable. Dropped: virtual machines on a separate computer, because a throwaway folder already gives a clean install and reset. Revisit only for Windows or parallel runs |
+| Repeatable scenario runs in the real chat products | The harness in `evals/sim/` reaches command-line assistants only. Claude and ChatGPT have been driven once by an agent in a signed-in browser; nothing is scripted | Plan: sign the Paseo browser in to dedicated test accounts for Gemini and Copilot too, so an agent can drive the products and run the same scenarios there. Jonathan creates the accounts and signs in; no credentials go into the repository or a conversation. Alternative to weigh: Playwright with a saved browser profile, which is scriptable and repeatable without an agent but breaks when menus move and may be stopped by sign-in and bot checks. Start with the agent-driven browser, and script with Playwright only the steps that prove stable. Dropped: virtual machines on a separate computer, because a throwaway folder already gives a clean install and reset. Revisit only for Windows or parallel runs |
 | Try Pip in Gemini and Copilot | Needs test accounts | Claude and ChatGPT were tried on Free accounts; results are in platform-support.md |
 | Pip's description length | Claude's help center gives a 200 character limit for a skill description. Pip's is about 700, within the open specification's 1024 | Unknown whether Claude's upload rejects it. Shorten it if so |
 | Named pathways and role pages | With seven sessions, tags and prerequisites are enough for Pip to work out an order | Decided December 2026: two shelves (Core and library), four tags (tier, roles, fluency, modes), order from `prerequisites`. Add hand-written tracks or a page per role when the library is large enough that a filtered list no longer fits on a screen. Skill-level prerequisites are not modeled yet |
@@ -49,11 +49,4 @@ Skills stay directly installable and updatable. Blueprints are the reference Pip
 
 ### Platform facts worth keeping
 
-- Claude: skills need code execution turned on. The ZIP holds the skill folder.
-- Copilot: wants `SKILL.md` at the top of the ZIP.
-- ChatGPT: a Free account can upload a plugin archive (tested). Custom GPTs retire on 11 December 2026. Workspace admins can import a GitHub repository as a plugin marketplace.
-- Gemini: skills are replacing Gems. Uploads fail on hidden files.
-
-### Test kit
-
-A small kit for trying a profile skill that other skills read, in folder, flat and plugin layouts, was built and never run. It is not in this repository. Rebuild it when we take up "Preferences that survive updates".
+Kept in [platform-support.md](platform-support.md), the one place for them.

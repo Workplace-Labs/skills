@@ -2,7 +2,7 @@
 
 How the Workplace Labs skills and blueprints library is put together, why, and what has and has not been verified. Contributor rules are in [AGENTS.md](../AGENTS.md).
 
-## The three things
+## The main pieces
 
 | | What it is | Who it serves |
 |---|---|---|
@@ -17,7 +17,7 @@ Pip's governing principle: recommend the smallest change that will make the grea
 
 A **skill** is a capability an assistant loads. It follows the [Agent Skills specification](https://agentskills.io/specification) and lives in `skills/<name>/SKILL.md`.
 
-A **blueprint** is a guided session with a meaningful outcome. Pip reads it and facilitates it in conversation. It is plain Markdown in `blueprints/<id>/BLUEPRINT.md`, with YAML frontmatter (`id`, `name`, `description`, `outcome`, `prerequisites`, `installs`) and required sections (Outcome, When it fits, Facilitation, Done when, Never). There is no execution engine. The sections are the contract, and Pip interprets them.
+A **blueprint** is a guided session with a meaningful outcome. Pip reads it and facilitates it in conversation. It is plain Markdown in `blueprints/<id>/BLUEPRINT.md`, with YAML frontmatter and required sections (Outcome, When it fits, Facilitation, Done when, Never). There is no execution engine. The sections are the contract, and Pip interprets them.
 
 Blueprints stay out of installers because installers find skills by the file name `SKILL.md`. The build fails if that file name appears anywhere under `blueprints/`, or more than once inside a skill folder.
 
@@ -108,12 +108,12 @@ Covey's four-part definition was confirmed from a publisher description. The per
 
 Verified by running it:
 
-- The `skills` CLI lists exactly `pip-mentor` and `meeting-partner` from this repository, with and without `--full-depth`, and ignores `blueprints/` and Pip's bundled copies.
+- The `skills` CLI lists exactly the three skills from this repository, and ignores `blueprints/` and Pip's bundled copies.
 - Installing `pip-mentor` with the CLI carries the bundled catalog, blueprints and library.
 - Build, staleness check, ZIP layout and research files, and the same check in GitHub Actions.
 - `claude plugin validate .` passes on the generated marketplace file.
-- The release workflow, in its earlier tag-driven form, produced the ZIPs as release files. It now runs on every push to main.
-- The public links, checked without signing in on 2026-12-09: both release downloads and the raw `catalog.json` return 200, and the `skills` CLI lists both skills from `Workplace-Labs/skills`.
+- The public links, checked without signing in on 2026-12-09: the release downloads and the raw `catalog.json` return 200.
+- Adding the repository and a plugin in Claude, and uploading a plugin ZIP in ChatGPT, on Free accounts. Details in [platform-support.md](platform-support.md).
 
 Verified in vendor documentation only: the platform capabilities in `skills/pip-mentor/references/platforms.md`.
 
@@ -121,7 +121,7 @@ Tested by simulation only: scenario runs in which a model played both Pip and a 
 
 Not yet verified:
 
-- Pip running inside Claude, ChatGPT, Copilot or Gemini.
+- Pip or any skill running inside Copilot or Gemini.
 - Whether Copilot accepts a ZIP with the skill folder at its top level.
 - Runtime fetch from any platform.
 
@@ -129,6 +129,6 @@ Deferred work is listed in [roadmap.md](roadmap.md).
 
 ## Deliberately not built
 
-A blueprint execution engine, a dependency resolver, a packaging format, a memory service, a marketplace backend, a micro-app framework, a plugin marketplace file for ChatGPT or Claude Code, and Mia. A marketplace file is the likely next addition if workspace admins ask for one-click install: one `.claude-plugin/marketplace.json` would serve Claude Code, the `skills` CLI and ChatGPT workspaces, and it can be generated from the catalog.
+A blueprint execution engine, a dependency resolver, a packaging format, a memory service, a marketplace backend, a micro-app framework, and Mia.
 
 Mia, a possible leadership mentor, would reuse `my-contribution.md` as it is. Nothing in the profile is specific to Sidekick.

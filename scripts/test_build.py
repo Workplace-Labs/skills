@@ -20,6 +20,7 @@ name: {name}
 description: Does a thing. Use when the thing is needed.
 metadata:
   title: A Thing
+  summary: A thing.
   author: Dana Smith
   author-url: https://example.com/dana
   version: "1.0.0"
@@ -214,13 +215,6 @@ def test_plugin_zip_holds_a_manifest_and_the_skill_in_its_folder(tmp_path):
     assert skill["plugin_download_url"].endswith("/pip-mentor-plugin.zip")
 
 
-def test_plugin_description_keeps_whole_sentences_within_the_limit():
-    text = "First one. Second one. " + "x" * 600 + "."
-
-    assert build.whole_sentences(text, 500) == "First one. Second one."
-    assert len(build.whole_sentences("y" * 600, 500)) == 500
-
-
 def test_marketplace_lists_one_plugin_per_skill_with_pip_first(tmp_path):
     root = make_library(tmp_path)
 
@@ -286,7 +280,14 @@ def test_marketplace_entries_declare_themselves_the_manifest(tmp_path):
     assert plugins and all(p["strict"] is False for p in plugins)
 
 
-def test_marketplace_descriptions_fit_the_plugin_limit():
-    skill = {"id": "a", "description": "Short one. " + "y" * 600, "version": "1", "author": "A", "path": "skills/a"}
-    market = build.build_marketplace({"skills": [skill], "publisher": "P"})
-    assert market["plugins"][0]["description"] == "Short one."
+def test_the_summary_is_the_plugin_description_and_has_a_limit(tmp_path, capsys):
+    root = make_library(tmp_path)
+    assert build.main([], root) == 0
+    plugins = json.loads((root / ".claude-plugin" / "marketplace.json").read_text())["plugins"]
+    skills = {s["id"]: s for s in json.loads((root / "catalog.json").read_text())["skills"]}
+    assert all(p["description"] == skills[p["name"]]["summary"] for p in plugins)
+
+    skill = root / "skills" / "wl-thing" / "SKILL.md"
+    skill.write_text(skill.read_text().replace("summary: ", "summary: " + "y" * 200))
+    assert build.main([], root) == 1
+    assert "metadata.summary is" in capsys.readouterr().err

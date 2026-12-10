@@ -4,14 +4,12 @@
     "name": "Workplace Labs",
     "url": "https://workplacelabs.io"
   },
-  "metadata": {
-    "description": "Pip, the personal AI toolkit mentor, and the skills he helps people adopt."
-  },
+  "description": "Pip, the personal AI toolkit mentor, and the skills he helps people adopt.",
   "plugins": [
     {
       "name": "pip-mentor",
-      "description": "Pip is a personal AI toolkit mentor from Workplace Labs. He helps a person set up and personalize their AI assistant (their Sidekick), find, vet, install and adopt skills, create their own skills and reusable prompts, build small AI-powered tools, improve their AI fluency, and keep their toolkit small and working.",
-      "version": "0.7.9",
+      "description": "Pip helps you set up your AI assistant and find, create and adopt skills, one step at a time.",
+      "version": "0.8.0",
       "author": {
         "name": "Workplace Labs",
         "url": "https://workplacelabs.io"
@@ -25,8 +23,8 @@
     },
     {
       "name": "interview-guide",
-      "description": "Builds a structured behavioral interview for one job, using the method of Dave Dubin, PhD, of People Strategies. From a job title, a level and an optional job description, it works out what the job comes down to, then writes one past-behavior question per competency with follow-up probes and a 5 to 1 rating scale of observable behaviors, and closes with a realistic job preview. After an interview it matches the interviewer's notes to the scale and suggests a score.",
-      "version": "0.11.3",
+      "description": "Builds a structured behavioral interview for the job you are hiring for, with a one-page scorecard and help scoring your notes. By Dave Dubin, PhD.",
+      "version": "0.12.0",
       "author": {
         "name": "Dave Dubin, PhD, People Strategies",
         "url": "https://people-strategies.com/structured-interview-maker/"
@@ -40,8 +38,8 @@
     },
     {
       "name": "meeting-partner",
-      "description": "Milo is a meeting partner for the whole life of a meeting. He helps decide whether to meet or attend, drafts decision-focused invites, agendas and attendee lists, prepares the person as organizer or attendee, helps them show up and contribute well, and after the meeting turns a transcript or rough notes into meeting notes plus a short private coaching tip.",
-      "version": "0.5.0",
+      "description": "Milo helps you decide whether to meet, write the invite and agenda, prepare, and turn notes into follow-ups.",
+      "version": "0.5.1",
       "author": {
         "name": "Workplace Labs",
         "url": "https://workplacelabs.io"

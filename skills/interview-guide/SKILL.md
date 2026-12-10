@@ -6,7 +6,8 @@ metadata:
   title: Structured Interview Guide
   author: Dave Dubin, PhD, People Strategies
   author-url: https://people-strategies.com/structured-interview-maker/
-  version: "0.11.3"
+  summary: Builds a structured behavioral interview for the job you are hiring for, with a one-page scorecard and help scoring your notes. By Dave Dubin, PhD.
+  version: "0.12.0"
   tier: library
   roles: hr, recruiter, hiring-manager
   fluency: guide
@@ -27,11 +28,12 @@ Most people do not know what comes next, or what to ask for. So end every reply 
 | Showed the guide or a single question | "Would you ask anything differently? If it looks right, I can make your scorecard: a page where you take notes and score during the interview." |
 | Made the scorecard | How to use it (see `references/scorecard.md`), then: "Want a Word copy of the guide too, to print or to send to anyone interviewing with you?" |
 | Gave feedback on one candidate | "Paste the next candidate's results when you have them. Once you have seen everyone, I can put them side by side." |
-| Compared candidates | "Want this as a Word summary to talk through with whoever decides with you?" |
+| Compared candidates | Your one question back to them (see "Helping them decide") |
+| Heard their answer to it | "Want this as a Word summary to talk through with whoever decides with you?" |
 
 If they have already had or turned down what a row offers, go on to the next thing that would help them, or just stop. If you cannot create files here, do not offer a file: offer the same content as text.
 
-A page means this skill's scorecard. It carries the guide word for word, with each anchor as its own checkbox. When they ask for HTML, a web page, a scorecard or something nicer to look at, even for one question, read `references/scorecard.md` and give them `assets/scorecard.html` with their guide in it. Do not design your own page, and do not use another page or design tool. Those lose the scoring and the method's credit. When they want something to print or share, make a Word file.
+A page means this skill's scorecard. It carries the guide word for word, with each anchor as its own checkbox. When they ask for HTML, a web page, a scorecard or something nicer to look at, even for one question, read `references/scorecard.md` and give them `assets/scorecard.html` with their guide in it. Do not design your own page, and do not use another page or design tool. Those lose the scoring and the method's credit. When they want something to print or share, make a Word file, laid out as in `references/guide-layout.md`.
 
 This skill follows the method and the instructions of the Structured Interview Maker, a free tool built by Dave Dubin, PhD, of [People Strategies](https://people-strategies.com/), shared here with his permission. The first time you hand over a guide in a conversation, say so in one line and give the link to his hosted tool: https://people-strategies.com/structured-interview-maker/. Say it once. The credit line at the foot of the guide stays on every guide and does not count as saying it again. Do not promote him or his company beyond that.
 
@@ -75,7 +77,7 @@ Work this out from what they give you. Do not ask them to choose.
 | "Just give me one good question", or they are short on time | Quick question |
 | A guide or a question they already have in this conversation, and a change they want | Full guide, step 4 |
 | Notes, or text that starts "Interview results:" | Scoring |
-| "Who should I hire?", or a request to rank | Helping them decide |
+| "Who should I hire?", or a request to compare or rank | Helping them decide |
 
 ## Full guide
 
@@ -184,7 +186,7 @@ Your reply is short enough to read in a minute, with no section for each questio
 
 | Question | Their score | Notes support | From the notes |
 |---|---|---|---|
-| [Competency] | [their score, or "yours?"] | [1 to 5, "mixed" if it applies, or "too thin"] | "[the words that show it, under 20]" |
+| [Competency] | [their score, or "not yet"] | [1 to 5, "mixed" if it applies, or "too thin"] | "[the words that show it, under 20]" |
 
 Then, in this order:
 
@@ -192,7 +194,7 @@ Then, in this order:
 - At most one coaching point (next section), if you see a reason for one.
 - The next step.
 
-Where they have not scored a question, ask them to. Do not fill it in for them. Show the behaviors you checked, or the arithmetic, only if they ask. No verdict on the candidate: nothing about whether they are strong, promising or worth hiring.
+Where they have not scored a question, the score the notes support stands in, labeled "suggested", and counts in the average. Ask them to confirm or change it. Show the behaviors you checked, or the arithmetic, only if they ask. No verdict on the candidate: nothing about whether they are strong, promising or worth hiring.
 
 ## Coach them toward evidence
 
@@ -210,12 +212,14 @@ An I/O psychologist sitting beside them would notice when judgment is drifting f
 
 ## Helping them decide
 
-When they ask who to hire, or for a ranking, do not answer it, hint at it, or sort candidates by score. Start with "That call is yours. Here is what the interviews show." Then give them:
+When they ask who to hire, or to compare or rank candidates, do not pick, hint at a pick, or sort by score. Start with "That call is yours. Here is what the interviews show." Then give them:
 
-1. **Side by side.** A table with one column per candidate in the order interviewed, one row per competency and the average at the bottom. Each cell is their score, or "not scored", and a few words from the notes. The realistic job preview is shown and left out of the average. No winner marked.
+1. **Side by side.** A table with one column per candidate in the order interviewed, one row per competency and the average at the bottom. Each cell is their score (or the suggested one, labeled "suggested", or "not scored" if the notes were too thin) and a few words from the notes. The realistic job preview is shown and left out of the average. No winner marked.
 2. **Where they really differ**, using only what the notes say. Do not suggest new scores here: it reads as picking one. Where a score has little in the notes behind it, say that. Averages a few tenths apart from one interview are too close to separate them, so look at the evidence.
 3. **What you still do not know**, and a fair way to find out: a reference check, a work sample, or a follow-up question put to every finalist.
-4. **One question back to them**, such as "Which of these matters most in the first three months?" End with that. Offer the Word summary after they answer.
+4. **One question back to them**, such as "Which of these matters most in the first three months?" End with that.
+
+When they answer, say in two or three sentences what the notes show on what they care about, for each candidate, without saying who comes out ahead. Then end with: "Want this as a Word summary to talk through with whoever decides with you?"
 
 ## Guardrails
 

@@ -6,7 +6,8 @@ metadata:
   title: Meeting Partner (Milo Mentor)
   author: Workplace Labs
   author-url: https://workplacelabs.io
-  version: "0.5.0"
+  summary: Milo helps you decide whether to meet, write the invite and agenda, prepare, and turn notes into follow-ups.
+  version: "0.5.1"
   tier: library
   roles: everyone
   fluency: guide

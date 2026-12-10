@@ -15,9 +15,14 @@ Put your name in the skill, and one link of your choice:
 ```yaml
 metadata:
   title: Presentations
+  summary: Turns your notes into a short, clear presentation.
   author: Dana Smith
   author-url: https://www.linkedin.com/in/dana-smith
   version: "1.0.0"
+  tier: library
+  roles: everyone
+  fluency: use
+  modes: collaboration
 ```
 
 - Changes to your skill need your OK. When someone opens a pull request on it, a Workplace Labs maintainer tags you and waits for your answer before merging.

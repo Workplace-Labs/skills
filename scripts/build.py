@@ -14,7 +14,7 @@ Generated outputs (never edit by hand):
     catalog.json                    the one list of skills and blueprints
     skills/pip-mentor/catalog.json      the copy Pip carries when he cannot fetch
     skills/pip-mentor/blueprints/       the blueprints Pip carries when he cannot fetch
-    skills/pip-mentor/library/          the other skills Pip carries (no assets/), with SKILL.md renamed
+    skills/pip-mentor/library/          the other skills Pip carries, with SKILL.md renamed
                                     to SKILL.source.md so installers do not find them
     docs/library.md                 the library as a page for people: Core first, then the rest
     dist/<name>.zip                 upload packages, SKILL.md at the top (only with --zip)
@@ -53,7 +53,7 @@ BUNDLE_FOLDERS = ("blueprints", "library")
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MAX_NAME = 64
 MAX_DESCRIPTION = 1024
-MAX_PLUGIN_DESCRIPTION = 500  # claude.ai rejects or warns about a longer plugin description
+MAX_SUMMARY = 200  # the plugin listing's text; claude.ai rejects or warns above 500
 MAX_SKILL_LINES = 500
 BLUEPRINT_HEADINGS = ("## Outcome", "## When it fits", "## Facilitation", "## Done when", "## Never")
 ZIP_TIMESTAMP = (2026, 1, 1, 0, 0, 0)
@@ -201,9 +201,12 @@ def load_skills(root: Path, problems: list[str]) -> list[dict]:
         extra = meta.get("metadata") or {}
         if not all(isinstance(v, str) for v in extra.values()):
             problems.append(f"{skill_file}: metadata values must be strings")
-        for key in ("title", "author", "version"):
+        for key in ("title", "summary", "author", "version"):
             if not extra.get(key):
                 problems.append(f"{skill_file}: metadata.{key} is required")
+        summary = str(extra.get("summary", ""))
+        if len(summary) > MAX_SUMMARY:
+            problems.append(f"{skill_file}: metadata.summary is {len(summary)} characters, limit is {MAX_SUMMARY}")
         author_url = extra.get("author-url", "")
         if author_url and not author_url.startswith("https://"):
             problems.append(f"{skill_file}: metadata.author-url must start with https://")
@@ -213,6 +216,7 @@ def load_skills(root: Path, problems: list[str]) -> list[dict]:
                 "id": name,
                 "name": extra.get("title", name),
                 "description": " ".join(str(meta.get("description", "")).split()),
+                "summary": summary,
                 "version": extra.get("version", ""),
                 "author": extra.get("author", ""),
                 "author_url": author_url,
@@ -315,22 +319,11 @@ def plugin_info(skill: dict) -> dict:
         author["url"] = skill["author_url"]
     return {
         "name": skill["id"],
-        "description": whole_sentences(skill["description"], MAX_PLUGIN_DESCRIPTION),
+        "description": skill["summary"],
         "version": skill["version"],
         "author": author,
         "license": "Apache-2.0",
     }
-
-
-def whole_sentences(text: str, limit: int) -> str:
-    """As many whole sentences from the start of text as fit in limit."""
-    kept = ""
-    for sentence in re.split(r"(?<=\.)\s+", text):
-        longer = f"{kept} {sentence}".strip()
-        if len(longer) > limit:
-            break
-        kept = longer
-    return kept or text[: limit - 3].rstrip() + "..."
 
 
 def build_marketplace(catalog: dict) -> dict:
@@ -351,7 +344,7 @@ def build_marketplace(catalog: dict) -> dict:
     return {
         "name": MARKETPLACE_NAME,
         "owner": {"name": catalog["publisher"], "url": PUBLISHER_URL},
-        "metadata": {"description": "Pip, the personal AI toolkit mentor, and the skills he helps people adopt."},
+        "description": "Pip, the personal AI toolkit mentor, and the skills he helps people adopt.",
         "plugins": plugins,
     }
 
@@ -439,8 +432,6 @@ def generated_files(root: Path, catalog: dict) -> dict[Path, bytes]:
         for source in sorted(folder.rglob("*")):
             if source.is_file() and source.name != ".DS_Store":
                 relative = source.relative_to(folder)
-                if relative.parts[0] == "assets":
-                    continue  # pages and templates ship with the skill; Pip only needs what he reads
                 if relative == Path("SKILL.md"):
                     relative = Path(BUNDLED_SKILL_FILE)
                 files[pip / "library" / skill["id"] / relative] = source.read_bytes()
