@@ -6,7 +6,7 @@ If you have worked out a skill that does a job well with AI, we would like to sh
 
 - A skill you use yourself, and that works.
 - One skill per job. If the library already has a skill for that job, suggest improvements to its owner.
-- Name it `my-<job>`, for example `my-presentations`. Format rules are in [AGENTS.md](AGENTS.md).
+- Name it for what someone would start typing, for example `presentations`. No prefix. Format rules are in [AGENTS.md](AGENTS.md).
 
 ## You stay the owner
 
@@ -35,7 +35,7 @@ Everything here is Apache-2.0. You keep the copyright in what you contribute.
 
 ## How to submit
 
-1. Add your skill as `skills/my-<job>/SKILL.md`.
+1. Add your skill as `skills/<name>/SKILL.md`.
 2. Run `uv run scripts/build.py` and commit the result.
 3. Open a pull request.
 

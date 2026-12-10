@@ -9,7 +9,7 @@ fluency: guide
 modes: [collaboration]
 prerequisites: []
 installs:
-  - my-interview-guide
+  - interview-guide
 ---
 
 # Build Your First Structured Interview
@@ -63,13 +63,13 @@ Ask at most three questions, one at a time. Skip any that their Sidekick, your n
 
 ### 4. Save what you learned
 
-Read the three context files in the skill's `references/` so you know the lines, then fill in what you have. Do not ask more questions now.
+Read the blank forms in the skill's `references/templates/` so you know the lines, then fill in what you have in files of the same name in their toolkit. Do not ask more questions now.
 
-- `my-company.md`: the company overview you already have, and what they said is hard.
-- `my-interview-standards.md`: required competencies or values, and any policy, scale or template. If they pasted a policy, summarize it in plain words.
-- `## My preferences` in the skill: the jobs they hire for most. Their role stays in their Sidekick.
+- `company-profile.md`: the company overview you already have, and what they said is hard.
+- `company-interview-standards.md`: required competencies or values, and any policy, scale or template. If they pasted a policy, summarize it in plain words.
+- `skill-interview-guide.md`: the jobs they hire for most. Their role stays in their profile.
 
-Show what you will write and where, and get a yes. Leave blank lines blank. If you cannot edit the installed skill, keep the text for the next step and give them the filled-in files to keep.
+Show what you will write and where, and get a yes. Leave blank lines blank. If you cannot write files here, keep the text for the next step and give them the filled-in files to keep.
 
 If something in their policy conflicts with the skill's rules, for example a required question that asks about something on the fairness list, point it out once, kindly. The decision about their policy is theirs. The skill still follows its own rules.
 
@@ -99,7 +99,7 @@ Mark the win: they have an interview they can run this week. Say once, here and 
 
 Then one offer, the return visit: "After your first interview, open the page, type your notes under each question and choose 'Check all from my notes'. Paste the text it gives you into your assistant, and paste the reply back. The page shows which behaviors your notes support and suggests a score. The score is still yours." If they have the guide as text instead, the return visit is "say 'score my interview notes' and paste them, with initials instead of the candidate's name".
 
-If they have a past guide they like, tell them they can add it to `my-example-guides.md` another time. A list of unstructured questions is not an example, so do not save one.
+If they have a past guide they like, tell them they can add it to `company-example-interview-guides.md` another time. A list of unstructured questions is not an example, so do not save one.
 
 Record in toolkit notes: installed, the job, where their interview page is, which context files have content, and that the return visit is pending.
 
@@ -109,10 +109,10 @@ The page and the skill handle scoring without you. The next time the person call
 
 ## Outputs
 
-- `my-interview-guide` installed.
+- `interview-guide` installed.
 - An interview page for that job, with their company context in it, or the guide as text.
 - One guide for a real job.
-- The three context files and `## My preferences`, filled in as far as the person chose.
+- The company files and `skill-interview-guide.md` in their toolkit, filled in as far as the person chose.
 - A line in Pip's toolkit notes.
 
 ## Done when

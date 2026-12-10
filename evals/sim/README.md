@@ -41,5 +41,5 @@ One file in `scenarios/`:
 - It covers assistants that run commands, and only Claude Code so far. Installing through the Claude Plugins menu, or uploading a ZIP in Gemini or Copilot, is still checked by hand.
 - The assistant can see who is signed in on the machine. `run.py` replaces the tester's name and email in the saved transcript and counts how often they appeared, but the assistant may still have used them. None appeared in the December 2026 runs.
 - The assistant can only write inside the throwaway folder, and is told that folder is the person's home. Nothing is written elsewhere on the machine.
-- Claude Code will not let the assistant edit an installed skill's files in this mode, so a scenario that needs Pip to write `## My preferences` cannot pass yet. `update-keeps-preferences` shows this.
+- Claude Code will not let the assistant edit an installed skill's files in this mode. Personal files live in the toolkit folder instead, which it can write.
 - The judge is a model. Read the transcript before acting on a pass or a miss.

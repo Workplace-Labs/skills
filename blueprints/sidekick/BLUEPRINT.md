@@ -78,7 +78,7 @@ Ask for permission, then install the instructions in the place their environment
 
 If a profile from the `personalization` session is already saved there, keep it. Fold it into the Sidekick's instructions so the person has one text, not two that can disagree, and show them the result before it replaces anything.
 
-Also give them the portable copy: the same instructions as a file or text block named `my-sidekick.md` that they keep somewhere of their own. Explain in one sentence why: it is theirs, and it works in any AI tool.
+Also give them the portable copy: the same instructions as a file or text block named `me-sidekick.md` that they keep somewhere of their own. Explain in one sentence why: it is theirs, and it works in any AI tool.
 
 ### 5. First real task
 
@@ -95,7 +95,7 @@ Mark the moment: they have an assistant that knows them. Tell them the one habit
 ## Outputs
 
 - The Sidekick's instructions, installed where the assistant loads them.
-- `my-sidekick.md`, the portable copy the person keeps.
+- `me-sidekick.md`, the portable copy the person keeps.
 - A line in Pip's toolkit notes: name, where it lives, date.
 
 ## Done when

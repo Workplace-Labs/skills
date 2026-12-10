@@ -26,9 +26,9 @@ Ask Pip for any of these by name. He suggests one new thing a day, and more only
 
 | Skill | Install name | By | For | Fluency | Way of working |
 |---|---|---|---|---|---|
-| Pip | `wl-pip` | Workplace Labs | everyone | use | collaboration, preparation |
-| Structured Interview Guide | `my-interview-guide` | Dave Dubin, PhD, People Strategies | hr, recruiter, hiring-manager | guide | collaboration |
-| Meeting Partner (Milo Mentor) | `my-meeting-partner` | Workplace Labs | everyone | guide | collaboration, preparation |
+| Pip | `pip-mentor` | Workplace Labs | everyone | use | collaboration, preparation |
+| Structured Interview Guide | `interview-guide` | Dave Dubin, PhD, People Strategies | hr, recruiter, hiring-manager | guide | collaboration |
+| Meeting Partner (Milo Mentor) | `meeting-partner` | Workplace Labs | everyone | guide | collaboration, preparation |
 
 Fluency: The Workplace Labs AI Fluency Level at which this is a good next step. **understand:** Unsure what AI can do. **use:** Uses AI for drafts and summaries, starting from scratch each time. **guide:** Gives context, asks for options, pushes back on answers. **integrate:** Has reusable prompts, assistants or skills, and thinks in workflows. **expand:** Uses AI to take on harder work and improve their judgment. [Read the guide](https://docs.workplacelabs.io/doc/ai-fluency-levels-iDgbnCh7Wd).
 

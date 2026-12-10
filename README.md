@@ -10,19 +10,19 @@ He is a mentor, not a product catalog. Ask him to set up your assistant so it kn
 
 1. Open Plugins in the sidebar and choose Add, then "Add marketplace", then "Add from a repository".
 2. Enter `Workplace-Labs/skills`.
-3. Add the plugin named `wl-pip`. Code execution has to be on in Settings.
+3. Add the plugin named `pip-mentor`. Code execution has to be on in Settings.
 
 **If your assistant can run commands** (Claude Code, Cursor, Codex and similar):
 
 ```
-npx skills add Workplace-Labs/skills --skill wl-pip
+npx skills add Workplace-Labs/skills --skill pip-mentor
 ```
 
-In Claude Code you can also run `/plugin install wl-pip --marketplace Workplace-Labs/skills`.
+In Claude Code you can also run `/plugin install pip-mentor --marketplace Workplace-Labs/skills`.
 
 **In Gemini or Copilot:**
 
-1. Download [wl-pip.zip](https://github.com/Workplace-Labs/skills/releases/latest/download/wl-pip.zip). Do not unzip it.
+1. Download [pip-mentor.zip](https://github.com/Workplace-Labs/skills/releases/latest/download/pip-mentor.zip). Do not unzip it.
 2. Upload it where your assistant adds skills.
 
 ## The three things everyone sets up

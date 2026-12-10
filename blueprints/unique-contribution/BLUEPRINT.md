@@ -123,7 +123,7 @@ If they have already pasted personal material into an employer-controlled conver
 
 ### 7. Teach the Sidekick to use it
 
-Add the "What I am working toward" section from `references/contribution-profile.md` to the Sidekick's instructions, with permission, in the same way the Sidekick was installed. If they keep a portable `my-sidekick.md`, update it too. If they do not have one, offer to make one. It is optional.
+Add the "What I am working toward" section from `references/contribution-profile.md` to the Sidekick's instructions, with permission, in the same way the Sidekick was installed. If they keep a portable `me-sidekick.md`, update it too. If they do not have one, offer to make one. It is optional.
 
 Explain to the person, with one or two examples from their own profile, what will be different: for instance, that the Sidekick will now point out when a request cuts against time they wanted to protect, or will offer to coach instead of doing a task in an area they want to grow in.
 
@@ -139,8 +139,8 @@ Close by marking what they did. This was real work. It is enough for today.
 
 ## Outputs
 
-- `my-contribution.md`: the one-page contribution profile, kept where the person chooses.
-- A "What I am working toward" section in the Sidekick's instructions and in `my-sidekick.md`.
+- `me-contribution.md`: the one-page contribution profile, kept where the person chooses.
+- A "What I am working toward" section in the Sidekick's instructions and in `me-sidekick.md`.
 - One status line in Pip's toolkit notes. No content from the conversation goes in the notes.
 
 One profile is enough. Do not produce additional documents.

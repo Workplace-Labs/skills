@@ -103,13 +103,13 @@ Show the draft. Point to the two or three lines that matter most. Revise until t
 
 Then put it in place, with permission, in the form their platform supports (see Pip's `references/platforms.md`):
 
-- **Where skills work:** a skill named `my-job-descriptions`, with the two framework files in its `references/` folder. Follow Pip's `references/installing-skills.md`.
+- **Where skills work:** a skill named `job-descriptions`, with the two framework files in its `references/` folder. Follow Pip's `references/installing-skills.md`.
 - **Where custom assistants work** (a Project, a Copilot agent, or whatever their tool calls a custom assistant): the instructions as system instructions, and the two framework files uploaded as knowledge. If you cannot create the assistant yourself, the person builds it. Give them the instructions and the two files, and walk them through it one step at a time.
 - **Anywhere else:** a saved prompt they paste at the start of a chat. The template works without the framework files.
 
 Hand over the two framework files exactly as they are in your copy of this blueprint, as downloads or as text to save. Do not rewrite them from memory.
 
-Also give them a portable copy named `my-job-description-assistant.md`.
+Also give them a portable copy named `skill-job-descriptions.md` for their toolkit, and save their company overview as `company-profile.md` if they do not have one.
 
 ### 7. Try it, then close
 
@@ -121,7 +121,7 @@ Mark the win: one real job description, and an assistant that knows their compan
 
 - A reviewed job description for a real role.
 - Their job description assistant, in place where their platform loads it.
-- `my-job-description-assistant.md`, the portable copy.
+- `skill-job-descriptions.md`, the portable copy.
 - A line in Pip's toolkit notes: what was built, where it lives, date.
 
 ## Done when

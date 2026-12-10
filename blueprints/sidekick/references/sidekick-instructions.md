@@ -51,6 +51,6 @@ When my role, goals or preferences change, I will tell you. If something I say c
 
 - **Three ways of working** comes from the Workplace Labs "Three Ways to Work with AI" framework: for me, with me, help me prepare. Keep all three. The third is what stops a Sidekick from doing work the person needs to do themselves.
 - **Employer-controlled assistants:** keep "Who you work with" to professional facts. Leave out anything personal the person has not chosen to put there.
-- **Where direct invocation of Pip exists** (the Sidekick can load the `wl-pip` skill in the same environment), say so in the toolkit section. Where it does not, keep the "suggest I ask for Pip" wording. Do not claim an ability the platform lacks.
+- **Where direct invocation of Pip exists** (the Sidekick can load the `pip-mentor` skill in the same environment), say so in the toolkit section. Where it does not, keep the "suggest I ask for Pip" wording. Do not claim an ability the platform lacks.
 - **Length limits:** some platforms cap custom instructions. If the draft is too long, cut "A typical week" and the character line before anything in Honesty or Three ways of working.
 - **After the `unique-contribution` session**, a short "What I am working toward" section is added to these instructions. Do not add it here.

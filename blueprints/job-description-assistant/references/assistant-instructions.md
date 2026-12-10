@@ -53,6 +53,6 @@ When a draft misses, ask me whether the instructions should change. If you can e
 
 ## Where it goes
 
-- **As a skill:** the text above becomes the body of `my-job-descriptions/SKILL.md`, with a description such as "Writes and improves job descriptions for [company], starting from the work the job involves. Use when drafting, refreshing or reviewing a job description or job posting." Copy the two framework files into its `references/` folder. Put the standards under a final `## My preferences` heading so they survive updates.
+- **As a skill:** the text above becomes the body of `job-descriptions/SKILL.md`, with a description such as "Writes and improves job descriptions for [company], starting from the work the job involves. Use when drafting, refreshing or reviewing a job description or job posting." Copy the two framework files into its `references/` folder. Have it read `company-profile.md` from their toolkit, if there is one.
 - **As a custom assistant:** the text is the system instructions. Upload the two framework files as knowledge.
 - **As a saved prompt:** the text alone. It works without the framework files.

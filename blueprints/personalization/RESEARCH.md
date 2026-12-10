@@ -20,4 +20,4 @@ This session is adapted from the Workplace Labs guide "AI Chat App Personalizati
 
 ## Validation
 
-None yet. The session has not been run in scenario tests or with real people. Where each product keeps its personalization settings comes from `skills/wl-pip/references/platforms.md`, which records what was checked and when.
+None yet. The session has not been run in scenario tests or with real people. Where each product keeps its personalization settings comes from `skills/pip-mentor/references/platforms.md`, which records what was checked and when.

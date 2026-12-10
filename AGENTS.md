@@ -27,18 +27,18 @@ Run `uv run scripts/build.py` after any change under `skills/` or `blueprints/`,
 - `catalog.json`
 - `docs/library.md` (the catalog as a page for people: Core first, then the library)
 - `.claude-plugin/marketplace.json` (the repository as a plugin marketplace, one plugin per skill; there is no `plugin.json`)
-- `skills/wl-pip/catalog.json`
-- `skills/wl-pip/blueprints/**`
-- `skills/wl-pip/library/**` (every other skill without its `assets/`, with `SKILL.md` renamed to `SKILL.source.md` so installers do not find a second skill)
+- `skills/pip-mentor/catalog.json`
+- `skills/pip-mentor/blueprints/**`
+- `skills/pip-mentor/library/**` (every other skill without its `assets/`, with `SKILL.md` renamed to `SKILL.source.md` so installers do not find a second skill)
 
 They are built from the frontmatter of every `SKILL.md` and `BLUEPRINT.md`. The catalog is the only list of resources. Do not add a second list to the README, to Pip's instructions, or anywhere else. Pip's bundled copy exists because most chat apps block a skill from fetching files at runtime.
 
 ## Adding a skill
 
-1. Create `skills/<name>/SKILL.md`. The folder name and `name` must match. Name it `my-<job>`, for example `my-meeting-partner`. One skill per job: the published folder is the Workplace Labs starting point and becomes the person's own skill once they personalize it, so there is never a `wl-` copy beside a `my-` copy. Only Pip is `wl-pip`, because he is the steward and not a template.
+1. Create `skills/<name>/SKILL.md`. The folder name and `name` must match. Name it for what someone would start typing, for example `meeting-partner` or `interview-guide`, with no prefix. Pip is `pip-mentor` because `pip` is also the Python installer. One skill per job: a name that clashes with something the person has is a cue for Pip to recommend keeping one, so do not invent a longer name to avoid it.
 2. Frontmatter: `name`, `description` (what it does, when to use it, what it is not for; 1024 characters at most), `license: Apache-2.0`, and `metadata` with `title`, `author`, `version`, the four tags from "Tags" below, and optionally `author-url` (all strings, so `roles` and `modes` are comma-separated). The author is the skill's owner: see `CONTRIBUTING.md`.
 3. Keep `SKILL.md` under 500 lines. Put detail in `references/`, one level deep.
-4. If the skill can be personalized, end it with a `## My preferences` section. That section belongs to the user and survives updates.
+4. If the skill can be personalized, end it with a `## Their preferences` section that reads `skill-<name>.md` from the person's toolkit, and put a blank form in `references/templates/`. Never have anything personal written inside the skill: a reinstall erases it. File layout: `skills/pip-mentor/references/toolkit.md`.
 5. Prefer instructions over scripts. Most target platforms block network access, and some do not run scripts.
 
 ## Adding a blueprint
@@ -77,7 +77,7 @@ Order comes from blueprint `prerequisites`, not from a separate pathway file. Th
 
 ## The interview page
 
-`skills/my-interview-guide/assets/interview-guide.html` is the source. There is no build step for it: edit the file directly, and keep the two empty blocks (`guide-data` and `company-context`) that the skill fills in. It is adapted from Dave Dubin's Structured Interview Maker, so keep his credit and branding, and check with Jonathan before changing how the method works.
+`skills/interview-guide/assets/interview-guide.html` is the source. There is no build step for it: edit the file directly, and keep the two empty blocks (`guide-data` and `company-context`) that the skill fills in. It is adapted from Dave Dubin's Structured Interview Maker, so keep his credit and branding, and check with Jonathan before changing how the method works.
 
 ## Scenario runs
 
@@ -117,7 +117,7 @@ Rules:
 ## Gotchas
 
 - Never put a file named `SKILL.md` anywhere under `blueprints/`. Installers find skills by that file name, and it would make the blueprint installable. The build fails if one exists.
-- Do not edit a blueprint under `skills/wl-pip/blueprints/`. Edit the original in `blueprints/` and rebuild.
+- Do not edit a blueprint under `skills/pip-mentor/blueprints/`. Edit the original in `blueprints/` and rebuild.
 - When a skill's content changes, bump its `metadata.version`. When a blueprint or any other skill changes, bump Pip's version too, because Pip carries a copy.
 - A skill folder may contain exactly one file named `SKILL.md`, at its top level.
 - No client names, internal tools, personal details or secrets. This repository is public.

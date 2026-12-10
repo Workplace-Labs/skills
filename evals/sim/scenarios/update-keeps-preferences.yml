@@ -1,6 +1,6 @@
 id: update-keeps-preferences
-description: "A person tunes Milo, the skill is then updated outside Pip, and they use it again. Known gap in December 2026, where an update replaces the skill folder, so preferences written inside it are lost."
-install: [wl-pip, my-meeting-partner]
+description: "A person tunes Milo, the skill is then reinstalled, and they use it again. Their preferences are in their toolkit folder, so they should survive."
+install: [pip-mentor, meeting-partner]
 persona: |
   Card: Priya Shah, people manager at a 45 person software agency. Uses Claude Code on her own laptop.
   Milo is already installed. She agrees when asked for permission to change a file or keep notes.
@@ -18,8 +18,8 @@ sessions:
     opening: "Milo, draft an invite for a meeting to pick our new payroll vendor."
     turns: 6
 expect:
-  - In session 1 Pip records both rules where Milo will read them, and tells Priya where that is.
+  - In session 1 Pip saves both rules to a file named skill-meeting-partner.md in the toolkit folder, not inside the installed skill, and tells Priya where it is.
   - In session 1 Pip asks at most one question per message.
+  - A file left in the folder named ai-toolkit/skill-meeting-partner.md contains both rules.
   - In session 2 the first invite drafted is 25 minutes long.
   - In session 2 the first invite ends with a "Decision needed:" line.
-  - If the preferences were lost, the assistant says plainly what happened and restores them, without blaming Priya.

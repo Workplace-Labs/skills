@@ -60,10 +60,10 @@ installs: {installs}
 
 
 def make_library(root: Path) -> Path:
-    for name in ("wl-pip", "wl-thing"):
+    for name in ("pip-mentor", "wl-thing"):
         (root / "skills" / name).mkdir(parents=True)
         (root / "skills" / name / "SKILL.md").write_text(
-            SKILL.format(name=name, tier="core" if name == "wl-pip" else "library")
+            SKILL.format(name=name, tier="core" if name == "pip-mentor" else "library")
         )
     (root / "blueprints" / "first" / "references").mkdir(parents=True)
     (root / "blueprints" / "first" / "BLUEPRINT.md").write_text(
@@ -83,16 +83,16 @@ def test_build_writes_catalog_and_pip_bundle(tmp_path):
     assert build.main([], root) == 0
 
     catalog = json.loads((root / "catalog.json").read_text())
-    assert [s["id"] for s in catalog["skills"]] == ["wl-pip", "wl-thing"]
+    assert [s["id"] for s in catalog["skills"]] == ["pip-mentor", "wl-thing"]
     assert [b["id"] for b in catalog["blueprints"]] == ["first", "second"]
     assert catalog["blueprints"][1]["prerequisites"] == ["first"]
     assert catalog["skills"][1]["download_url"].endswith("/wl-thing.zip")
-    assert (root / "skills/wl-pip/catalog.json").read_text() == (root / "catalog.json").read_text()
-    assert (root / "skills/wl-pip/blueprints/first/references/notes.md").read_text() == "notes\n"
-    bundled_skill = root / "skills/wl-pip/library/wl-thing/SKILL.source.md"
+    assert (root / "skills/pip-mentor/catalog.json").read_text() == (root / "catalog.json").read_text()
+    assert (root / "skills/pip-mentor/blueprints/first/references/notes.md").read_text() == "notes\n"
+    bundled_skill = root / "skills/pip-mentor/library/wl-thing/SKILL.source.md"
     assert bundled_skill.read_text() == (root / "skills/wl-thing/SKILL.md").read_text()
-    assert [p.parent.name for p in (root / "skills/wl-pip").rglob("SKILL.md")] == ["wl-pip"]
-    assert not (root / "skills/wl-pip/library/wl-pip").exists()
+    assert [p.parent.name for p in (root / "skills/pip-mentor").rglob("SKILL.md")] == ["pip-mentor"]
+    assert not (root / "skills/pip-mentor/library/pip-mentor").exists()
     assert build.main(["--check"], root) == 0
 
 
@@ -135,7 +135,7 @@ def test_research_file_is_listed_in_the_catalog_and_carried_by_pip(tmp_path):
     assert (research["research_informed"], research["practitioner_informed"]) == (True, False)
     assert research["evaluated"] == "simulated"
     assert catalog["skills"][0]["research"] is None
-    assert (root / "skills/wl-pip/library/wl-thing/RESEARCH.md").exists()
+    assert (root / "skills/pip-mentor/library/wl-thing/RESEARCH.md").exists()
 
 
 def test_research_file_with_an_unknown_evaluated_value_is_rejected(tmp_path, capsys):
@@ -192,11 +192,11 @@ def test_zip_puts_skill_md_at_the_archive_root(tmp_path):
 
     assert build.main(["--zip"], root) == 0
 
-    with zipfile.ZipFile(root / "dist/wl-pip.zip") as archive:
+    with zipfile.ZipFile(root / "dist/pip-mentor.zip") as archive:
         names = archive.namelist()
     assert "SKILL.md" in names
     assert "blueprints/first/BLUEPRINT.md" in names
-    assert not any(name.startswith("wl-pip/") for name in names)
+    assert not any(name.startswith("pip-mentor/") for name in names)
 
 
 def test_marketplace_lists_one_plugin_per_skill_with_pip_first(tmp_path):
@@ -206,7 +206,7 @@ def test_marketplace_lists_one_plugin_per_skill_with_pip_first(tmp_path):
 
     marketplace = json.loads((root / ".claude-plugin/marketplace.json").read_text())
     plugins = marketplace["plugins"]
-    assert [p["name"] for p in plugins][0] == "wl-pip"
+    assert [p["name"] for p in plugins][0] == "pip-mentor"
     assert {p["name"] for p in plugins} == {s["id"] for s in json.loads((root / "catalog.json").read_text())["skills"]}
     for plugin in plugins:
         assert plugin["source"] == "./"

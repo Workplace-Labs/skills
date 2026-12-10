@@ -12,9 +12,9 @@ Canonical sources (edit these):
 
 Generated outputs (never edit by hand):
     catalog.json                    the one list of skills and blueprints
-    skills/wl-pip/catalog.json      the copy Pip carries when he cannot fetch
-    skills/wl-pip/blueprints/       the blueprints Pip carries when he cannot fetch
-    skills/wl-pip/library/          the other skills Pip carries (no assets/), with SKILL.md renamed
+    skills/pip-mentor/catalog.json      the copy Pip carries when he cannot fetch
+    skills/pip-mentor/blueprints/       the blueprints Pip carries when he cannot fetch
+    skills/pip-mentor/library/          the other skills Pip carries (no assets/), with SKILL.md renamed
                                     to SKILL.source.md so installers do not find them
     docs/library.md                 the library as a page for people: Core first, then the rest
     dist/<name>.zip                 upload packages (only with --zip)
@@ -45,7 +45,7 @@ MARKETPLACE_NAME = "workplace-labs"
 MARKETPLACE_FILE = Path(".claude-plugin") / "marketplace.json"
 PUBLISHER_URL = "https://workplacelabs.io"
 
-PIP_SKILL = "wl-pip"
+PIP_SKILL = "pip-mentor"
 BUNDLED_SKILL_FILE = "SKILL.source.md"
 BUNDLE_FOLDERS = ("blueprints", "library")
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")

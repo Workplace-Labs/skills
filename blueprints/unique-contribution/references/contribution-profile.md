@@ -4,7 +4,7 @@ One page, in the person's words, that they can read, edit and choose where to sh
 
 ## Format
 
-Save as `my-contribution.md`. Keep each section to one to three lines. Mark anything uncertain with "(tentative)". Leave a heading empty when there is not enough to write. An honest blank is better than a plausible sentence.
+Save as `me-contribution.md`. Keep each section to one to three lines. Mark anything uncertain with "(tentative)". Leave a heading empty when there is not enough to write. An honest blank is better than a plausible sentence.
 
 ```markdown
 # My contribution

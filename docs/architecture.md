@@ -6,7 +6,7 @@ How the Workplace Labs skills and blueprints library is put together, why, and w
 
 | | What it is | Who it serves |
 |---|---|---|
-| **Pip** | A mentor, shipped as the skill `wl-pip`. Helps a person build and maintain their AI toolkit. | The toolkit |
+| **Pip** | A mentor, shipped as the skill `pip-mentor`. Helps a person build and maintain their AI toolkit. | The toolkit |
 | **Personalization** | The `personalization` blueprint. A short profile saved in the tool's own settings. The second Core step, after installing Pip. | Every conversation |
 | **Sidekick** | The person's own assistant, configured around them through a blueprint. Not a skill. | The person's work |
 | **Deeper personalization** | The `unique-contribution` blueprint. Adds what the person wants to contribute and become to an existing Sidekick. | What that work means |
@@ -26,7 +26,7 @@ Blueprints stay out of installers because installers find skills by the file nam
 `scripts/build.py` reads the frontmatter of every skill and blueprint and generates:
 
 - `catalog.json`: the only list of resources, with skills and blueprints in separate arrays. Intended to feed Pip, the website resource library and LearnHouse links.
-- Pip's bundled copy: `skills/wl-pip/catalog.json`, `skills/wl-pip/blueprints/` and `skills/wl-pip/library/`.
+- Pip's bundled copy: `skills/pip-mentor/catalog.json`, `skills/pip-mentor/blueprints/` and `skills/pip-mentor/library/`.
 - `dist/<name>.zip`: upload packages, attached to GitHub releases.
 
 `--check` fails when anything generated is stale. CI runs it.
@@ -55,17 +55,20 @@ Every skill is reviewed before it goes in, including Workplace Labs skills. Pip 
 
 ## What belongs to the person
 
-Three small Markdown files, kept apart:
+A few small Markdown files in one toolkit (`~/ai-toolkit/`, or a Project's files), outside every installed skill. Names start with what the file is about:
 
 | File | Holds | Notes |
 |---|---|---|
-| `my-sidekick.md` | The Sidekick's instructions | Portable copy of what is installed in their assistant |
-| `my-contribution.md` | The one-page contribution profile | The person chooses where it lives and what is shared |
-| `pip-toolkit-notes.md` | Platforms, installed skills, blueprint status, preferences, declined suggestions | Toolkit facts only. Never session content |
+| `START-HERE.md` | What is installed and why, what each file is for, session status | The map, kept by Pip. Never session content |
+| `me-profile.md` | Who they are and how they like answers | Also saved in the tool's own settings |
+| `me-sidekick.md` | The Sidekick's instructions | Portable copy of what is installed in their assistant |
+| `me-contribution.md` | The one-page contribution profile | The person chooses where it lives and what is shared |
+| `company-<topic>.md` | Facts about their organization | Shared by any skill that needs them |
+| `skill-<name>.md` | Preferences for one skill | The skill reads it. What it says wins over the skill's defaults |
 
 Sharing follows three tests (secret, inner life, contribution at work). Professional conclusions may go into an employer-controlled assistant when the person selects them. The stories behind them do not. Nothing is copied between assistants automatically.
 
-Personalization of an installed skill lives in its final `## My preferences` section, which Pip preserves on update.
+Nothing personal is written inside an installed skill, so an update or reinstall cannot erase it. When two tools do a similar job, Pip says so and recommends keeping one.
 
 ## How Pip behaves
 
@@ -77,12 +80,12 @@ Personalization of an installed skill lives in its final `## My preferences` sec
 
 ## Milo
 
-`my-meeting-partner` is one skill for the whole life of a meeting, working in five modes: decide, design, prepare, show up and wrap up. It serves organizers and attendees. Sources are in `skills/my-meeting-partner/RESEARCH.md`: the published Dropbox design sprint findings, and two paid member guides whose use here is a deliberate decision.
+`meeting-partner` is one skill for the whole life of a meeting, working in five modes: decide, design, prepare, show up and wrap up. It serves organizers and attendees. Sources are in `skills/meeting-partner/RESEARCH.md`: the published Dropbox design sprint findings, and two paid member guides whose use here is a deliberate decision.
 
 Decisions:
 
 - Notes and coaching share one after-meeting pass. Separate tools would mean two runs after every meeting on platforms that load one prompt at a time.
-- The person's own notes format lives in `## My preferences`. If they already use a notes assistant, Milo skips notes and gives only the coaching tip.
+- The person's own notes format lives in `skill-meeting-partner.md`. If they already use a notes assistant, Milo skips notes and gives only the coaching tip.
 - Milo never writes to a calendar. The member guide's calendar interview is left out.
 - The blueprint includes a return visit after the meeting, and counts as done without it.
 
@@ -90,7 +93,7 @@ Decisions:
 
 Substantial resources carry a `RESEARCH.md`: what informed them, why key choices were made, and how they were tested. Three independent labels (`research_informed`, `practitioner_informed`, `evaluated`) are copied into the catalog so the website can show them from the same file Pip reads. Test evidence lives in `evals/` at the repository root, so it is not shipped inside installed skills. Rules and the attribution vocabulary are in AGENTS.md.
 
-Present for `wl-pip`, `my-meeting-partner`, `my-interview-guide`, `sidekick`, `unique-contribution` and `job-description-assistant`. Left out for `create-a-skill` and `adopt-meeting-partner`, which are small. Not added: `CITATION.cff`.
+Present for `pip-mentor`, `meeting-partner`, `interview-guide`, `sidekick`, `unique-contribution` and `job-description-assistant`. Left out for `create-a-skill` and `adopt-meeting-partner`, which are small. Not added: `CITATION.cff`.
 
 ## Intellectual foundations
 
@@ -102,14 +105,14 @@ Covey's four-part definition was confirmed from a publisher description. The per
 
 Verified by running it:
 
-- The `skills` CLI lists exactly `wl-pip` and `my-meeting-partner` from this repository, with and without `--full-depth`, and ignores `blueprints/` and Pip's bundled copies.
-- Installing `wl-pip` with the CLI carries the bundled catalog, blueprints and library.
+- The `skills` CLI lists exactly `pip-mentor` and `meeting-partner` from this repository, with and without `--full-depth`, and ignores `blueprints/` and Pip's bundled copies.
+- Installing `pip-mentor` with the CLI carries the bundled catalog, blueprints and library.
 - Build, staleness check, ZIP layout and research files, and the same check in GitHub Actions.
 - `claude plugin validate .` passes on the generated marketplace file.
 - The release workflow, in its earlier tag-driven form, produced the ZIPs as release files. It now runs on every push to main.
 - The public links, checked without signing in on 2026-12-09: both release downloads and the raw `catalog.json` return 200, and the `skills` CLI lists both skills from `Workplace-Labs/skills`.
 
-Verified in vendor documentation only: the platform capabilities in `skills/wl-pip/references/platforms.md`.
+Verified in vendor documentation only: the platform capabilities in `skills/pip-mentor/references/platforms.md`.
 
 Tested by simulation only: scenario runs in which a model played both Pip and a scripted user, recorded in `evals/pip/`. They found real gaps, since fixed, and they are not a substitute for trying Pip with people in the real products.
 
@@ -125,4 +128,4 @@ Deferred work is listed in [roadmap.md](roadmap.md).
 
 A blueprint execution engine, a dependency resolver, a packaging format, a memory service, a marketplace backend, a micro-app framework, a plugin marketplace file for ChatGPT or Claude Code, and Mia. A marketplace file is the likely next addition if workspace admins ask for one-click install: one `.claude-plugin/marketplace.json` would serve Claude Code, the `skills` CLI and ChatGPT workspaces, and it can be generated from the catalog.
 
-Mia, a possible leadership mentor, would reuse `my-contribution.md` as it is. Nothing in the profile is specific to Sidekick.
+Mia, a possible leadership mentor, would reuse `me-contribution.md` as it is. Nothing in the profile is specific to Sidekick.

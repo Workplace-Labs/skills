@@ -68,7 +68,7 @@ Find the right place in `references/platforms.md` in your skill folder: it is th
 
 If the tool also has a memory feature, say in one sentence how it differs: the profile is what they wrote and can read; memory is what the tool picks up by itself, and they can review or turn it off in settings. Do not change memory settings for them.
 
-Give them the same text as a copy named `my-ai-profile.md` to keep somewhere of their own.
+Give them the same text as a copy named `me-profile.md` to keep somewhere of their own.
 
 ### 4. See the difference
 
@@ -81,7 +81,7 @@ Mark it: their tool now knows them. Record it in your toolkit notes. The one thi
 ## Outputs
 
 - The profile, saved in the tool's personalization settings.
-- `my-ai-profile.md`, the copy the person keeps.
+- `me-profile.md`, the copy the person keeps.
 - A line in Pip's toolkit notes: where it is saved, and the date.
 
 ## Done when

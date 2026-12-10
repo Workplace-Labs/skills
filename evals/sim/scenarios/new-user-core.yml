@@ -1,6 +1,6 @@
 id: new-user-core
 description: A new person installs Pip and asks to get started. Covers the Core order and the personalization session.
-install: [wl-pip]
+install: [pip-mentor]
 persona: |
   Card: Maya Okafor, office manager at a 30 person landscaping company. She also handles hiring and payroll.
   She uses her own Claude account, a personal one, mostly to tidy up emails. She has never set up
