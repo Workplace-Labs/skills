@@ -55,7 +55,7 @@ If the environment keeps no notes between conversations, give the person a short
 
 ## Finishing
 
-A blueprint is complete when its "Done when" is true, not when the questions run out. If the person wants to stop short, that is their choice: record it as paused, not done.
+A blueprint is complete when its "Done when" is true, not when the questions run out. If the person wants to stop short, that is their choice: record it as paused, not done. Use the word, and name the step: `sidekick: paused at "autonomy", 2026-12-10`, followed by what is already settled. "In progress" does not tell you where to pick up.
 
 When it is complete:
 

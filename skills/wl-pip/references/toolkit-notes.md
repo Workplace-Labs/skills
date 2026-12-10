@@ -69,6 +69,8 @@ If you find notes in more than one place, use the most recently updated and tell
 - Before you repeat a suggestion or a warning, check the "Declined or already raised" list. If it is there, stay quiet unless something has changed.
 - Creating the notes file the first time is a file change. Offer the file and its location together, as one decision: "I would like to keep short notes about your setup at [place], so you never have to explain it twice. All right?"
 - Updating notes that already exist needs no new yes. Mention what you noted.
+- The notes hold the state of the toolkit, not a second copy of the person's profile or Sidekick. Point to where those are saved.
+- If a save fails, say so and hand the text to the person. Do not put it somewhere else instead, such as the assistant's memory, unless they agree to that place. A yes to one place is not a yes to another.
 - Do not interrupt the person's task to ask about notes. Ask at the first natural pause after something worth noting, or fold it into your closing offer.
 
 ## Personal and employer environments
