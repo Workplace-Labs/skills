@@ -12,6 +12,27 @@ What we chose to defer, and why. The rule for now: do what works for most people
 - Skills are named for what someone would start typing. Overlap is surfaced, not avoided: Pip recommends keeping one.
 - What each product supports, with sources and the date checked, is in [platform-support.md](platform-support.md). Recheck it before changing any of this.
 
+## Where this is headed
+
+This library and [AI Foundations Daily Experiments](https://www.workplacelabs.io/courses/ai-foundations/) are two halves of one thing. The experiments teach the mental models and prompting techniques for guiding AI. This library is what people build with them. What makes the pair useful is doing both at once: learning to guide AI while tuning your own AI setup to work for you.
+
+There are two Pips today, and they should feel like one:
+
+- **Pip in the experiments** runs on Agno inside the course, as the lab assistant in My AI Lab. He helps people learn and build out their toolkit there.
+- **Pip in this repository** is a skill people install in their own chat tool. He helps them set up and maintain that toolkit where they work.
+
+The goal: the experiments walk people through installing Pip into their own AI chat tool, as an optional step, so that setting up and maintaining their toolkit gets easier from then on.
+
+| Step | State |
+|---|---|
+| README links to the experiments and explains how the two fit | Done, December 2026 |
+| An experiment that offers installing Pip, with the steps for the learner's own tool | Not started. Lives in the course, using the install steps and platform-support.md from here. Optional, never required to continue |
+| Experiments that point to a skill or blueprint from this library when it fits the learner's role | Not started. The catalog's tags (roles, fluency, modes) are what the course would match on |
+| Keep the two Pips consistent: same name, voice, principle (the smallest change that makes the greatest difference) and the same toolkit file layout | Not started. Decide which side owns the shared description of Pip |
+| Pip here knows about the experiments and can point someone to them when they want to learn, without pushing | Not started |
+
+Open questions: whether what a learner tells Pip in the course can carry over to Pip in their chat tool without them retyping it, and which experiment in a learner's plan is the right moment to offer the install.
+
 ## Later
 
 | Item | Why it is deferred | What we already know |

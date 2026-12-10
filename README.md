@@ -42,6 +42,16 @@ To begin, say: "Pip, help me get started." He works the same way in Claude, Chat
 
 After that, pick from the [library](docs/library.md) what fits your role. Pip suggests one new thing a day and lays out a path when one session builds on another.
 
+## Learn as you build: AI Foundations Daily Experiments
+
+A toolkit helps most when you know how to guide the AI that runs it. [AI Foundations Daily Experiments](https://www.workplacelabs.io/courses/ai-foundations/) is the learning side of this library. Each day brings one short experiment, about 5 to 10 minutes, written for your role: one mental model or prompting technique, an activity to get the feel of it, and a prompt to try on your own real work in your own AI tool.
+
+The two are meant to go together. The experiments teach you how to guide AI. Pip helps you add the skills that fit your work, one at a time, as you go. So you are not studying AI in the abstract or collecting skills you never open: you get better at directing your assistant while your assistant gets better at working for you.
+
+Most training teaches about AI and leaves your setup as it was. Most skill libraries hand you tools and leave the learning to you. Doing both together, a little each day, is the point.
+
+You do not need the experiments to use Pip, or Pip to do the experiments.
+
 Menus in these products move often. What we know about each one, and when we last checked, is in [docs/platform-support.md](docs/platform-support.md).
 
 ## What is in this repository
