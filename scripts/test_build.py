@@ -255,3 +255,10 @@ def test_core_cannot_depend_on_the_library(tmp_path, capsys):
     )
     assert build.main([], root) == 1
     assert "a core blueprint cannot need" in capsys.readouterr().err
+
+
+def test_marketplace_entries_declare_themselves_the_manifest(tmp_path):
+    root = make_library(tmp_path)
+    assert build.main([], root) == 0
+    plugins = json.loads((root / ".claude-plugin" / "marketplace.json").read_text())["plugins"]
+    assert plugins and all(p["strict"] is False for p in plugins)

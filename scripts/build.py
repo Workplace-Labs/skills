@@ -308,7 +308,8 @@ def build_marketplace(catalog: dict) -> dict:
     """The repository as a plugin marketplace: one plugin per skill, so each installs by itself.
 
     Every plugin's source is the repository root, and its `skills` list names the one
-    folder to load. No plugin.json exists, so each entry is its plugin's manifest.
+    folder to load. No plugin.json exists, so each entry is its plugin's manifest, and says so
+    with `strict: false`.
     """
     plugins = []
     for skill in sorted(catalog["skills"], key=lambda s: (s["id"] != PIP_SKILL, s["id"])):
@@ -322,6 +323,7 @@ def build_marketplace(catalog: dict) -> dict:
             "version": skill["version"],
             "author": author,
             "license": "Apache-2.0",
+            "strict": False,  # claude.ai rejects an entry without plugin.json unless this is set
             "skills": [f"./{skill['path']}"],
         })
     return {
