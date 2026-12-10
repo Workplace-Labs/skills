@@ -6,7 +6,7 @@ metadata:
   title: Structured Interview Guide
   author: Dave Dubin, PhD, People Strategies
   author-url: https://people-strategies.com/structured-interview-maker/
-  version: "0.8.0"
+  version: "0.9.0"
   tier: library
   roles: hr, recruiter, hiring-manager
   fluency: guide

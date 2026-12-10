@@ -2,7 +2,7 @@
 
 The skill carries one page, `assets/interview-guide.html`. It is the Structured Interview Maker by Dave Dubin, PhD, of People Strategies, adapted to run as one file in the person's browser. It needs no account and no API key. It holds the whole flow: the draft guide with revisions, the interview with notes and checkboxes, suggested scores worked out by the page, a comparison of candidates, and Word downloads.
 
-Never retype or rewrite the page. It is about 220 KB. Copy the file and change only the blocks named below.
+Never retype or rewrite the page. It is about 190 KB. Copy the file and change only the blocks named below.
 
 ## How it works
 

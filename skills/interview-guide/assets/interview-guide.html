@@ -56,8 +56,6 @@
   }
 
   var WHAT = [
-    ['You are an I/O psychologist doing a quick job analysis', 'work out what this job comes down to'],
-    ['You are an I/O psychologist writing a structured behavioral interview guide', 'write the interview guide'],
     ['You are an I/O psychologist revising one part', 'make the change you asked for'],
     ['You are helping an interviewer score a structured interview.', 'check your notes against the rating scale']
   ];
@@ -202,7 +200,6 @@ body:has(#main.is-wide) .topbar-in{max-width:1120px}
 .steps li.is-open .step-btn:hover b{text-decoration:underline;text-underline-offset:3px}
 .steps li.is-current .step-btn{color:var(--ink);font-weight:600}
 .steps li.is-current .step-btn span{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 @media (max-width:640px){.step-btn b{display:none}.step-btn{padding:3px}.step-btn span{width:30px;height:30px;font-size:13px}.steps{gap:2px}.steps li + li::before{display:none}.tool-name{display:none}.topbar-in{min-height:60px;gap:12px}}
 
 /* Page */
@@ -229,9 +226,6 @@ input.input,select.input{height:48px;padding-top:0;padding-bottom:0}
 textarea.input{resize:vertical;min-height:120px;line-height:1.5}
 select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237C849A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:38px}
 .help{font-size:14px;color:var(--faint)}
-.field-lg{gap:12px}
-.field-lg > label{font-family:var(--font);font-size:clamp(22px,3.4vw,26px);line-height:1.2;font-weight:700}
-.field-lg .input{font-size:19px;padding:14px 15px}
 details.opt summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:var(--brand-ink);border-radius:6px;padding:2px 4px 2px 2px}
 details.opt summary::-webkit-details-marker{display:none}
 details.opt summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--brand);border-bottom:2px solid var(--brand);transform:rotate(-45deg);transition:transform .2s;flex:none;margin-left:2px}
@@ -250,7 +244,6 @@ details.opt summary .optional{display:inline-block}
 .seg label:hover span{border-color:var(--brand)}
 .seg input:checked + span{border-color:var(--brand);background:var(--brand-tint);color:var(--brand-ink);box-shadow:inset 0 0 0 1px var(--brand)}
 .seg input:focus-visible + span{outline:2px solid var(--brand);outline-offset:2px}
-@media (max-width:520px){.seg.wrap4{grid-template-columns:1fr 1fr}}
 .seg.score{grid-template-columns:repeat(5,48px);max-width:none}
 .seg.score span{min-height:48px;padding:0;font-family:var(--font);font-size:18px;font-weight:700}
 .seg.score input:checked + span{background:var(--brand);border-color:var(--brand);color:var(--on-brand);box-shadow:none}
@@ -275,11 +268,8 @@ details.opt summary .optional{display:inline-block}
 .note.is-error{color:var(--danger)}
 
 /* Checkbox tiles (job analysis picks and rating behaviors) */
-.qgroup{display:flex;flex-direction:column;gap:10px;min-width:0}
-.qgroup-title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}
-.qgroup-title h3{font-size:18px;line-height:1.3;font-weight:700}
+
 .count{font-size:13px;font-weight:600;color:var(--brand-ink);background:var(--brand-tint);border-radius:6px;padding:3px 9px;white-space:nowrap}
-.qgroup .help{margin-top:-4px}
 .group{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
 .row{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;font-size:16px;line-height:1.4;color:var(--text);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:11px 12px;cursor:pointer;transition:border-color .15s,background-color .15s;--tick:var(--brand);--tick-ink:var(--on-brand);--row-tint:var(--brand-tint)}
 .row:hover{border-color:var(--tick)}
@@ -293,32 +283,15 @@ details.opt summary .optional{display:inline-block}
 .row[aria-pressed="true"] .tick svg,.row[aria-checked="true"] .tick svg{opacity:1}
 .row-body{min-width:0;display:flex;flex-direction:column;gap:3px}
 .row-body b{font-weight:600;color:var(--ink)}
-.row-why{font-size:14.5px;line-height:1.4;color:var(--muted)}
-.row:disabled .row-body b,.row:disabled .row-why{color:var(--faint)}
+.row:disabled .row-body b{color:var(--faint)}
 #compOpts .row,#moreOpts .row{padding:13px 14px}
-.picks{display:flex;flex-direction:column;gap:18px}
-.pick-group{display:flex;flex-direction:column;gap:8px;min-width:0}
-.pick-label{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
-details.opt > .picks{margin-top:14px}
-.addrow{grid-column:1 / -1;display:flex;gap:10px;align-items:center;border:1.5px dashed var(--line-strong);border-radius:8px;padding:3px 10px 3px 12px}
-.addrow:focus-within{border-style:solid;border-color:var(--brand)}
-.addrow .plus{flex:none;width:20px;height:20px;border-radius:5px;background:var(--brand-tint);display:grid;place-items:center;color:var(--brand-ink)}
-.addrow .plus svg{width:12px;height:12px}
-.addrow input{flex:1;border:0;background:transparent;font-size:16px;color:var(--text);padding:8px 0;min-width:0}
-.addrow input::placeholder{color:var(--faint)}
-.addrow input:focus{outline:none}
-.summary-box{background:var(--brand-tint);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
-.summary-box .eyebrow{font-size:14px;color:var(--brand-ink)}
 
 /* Working states */
 .working{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
-.working-row{display:flex;align-items:center;gap:12px}
 .spinner{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--brand);animation:spin .9s linear infinite;flex:none}
 .spinner.sm{width:14px;height:14px;border-width:2px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.progress{width:100%;height:6px;background:var(--line);border-radius:6px;overflow:hidden}
-.progress i{display:block;height:100%;background:var(--brand);width:0;transition:width .3s}
-@media (prefers-reduced-motion:reduce){.spinner{animation:none}.progress i,.row,.tick,.seg span,.btn,.input{transition:none}}
+@media (prefers-reduced-motion:reduce){.spinner{animation:none}.row,.tick,.seg span,.btn,.input{transition:none}}
 
 /* Interview */
 .gh{gap:20px}
@@ -421,89 +394,25 @@ details.instr li::marker,.probes li::marker{color:var(--brand)}
   <div class="topbar-in">
     <span class="tool-name">Interview Guide</span>
     <ol class="steps" id="steps" aria-label="Steps">
-      <li data-step="1" class="is-current"><button type="button" class="step-btn" data-go="1" aria-label="Step 1, Job"><span>1</span><b>Job</b></button></li>
-      <li data-step="2"><button type="button" class="step-btn" data-go="2" aria-label="Step 2, What matters" disabled><span>2</span><b>What matters</b></button></li>
-      <li data-step="3"><button type="button" class="step-btn" data-go="3" aria-label="Step 3, Finalize" disabled><span>3</span><b>Finalize</b></button></li>
-      <li data-step="4"><button type="button" class="step-btn" data-go="4" aria-label="Step 4, Interview" disabled><span>4</span><b>Interview</b></button></li>
+      <li data-step="review"><button type="button" class="step-btn" data-go="review" aria-label="Step 1, Review"><span>1</span><b>Review</b></button></li>
+      <li data-step="interview"><button type="button" class="step-btn" data-go="interview" aria-label="Step 2, Interview"><span>2</span><b>Interview</b></button></li>
     </ol>
     <button type="button" class="btn btn-plain btn-sm" id="openSettings">Company context</button>
-    <span class="sr" id="stepMobile" role="status">Step 1 of 4</span>
   </div>
 </header>
 
 <main class="wrap" id="main">
   <div id="availability" class="banner" role="status" hidden></div>
 
-  <section id="step1" class="card" aria-labelledby="s1label">
-    <form id="roleForm" novalidate>
-      <div style="display:flex;flex-direction:column;gap:20px">
-        <div class="field field-lg">
-          <label for="jobTitle" id="s1label">What job are you hiring for?</label>
-          <input class="input" id="jobTitle" type="text" autocomplete="off" maxlength="120" placeholder="Customer Success Manager">
-        </div>
-        <div class="field">
-          <label for="level">Level</label>
-          <select class="input" id="level"><option value="">Choose a level</option></select>
-        </div>
-        <details class="opt" id="jdWrap">
-          <summary>Add the job description <span class="optional">Optional</span></summary>
-          <textarea class="input" id="jd" rows="6" aria-label="Job description" placeholder="Paste the job description, or a few lines about the company and the team."></textarea>
-        </details>
-        <div class="actions">
-          <button type="submit" class="btn btn-primary" id="toStep2">Build my interview</button>
-          <button type="button" class="btn btn-plain" id="toInterview1" hidden>Return to the interview</button>
-          <span class="note" id="s1msg" aria-live="polite"></span>
-        </div>
-        <p class="help">No sign-up and no API key. When a step needs an AI, this page gives you text to copy into your own AI assistant.</p>
-      </div>
-    </form>
-  </section>
-
-  <section id="step2" class="card" aria-labelledby="s2title" hidden>
+  <section id="empty" class="card" aria-labelledby="emptyTitle" hidden>
     <div class="card-head">
-      <h2 id="s2title">What this job comes down to</h2>
-      <p id="roleLine"></p>
-    </div>
-    <div id="s2loading" class="working" hidden>
-      <div class="working-row"><span class="spinner" aria-hidden="true"></span><p>Waiting for your assistant to work out what this job comes down to.</p></div>
-      <button type="button" class="btn btn-secondary btn-sm" id="stopAnalysis">Stop</button>
-    </div>
-    <div id="s2error" class="working" hidden>
-      <p class="note is-error" id="s2errText"></p>
-      <div class="actions">
-        <button type="button" class="btn btn-primary" id="retryAnalysis">Try again</button>
-        <button type="button" class="btn btn-plain" id="back1b">Back</button>
-      </div>
-    </div>
-    <div id="s2body" style="display:flex;flex-direction:column;gap:22px" hidden>
-      <div class="picks" id="compOpts"></div>
-      <details class="opt" id="moreWrap">
-        <summary id="moreSum">See more, or add your own</summary>
-        <div class="picks" id="moreOpts"></div>
-      </details>
-      <div class="actions">
-        <button type="button" class="btn btn-primary" id="toStep3">Write my interview</button>
-        <button type="button" class="btn btn-plain" id="toInterview2" hidden>Return to the interview</button>
-        <button type="button" class="btn btn-plain" id="back1">Back</button>
-        <span class="note" id="s2msg" aria-live="polite"></span>
-      </div>
+      <h2 id="emptyTitle">There is no interview in this page yet</h2>
+      <p>This is the blank page. Attach it to a chat with your AI assistant and ask it to put your interview guide in it. It will give you back a copy with your questions and rating scales.</p>
     </div>
   </section>
 
-  <section id="step3" aria-label="Finalize" style="display:flex;flex-direction:column;gap:24px" hidden>
-    <div id="genStatus" class="card working" hidden>
-      <div class="working-row"><span class="spinner" aria-hidden="true"></span><p id="genText"></p></div>
-      <div class="progress" aria-hidden="true"><i id="genBar"></i></div>
-      <button type="button" class="btn btn-secondary btn-sm" id="stopGen">Stop</button>
-    </div>
-    <div id="genError" class="card working" hidden>
-      <p class="note is-error" id="genErrText"></p>
-      <div class="actions">
-        <button type="button" class="btn btn-primary" id="retryGen">Try again</button>
-        <button type="button" class="btn btn-plain" id="backToPicks">Change what it covers</button>
-      </div>
-    </div>
-    <div id="review" style="display:flex;flex-direction:column;gap:24px" hidden>
+  <section id="review-step" aria-label="Review" style="display:flex;flex-direction:column;gap:24px" hidden>
+    <div id="review" style="display:flex;flex-direction:column;gap:24px">
       <div class="card">
         <div class="rv-top">
           <div class="card-head">
@@ -518,14 +427,12 @@ details.instr li::marker,.probes li::marker{color:var(--brand)}
       <div class="card">
         <div class="actions">
           <button type="button" class="btn btn-primary" id="finalize2">Finalize the guide</button>
-          <button type="button" class="btn btn-plain" id="rvPicks">Change what it covers</button>
-          <button type="button" class="btn btn-plain" id="rvAgain">Write a new version</button>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="step4" aria-label="Interview" style="display:flex;flex-direction:column;gap:24px" hidden>
+  <section id="interview-step" aria-label="Interview" style="display:flex;flex-direction:column;gap:24px" hidden>
     <div id="interview" style="display:flex;flex-direction:column;gap:24px">
       <div class="card gh">
         <div class="gh-top">
@@ -580,9 +487,6 @@ details.instr li::marker,.probes li::marker{color:var(--brand)}
       </div>
       <div class="more">
         <button type="button" class="btn btn-plain" id="toFinalize">Change a question</button>
-        <button type="button" class="btn btn-plain" id="editAnswers">Change what it covers</button>
-        <button type="button" class="btn btn-plain" id="again">Write a new version</button>
-        <button type="button" class="btn btn-plain" id="newRole">Start a new job</button>
       </div>
     </div>
   </section>
@@ -619,7 +523,7 @@ details.instr li::marker,.probes li::marker{color:var(--brand)}
     <div class="field">
       <label for="setContext">About your company and interview standards (optional)</label>
       <textarea class="input" id="setContext" rows="8" placeholder="What the company does, its values, what is hard about working there, competencies every interview must cover, your hiring process."></textarea>
-      <p class="help">Added to the text you copy to your assistant, so the competencies and the realistic job preview fit your company. Do not put anything about a candidate here.</p>
+      <p class="help">Added to the text you copy to your assistant, so the changes you ask for fit your company. Do not put anything about a candidate here.</p>
     </div>
     <div class="actions">
       <button type="button" class="btn btn-secondary btn-sm" id="setCancel">Cancel</button>
@@ -659,7 +563,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   'use strict';
   const $ = (sel) => document.querySelector(sel);
   const MINUTES = { 1: 10, 2: 20, 3: 30, 4: 45, 5: 60, 6: 75 };
-  const PICK_MIN = 3, PICK_MAX = 6, PICK_START = 4;
   const LABELS = { 5: 'Outstanding', 4: 'Strong', 3: 'Acceptable', 2: 'Weak', 1: 'Poor' };
   const LV = { 5: 'var(--l5)', 4: 'var(--l4)', 3: 'var(--l3)', 2: 'var(--l2)', 1: 'var(--l1)' };
   const SEED = (() => { try { const el = document.getElementById('guide-data'); const t = el ? el.textContent.trim() : ''; return t ? JSON.parse(t) : null; } catch (e) { return null; } })();
@@ -685,7 +588,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   const CREDIT = 'Method by Dave Dubin, PhD, of People Strategies (people-strategies.com).';
   const ICON_CHECK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.3l2.4 2.4 5.2-5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const ICON_SPARK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0l1.6 4.4L14 6l-4.4 1.6L8 12 6.4 7.6 2 6l4.4-1.6zM13 10l.8 2.2L16 13l-2.2.8L13 16l-.8-2.2L10 13l2.2-.8z"/></svg>';
-  const ICON_PLUS = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M1.5 6h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 
   /* State */
   const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
@@ -695,34 +597,14 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     c = obj(c);
     return { id: c.id || 'cand-' + Math.random().toString(36).slice(2, 10), name: c.name || '', interviewer: c.interviewer || '', date: c.date || '', notes: obj(c.notes), checks: obj(c.checks), final: obj(c.final), missing: obj(c.missing), overall: c.overall || '' };
   };
-  const blank = () => ({
-    step: 1,
-    role: { title: '', jd: '', level: '', length: 45 },
-    roleKey: '',
-    analysis: null,
-    custom: [],
-    picks: [],
-    showMore: false,
-    guide: null,
-    candidates: [],
-    active: null,
-  });
+  const blank = () => ({ view: 'review', guide: null, candidates: [], active: null });
   let state = blank();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ } }
   function load() {
     try {
-      const raw = localStorage.getItem(KEY);
-      if (!raw) return;
-      const s = JSON.parse(raw);
-      if (!s || !s.role) return;
-      const b = blank();
-      state = Object.assign(b, s, {
-        role: Object.assign(b.role, s.role),
-        analysis: s.analysis && Array.isArray(s.analysis.job) && Array.isArray(s.analysis.general) ? s.analysis : null,
-        custom: Array.isArray(s.custom) ? s.custom.map(clean).filter(Boolean) : [],
-        picks: Array.isArray(s.picks) ? s.picks.map(clean).filter(Boolean) : [],
-        candidates: Array.isArray(s.candidates) ? s.candidates.map(normCand) : [],
-      });
+      const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!s || !s.guide) return;
+      state = Object.assign(blank(), { guide: s.guide, active: s.active, candidates: Array.isArray(s.candidates) ? s.candidates.map(normCand) : [], view: s.view === 'interview' ? 'interview' : 'review' });
     } catch (e) { /* ignore a bad draft */ }
   }
 
@@ -756,14 +638,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (kids != null) (Array.isArray(kids) ? kids : [kids]).forEach((c) => { if (c == null || c === false) return; el.append(c instanceof Node ? c : document.createTextNode(String(c))); });
     return el;
   }
-  function msg(sel, text, isError) { const el = $(sel); if (!el) return; el.textContent = text || ''; el.classList.toggle('is-error', !!isError); }
   let toastTimer;
   function toast(text) { const el = $('#toast'); el.textContent = text; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 3200); }
-  function scrollToEl(el) {
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY - 16;
-    if (Math.abs(top - window.scrollY) > 8) window.scrollTo({ top: Math.max(0, top) });
-  }
   function autoGrow(el) { el.style.height = 'auto'; el.style.height = Math.max(el.scrollHeight + 2, 170) + 'px'; }
   let confirmAction = null;
   function ask(title, text, yesLabel, onYes) {
@@ -816,47 +692,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   const RULE_FAIR = 'Ask only about job-related experience and behavior. Never ask about or rate age, family or caregiving plans, pregnancy, health or disability, religion, national origin, citizenship, race, sex, sexual orientation, gender identity, marital status, arrest record or salary history.';
   const RULE_STYLE = 'Plain, professional American English. Short sentences. No jargon, no em dashes and no exclamation points.';
   const SHAPE_ANCHORS = '{"5": [""], "4": [""], "3": [""], "2": [""], "1": [""]}';
-  function promptAnalysis(r) {
-    return [
-      'You are an I/O psychologist doing a quick job analysis so a structured interview can be built for one job. From the job details below, work out what this job comes down to: the competencies that most separate people who do this job well from people who struggle in it. Give two lists, because a good interview covers both kinds.',
-      '', 'Job details', roleBlock(r), '',
-      'List "job": 5 competencies specific to this job, the technical or functional work itself.',
-      '- Name each one after the work, in 2 to 5 words, the way a guide written for this specific job would (for example "Renewal Risk Detection & Recovery" or "Scheduling & Coverage Coordination").', '',
-      'List "general": 5 general competencies, the kind that matter in most jobs, chosen because this job at this level depends on them. Examples of the kind: teamwork, handling pressure, planning and organizing, learning quickly, attention to quality, initiative, customer focus, influencing others, developing people, strategic thinking.',
-      '- Name each with its common name in 1 to 3 words (for example "Teamwork" or "Handling Pressure").',
-      '- Fit the list to the level. At entry level, favor things like reliability, learning quickly, teamwork and handling pressure. For a manager of people, include how they lead and develop their team. For a senior leader, include strategic thinking and leading through others.', '',
-      'For both lists',
-      '- Think first about the main work of this job, what its best performers do differently, and what makes it hard at this level.',
-      '- For each competency, write "why": one line under 16 words that says what doing this well looks like in this job. Start it with a verb. A hiring manager should recognize the job in it.',
-      '- Put each list in order of importance, most important first.',
-      '- Make all ten distinct. A general competency must not repeat a job-specific one in other words.',
-      '- If the title could mean several jobs and there is no description, assume the most common one.',
-      '- Base everything on what the job involves. Never mention age, family, health, disability, religion, national origin, race, sex or any other personal characteristic.',
-      '- Use the everyday words a hiring manager would use. Do not use em dashes.', '',
-      'Reply with only a JSON object in exactly this shape:',
-      '{"role_summary": "One sentence on what this person is hired to do.", "job": [{"name": "", "why": ""}], "general": [{"name": "", "why": ""}]}',
-    ].join('\n');
-  }
-  const kindNote = (c) => (c.kind === 'own' ? ' (added by the hiring manager in their own words)' : c.kind === 'general' ? ' (general competency)' : ' (specific to this job)');
-  function promptGuide(chosen) {
-    const r = state.role, a = state.analysis;
-    return [
-      'You are an I/O psychologist writing a structured behavioral interview guide with behaviorally anchored rating scales for one job. A quick job analysis produced the competencies below, and the hiring manager confirmed them. Build the guide on exactly these competencies, in this order.',
-      '', 'Job', roleBlock(r), 'Role summary: ' + ((a && a.summary) || 'not given'), LEVEL_NOTE[r.level] || '', '',
-      'Competencies confirmed by the hiring manager',
-      ...chosen.map((c, i) => (i + 1) + '. ' + c.name + kindNote(c) + (c.why ? ': ' + c.why : '')), '',
-      'What to write',
-      '1. One entry for each competency above, in the same order, and no others. Keep each name as given. If the hiring manager added one in rough words, give it a clear name of 2 to 6 words. Give each a one-sentence definition that says what doing it well looks like in this job. Ask about a general competency the way it shows up in this job.',
-      '2. For each competency: ' + RULE_QUESTION,
-      '3. Three ' + RULE_PROBES,
-      '4. ' + ruleAnchors(r.level),
-      '5. A realistic job preview to close the interview. In "preview", write two or three sentences the interviewer reads aloud that describe the hardest parts of this job in everyday words: the parts people leave it or fail in it over. Then ask about a past role with similar conditions and what the candidate liked and disliked about them. Give it two probes, and anchors on how well the candidate\'s described experience and preferences match the real conditions.',
-      '', 'Fairness and the law', RULE_FAIR,
-      '', 'Style', RULE_STYLE, '',
-      'Reply with only a JSON object in exactly this shape:',
-      '{"competencies": [{"name": "", "definition": "", "question": "", "probes": ["", "", ""], "anchors": ' + SHAPE_ANCHORS + '}], "rjp": {"name": "Realistic Job Preview", "preview": "", "question": "", "probes": ["", ""], "anchors": ' + SHAPE_ANCHORS + '}}',
-    ].join('\n');
-  }
   function promptRevise(e, instruction) {
     const r = state.guide.role, it = e.item;
     const cur = e.isRjp ? { name: it.name, preview: it.preview, question: it.question, probes: it.probes, anchors: it.anchors } : { name: it.name, definition: it.definition, question: it.question, probes: it.probes, anchors: it.anchors };
@@ -903,287 +738,36 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     ].join('\n');
   }
 
-  /* Steps */
-  function setStep(n) {
-    state.step = n;
-    save();
-    [1, 2, 3, 4].forEach((k) => { $('#step' + k).hidden = n !== k; });
-    $('#main').classList.toggle('is-wide', n === 4);
-    document.querySelectorAll('#steps li').forEach((li) => {
-      const s = Number(li.dataset.step);
-      li.classList.toggle('is-current', s === n);
-      const btn = li.querySelector('button');
-      if (s === n) btn.setAttribute('aria-current', 'step'); else btn.removeAttribute('aria-current');
-    });
-    $('#stepMobile').textContent = 'Step ' + n + ' of 4';
-    updateStepNav();
-  }
-  /* Moving between steps. Nothing is lost by going back: the guide and every candidate stay until a new guide is written. */
+  /* Review and Interview */
   let busy = false;
   const isFinal = () => !!state.guide && !!state.guide.final;
-  function canGo(t) {
-    if (busy || t === state.step) return false;
-    if (t === 1) return true;
-    if (t === 2) return analysisCurrent();
-    if (t === 3) return !!state.guide;
-    return isFinal();
+  const canGo = (view) => !busy && !!state.guide && view !== state.view && (view === 'review' || isFinal());
+  function setView(view) {
+    state.view = view;
+    save();
+    $('#review-step').hidden = view !== 'review';
+    $('#interview-step').hidden = view !== 'interview';
+    $('#main').classList.toggle('is-wide', view === 'interview');
+    updateStepNav();
   }
   function updateStepNav() {
     document.querySelectorAll('#steps li').forEach((li) => {
-      const s = Number(li.dataset.step);
-      const open = canGo(s);
+      const current = li.dataset.step === state.view;
+      const open = canGo(li.dataset.step);
+      li.classList.toggle('is-current', current);
       li.classList.toggle('is-open', open);
-      li.querySelector('button').disabled = !open && s !== state.step;
+      const btn = li.querySelector('button');
+      btn.disabled = !open && !current;
+      if (current) btn.setAttribute('aria-current', 'step'); else btn.removeAttribute('aria-current');
     });
-    const hasGuide = !!state.guide && !busy;
-    ['#toInterview1', '#toInterview2'].forEach((sel) => { $(sel).hidden = !hasGuide; $(sel).textContent = isFinal() ? 'Return to the interview' : 'Return to the draft'; });
-    $('#toStep3').textContent = state.guide ? 'Write a new interview' : 'Write my interview';
   }
-  function goToStep(t) {
-    if (!canGo(t)) return;
-    if (t === 2) { renderStep2(); return; }
-    if (t === 1) setStep(1);
-    else if (t === 3) renderReview();
-    else renderInterview();
+  function goTo(view) {
+    if (!canGo(view)) return;
+    if (view === 'review') renderReview(); else renderInterview();
     window.scrollTo({ top: 0 });
   }
-  const toGuide = () => goToStep(isFinal() ? 4 : 3);
-  $('#steps').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) goToStep(Number(b.dataset.go)); });
-  $('#toInterview1').addEventListener('click', toGuide);
-  $('#toInterview2').addEventListener('click', toGuide);
-  LEVELS.forEach((l) => $('#level').append(new Option(l, l)));
-  function fillRoleForm() {
-    $('#jobTitle').value = state.role.title;
-    $('#level').value = LEVELS.includes(state.role.level) ? state.role.level : '';
-    $('#jd').value = state.role.jd;
-    $('#jdWrap').open = !!state.role.jd;
-  }
-  function readRoleForm() {
-    state.role.title = clean($('#jobTitle').value).slice(0, 120);
-    state.role.level = LEVELS.includes($('#level').value) ? $('#level').value : '';
-    state.role.jd = String($('#jd').value || '').trim().slice(0, 12000);
-  }
-  const roleKeyOf = (r) => [r.title, r.level, r.jd].join('|');
-  /* True while the competencies on step 2 still belong to the job described on step 1. */
-  function analysisCurrent() { return !!state.analysis && state.roleKey === roleKeyOf(state.role); }
-  function toPicks() {
-    if (analysisCurrent()) { renderStep2(); return; }
-    setStep(1);
-    window.scrollTo({ top: 0 });
-    msg('#s1msg', 'The job changed since this interview was written. Build it again from here.');
-  }
-  const onRoleInput = () => { readRoleForm(); save(); msg('#s1msg', ''); updateStepNav(); };
-  $('#roleForm').addEventListener('input', onRoleInput);
-  $('#roleForm').addEventListener('change', onRoleInput);
-  $('#roleForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    readRoleForm();
-    if (!state.role.title) { msg('#s1msg', 'Type a job title first.', true); $('#jobTitle').focus(); return; }
-    if (!state.role.level) { msg('#s1msg', 'Choose a level.', true); $('#level').focus(); return; }
-    msg('#s1msg', '');
-    const key = roleKeyOf(state.role);
-    if (state.analysis && state.roleKey === key) { renderStep2(); return; }
-    runAnalysis(key);
-  });
-
-  /* Quick job analysis: the assistant proposes what the job comes down to, job-specific and general, with its top picks checked, and the user confirms. */
-  async function runAnalysis(key) {
-    const s = await getSample();
-    if (!s) { msg('#s1msg', 'This step is not available. Reload the page.', true); return; }
-    state.analysis = null;
-    state.picks = [];
-    state.custom = [];
-    state.showMore = false;
-    setStep(2);
-    $('#roleLine').textContent = state.role.title;
-    $('#s2body').hidden = true; $('#s2error').hidden = true; $('#s2loading').hidden = false;
-    scrollToEl($('#step2'));
-    ctl = new AbortController();
-    busy = true; updateStepNav();
-    try {
-      /* The quick model now and then sends back JSON that cannot be read, or puts every
-         competency in one list. The tool then asks once more on its own and keeps the better
-         answer: one with both lists, or else the first usable one. Only when neither can be
-         used does the visitor see an error. */
-      const readAnalysis = (d) => {
-        const seen = new Set();
-        const norm = (arr, kind) => (Array.isArray(arr) ? arr : [])
-          .map((c) => (c && typeof c === 'object' ? { name: clean(c.name).slice(0, 80), why: clean(c.why || c.definition).slice(0, 200), kind } : { name: clean(c).slice(0, 80), why: '', kind }))
-          .filter((c) => { const k = c.name.toLowerCase(); if (!k || seen.has(k)) return false; seen.add(k); return true; })
-          .slice(0, 6);
-        return { data: d, job: norm(d && (d.job || d.competencies), 'job'), general: norm(d && d.general, 'general') };
-      };
-      const complete = (a) => !!a && a.job.length > 0 && a.general.length > 0;
-      const usable = (a) => !!a && a.job.length + a.general.length >= PICK_MIN;
-      let best = null, counted = false;
-      for (let attempt = 1; attempt <= 2 && !complete(best); attempt++) {
-        try {
-          /* GA4 counts the job once, even when the tool asks twice. */
-          const a = readAnalysis(await s.json(promptAnalysis(state.role), { modelTier: 'quick', signal: ctl.signal, track: !counted }));
-          counted = true;
-          if (complete(a) || (usable(a) && !usable(best))) best = a;
-        } catch (e) {
-          if (e && e.code === 'invalid_json') counted = true;
-          if (e && (e.code === 'invalid_json' || e.code === 'empty_completion')) continue;
-          if (e && e.code !== 'cancelled' && usable(best)) break;
-          throw e;
-        }
-      }
-      if (!usable(best)) throw { code: 'invalid_json' };
-      const { data, job, general } = best;
-      /* What comes checked: two of each kind, or one job-specific and three general for an entry-level job. */
-      const nGen = Math.min(general.length, state.role.level === 'Entry level' ? 3 : 2);
-      const nJob = Math.min(job.length, PICK_START - nGen);
-      const start = [...job.slice(0, nJob), ...general.slice(0, PICK_START - nJob)].map((c) => c.name);
-      state.analysis = { summary: clean(data.role_summary), job, general, start };
-      state.picks = start.slice();
-      state.roleKey = key;
-      save();
-      renderStep2();
-    } catch (e) {
-      $('#s2loading').hidden = true;
-      if (e && e.code === 'cancelled') { setStep(1); return; }
-      $('#s2errText').textContent = errText(e);
-      $('#s2error').hidden = false;
-    } finally { busy = false; updateStepNav(); }
-  }
-  $('#stopAnalysis').addEventListener('click', () => { if (ctl) ctl.abort(); });
-  $('#retryAnalysis').addEventListener('click', () => runAnalysis(roleKeyOf(state.role)));
-  $('#back1').addEventListener('click', () => { setStep(1); scrollToEl($('#step1')); });
-  $('#back1b').addEventListener('click', () => { setStep(1); scrollToEl($('#step1')); });
-
-  /* Job-specific first, then general, then the user's own, each in order of importance. */
-  const ownComps = () => state.custom.map((name) => ({ name, why: '', kind: 'own' }));
-  const allComps = () => [...(state.analysis ? state.analysis.job : []), ...(state.analysis ? state.analysis.general : []), ...ownComps()];
-  const chosenComps = () => allComps().filter((c) => state.picks.includes(c.name));
-  function renderComps(focusName) {
-    const a = state.analysis || { job: [], general: [], start: [] };
-    const full = state.picks.length >= PICK_MAX;
-    const start = new Set(a.start || []);
-    const tile = (c) => {
-      const on = state.picks.includes(c.name);
-      const b = h('button', { type: 'button', class: 'row', 'aria-pressed': on ? 'true' : 'false', disabled: !on && full, 'data-name': c.name }, [h('span', { class: 'tick', html: ICON_CHECK }), h('span', { class: 'row-body' }, [h('b', { text: c.name }), c.why ? h('span', { class: 'row-why', text: c.why }) : null])]);
-      b.addEventListener('click', () => togglePick(c.name));
-      return b;
-    };
-    const groupOf = (label, comps, extra) => (comps.length || extra ? h('div', { class: 'pick-group' }, [label ? h('p', { class: 'pick-label', text: label }) : null, h('div', { class: 'group' }, [...comps.map(tile), extra || null])]) : null);
-    const box = $('#compOpts'), more = $('#moreOpts');
-    box.innerHTML = ''; more.innerHTML = '';
-    /* The ones the assistant would build on show first. The rest wait behind one link. */
-    [groupOf(KIND_LABEL.job, a.job.filter((c) => start.has(c.name))), groupOf(KIND_LABEL.general, a.general.filter((c) => start.has(c.name)))].forEach((g) => { if (g) box.append(g); });
-    const restJob = a.job.filter((c) => !start.has(c.name)), restGen = a.general.filter((c) => !start.has(c.name)), own = ownComps();
-    const input = h('input', { type: 'text', maxlength: '80', placeholder: 'Add your own', 'aria-label': 'Add your own', id: 'addComp' });
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addOwn(input); } });
-    const add = h('button', { type: 'button', class: 'btn btn-plain btn-sm', text: 'Add' });
-    add.addEventListener('click', () => addOwn(input));
-    const addrow = h('div', { class: 'addrow' }, [h('span', { class: 'plus', html: ICON_PLUS }), input, add]);
-    [groupOf(KIND_LABEL.job, restJob), groupOf(KIND_LABEL.general, restGen), groupOf(own.length ? KIND_LABEL.own : '', own, addrow)].forEach((g) => { if (g) more.append(g); });
-    const n = restJob.length + restGen.length;
-    $('#moreSum').textContent = n ? 'See ' + n + ' more, or add your own' : 'Add your own';
-    if (state.showMore || [...restJob, ...restGen, ...own].some((c) => state.picks.includes(c.name))) $('#moreWrap').open = true;
-    if (focusName) { const btn = [...document.querySelectorAll('#s2body .row')].find((b) => b.dataset.name === focusName); if (btn && !btn.disabled) btn.focus(); }
-    validateStep2();
-  }
-  $('#moreWrap').addEventListener('toggle', () => { state.showMore = $('#moreWrap').open; save(); });
-  function renderStep2() {
-    const fromElsewhere = state.step !== 2 || !$('#s2loading').hidden;
-    setStep(2);
-    $('#roleLine').textContent = 'The checked ones go in your interview. Change any that do not fit.';
-    $('#s2loading').hidden = true; $('#s2error').hidden = true; $('#s2body').hidden = false;
-    $('#moreWrap').open = !!state.showMore;
-    renderComps();
-    if (fromElsewhere) scrollToEl($('#step2'));
-  }
-  function togglePick(name) {
-    const i = state.picks.indexOf(name);
-    if (i >= 0) state.picks.splice(i, 1); else if (state.picks.length < PICK_MAX) state.picks.push(name);
-    save();
-    renderComps(name);
-  }
-  function addOwn(input) {
-    const text = clean(input.value).slice(0, 80);
-    if (!text) return;
-    const match = allComps().find((c) => c.name.toLowerCase() === text.toLowerCase());
-    const name = match ? match.name : text;
-    if (!match) state.custom.push(name);
-    if (!state.picks.includes(name) && state.picks.length < PICK_MAX) state.picks.push(name);
-    save();
-    renderComps();
-    const again = $('#addComp'); if (again) again.focus();
-  }
-  function validateStep2() {
-    const n = state.picks.length;
-    $('#toStep3').disabled = n < PICK_MIN;
-    if (n < PICK_MIN) msg('#s2msg', 'Check at least ' + PICK_MIN + '.');
-    else msg('#s2msg', n + ' checked, about ' + MINUTES[n] + ' minutes.' + (n >= PICK_MAX ? ' That is the most one interview has time for.' : ''));
-  }
-  const hasCandidateData = () => state.candidates.some((c) => Object.values(c.notes || {}).some((t) => String(t).trim()) || Object.keys(c.final || {}).length || Object.values(c.checks || {}).some((m) => Object.keys(m || {}).length));
-  function guardNewGuide(go) {
-    if (state.guide && hasCandidateData()) ask('Write a new guide?', 'A new guide has new questions, so the notes and scores for your candidates will be cleared. Download their scorecards first if you need them.', 'Clear and write', go);
-    else go();
-  }
-  $('#toStep3').addEventListener('click', () => guardNewGuide(() => runGuide(false)));
-
-  /* Guide generation */
-  function setProgress(done, total, thinking) {
-    $('#genBar').style.width = Math.round((done / total) * 100) + '%';
-    if (thinking) $('#genText').textContent = 'Waiting for the reply from your assistant.';
-    else if (done < total - 1) $('#genText').textContent = 'Writing competency ' + (done + 1) + ' of ' + (total - 1) + '.';
-    else if (done === total - 1) $('#genText').textContent = 'Writing the realistic job preview.';
-    else $('#genText').textContent = 'Finishing the rating anchors.';
-  }
-  async function runGuide(fresh) {
-    const s = await getSample();
-    if (!s) { msg('#s2msg', 'This step is not available. Reload the page.', true); return; }
-    const chosen = chosenComps();
-    const n = chosen.length;
-    if (n < PICK_MIN) { toPicks(); return; }
-    const total = n + 1;
-    state.role.length = MINUTES[n] || 60;
-    setStep(3);
-    $('#review').hidden = true; $('#genError').hidden = true; $('#genStatus').hidden = false;
-    window.scrollTo({ top: 0 });
-    setProgress(0, total, true);
-    ctl = new AbortController();
-    busy = true; updateStepNav();
-    const opts = { modelTier: 'default', signal: ctl.signal, onText: ({ text }) => { const k = (text.match(/"question"\s*:/g) || []).length; setProgress(Math.min(k, total), total, false); } };
-    if (fresh) opts.cache = false;
-    try {
-      const data = await s.json(promptGuide(chosen), opts);
-      const g = normalizeGuide(data);
-      if (!g.comps.length) throw { code: 'invalid_json' };
-      /* Carry over which kind each competency is: by name, or by position when the assistant kept the count. */
-      g.comps.forEach((c, i) => { const m = chosen.find((x) => x.name.toLowerCase() === c.name.toLowerCase()) || (g.comps.length === chosen.length ? chosen[i] : null); c.kind = m ? m.kind : ''; });
-      g.final = false;
-      state.guide = g;
-      state.candidates = [];
-      state.active = null;
-      Object.keys(undoStore).forEach((k) => delete undoStore[k]);
-      save();
-      $('#genStatus').hidden = true;
-      renderReview();
-      window.scrollTo({ top: 0 });
-    } catch (e) {
-      $('#genStatus').hidden = true;
-      if (e && e.code === 'cancelled') { if (!state.guide) renderStep2(); else if (isFinal()) renderInterview(); else renderReview(); return; }
-      $('#genErrText').textContent = errText(e);
-      $('#genError').hidden = false;
-    } finally { busy = false; updateStepNav(); }
-  }
-  $('#stopGen').addEventListener('click', () => { if (ctl) ctl.abort(); });
-  $('#retryGen').addEventListener('click', () => runGuide(true));
-  $('#backToPicks').addEventListener('click', () => toPicks());
-  const writeAgain = () => { if (analysisCurrent()) guardNewGuide(() => runGuide(true)); else toPicks(); };
-  $('#again').addEventListener('click', writeAgain);
-  $('#rvAgain').addEventListener('click', writeAgain);
-  $('#rvPicks').addEventListener('click', () => toPicks());
-  $('#toFinalize').addEventListener('click', () => goToStep(3));
-  $('#editAnswers').addEventListener('click', () => toPicks());
-  $('#newRole').addEventListener('click', () => {
-    const go = () => { state = blank(); save(); fillRoleForm(); setStep(1); window.scrollTo({ top: 0 }); $('#jobTitle').focus(); };
-    if (hasCandidateData()) ask('Start a new job?', 'This clears the current guide and every candidate\'s notes and scores. Download their scorecards first if you need them.', 'Clear and start over', go);
-    else go();
-  });
+  $('#steps').addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b) goTo(b.dataset.go); });
+  $('#toFinalize').addEventListener('click', () => goTo('review'));
 
   function normItem(c, isRjp) {
     c = c || {};
@@ -1192,10 +776,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     [5, 4, 3, 2, 1].forEach((k) => { anchors[k] = list(src[k] != null ? src[k] : src[String(k)]).slice(0, 5); });
     return { name: clean(c.name) || (isRjp ? 'Realistic Job Preview' : ''), kind: clean(c.kind), definition: clean(c.definition), from: [], preview: clean(c.preview), question: clean(c.question), probes: list(c.probes).slice(0, 4), anchors };
   }
-  function normalizeGuide(d) {
+  function normalizeGuide(d, role) {
     const comps = (d && Array.isArray(d.competencies) ? d.competencies : []).map((c) => normItem(c, false)).filter((c) => c.name && c.question);
     const rjp = d && d.rjp ? normItem(d.rjp, true) : null;
-    return { comps, rjp: rjp && rjp.question ? rjp : null, role: Object.assign({}, state.role), made: new Date().toISOString() };
+    return { comps, rjp: rjp && rjp.question ? rjp : null, role, made: new Date().toISOString() };
   }
   const entriesOf = (g) => [...g.comps.map((item, i) => ({ key: 'q' + (i + 1), item, label: 'Competency ' + (i + 1), isRjp: false })), ...(g.rjp ? [{ key: 'rjp', item: g.rjp, label: 'Final question', isRjp: true }] : [])];
 
@@ -1295,8 +879,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
   function renderReview() {
     const g = state.guide;
-    setStep(3);
-    $('#genStatus').hidden = true; $('#genError').hidden = true; $('#review').hidden = false;
+    setView('review');
     $('#rvTitle').textContent = g.role.title;
     const box = $('#rvItems');
     box.innerHTML = '';
@@ -1525,7 +1108,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function renderInterview() {
     const g = state.guide;
     ensureCandidate();
-    setStep(4);
+    setView('interview');
     $('#ghTitle').textContent = g.role.title;
     $('#ghMeta').textContent = ['About ' + g.role.length + ' minutes', g.comps.length + (g.comps.length === 1 ? ' competency' : ' competencies') + (g.rjp ? ' and a realistic job preview' : ''), '1 to 5 rating scale with behavioral anchors'].join(' · ');
     $('#instrList').innerHTML = '';
@@ -1748,22 +1331,18 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function applySeed() {
     const r = obj(SEED.role);
     const given = Array.isArray(SEED.competencies) ? SEED.competencies : [];
-    state.role = { title: clean(r.title), jd: String(r.jd || ''), level: LEVELS.includes(r.level) ? r.level : '', length: MINUTES[given.length] || 60 };
-    const g = normalizeGuide(SEED);
+    const g = normalizeGuide(SEED, { title: clean(r.title), jd: String(r.jd || ''), level: LEVELS.includes(r.level) ? r.level : '', length: MINUTES[given.length] || 60 });
     if (!g.comps.length) return;
     g.comps.forEach((c) => { const m = given.find((x) => x && clean(x.name).toLowerCase() === c.name.toLowerCase()); c.kind = m && KIND_LABEL[m.kind] ? m.kind : ''; });
     g.final = false;
     state.guide = g;
-    state.step = 3;
     save();
   }
   load();
   if (SEED && !state.guide) applySeed();
-  fillRoleForm();
-  if (state.step === 4 && isFinal()) renderInterview();
-  else if (state.step >= 3 && state.guide) renderReview();
-  else if (state.step === 2 && state.analysis) renderStep2();
-  else setStep(1);
+  if (!state.guide) { $('#empty').hidden = false; $('#steps').hidden = true; $('#openSettings').hidden = true; }
+  else if (state.view === 'interview' && isFinal()) renderInterview();
+  else renderReview();
 })();
 </script>
 
