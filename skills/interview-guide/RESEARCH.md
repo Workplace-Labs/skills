@@ -6,11 +6,11 @@ evaluated: simulated
 
 # Where the Structured Interview Guide comes from
 
-This skill is adapted from the Structured Interview Maker, a free tool built by Dave Dubin, PhD, of People Strategies, and shared with his permission. The method and most of the wording are his. Workplace Labs turned his tool's instructions into a skill that runs in a conversation.
+Dave Dubin, PhD, of People Strategies, contributed this skill. It is based on his free Structured Interview Maker, shared with his permission. The method and most of the wording are his. Workplace Labs turned his tool's instructions into a skill that runs in a conversation.
 
 ## Sources
 
-**Professional experience (adapted from)**
+**Professional experience (contributed by Dave Dubin)**
 
 - Dave Dubin, PhD, [Structured Interview Maker](https://people-strategies.com/structured-interview-maker/), People Strategies, 2026. Dave is an I/O psychologist with a PhD from the University of Houston and about 15 years in selection and validation work. The job analysis step, the rules for questions, probes and anchors, the level notes, the realistic job preview, the fairness rule, the instructions for the interviewer, the scoring rules and the scoring arithmetic all come from his tool.
 - The short prompt Dave shared for the Workplace Labs workshop "Structured Interviews Made Easy with AI" on December 9, 2026. The quick question mode follows it.
