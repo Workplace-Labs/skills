@@ -29,14 +29,14 @@ Run `uv run scripts/build.py` after any change under `skills/` or `blueprints/`,
 - `.claude-plugin/marketplace.json` (the repository as a plugin marketplace, one plugin per skill; there is no `plugin.json` in the repository)
 - `skills/pip-mentor/catalog.json`
 - `skills/pip-mentor/blueprints/**`
-- `skills/pip-mentor/library/**` (every other skill without its `assets/`, with `SKILL.md` renamed to `SKILL.source.md` so installers do not find a second skill)
+- `skills/pip-mentor/library/**` (every other skill, with `SKILL.md` renamed to `SKILL.source.md` so installers do not find a second skill)
 
 They are built from the frontmatter of every `SKILL.md` and `BLUEPRINT.md`. The catalog is the only list of resources. Do not add a second list to the README, to Pip's instructions, or anywhere else. Pip's bundled copy exists because most chat apps block a skill from fetching files at runtime.
 
 ## Adding a skill
 
 1. Create `skills/<name>/SKILL.md`. The folder name and `name` must match. Name it for what someone would start typing, for example `meeting-partner` or `interview-guide`, with no prefix. Pip is `pip-mentor` because `pip` is also the Python installer. One skill per job: a name that clashes with something the person has is a cue for Pip to recommend keeping one, so do not invent a longer name to avoid it.
-2. Frontmatter: `name`, `description` (what it does, when to use it, what it is not for; 1024 characters at most), `license: Apache-2.0`, and `metadata` with `title`, `author`, `version`, the four tags from "Tags" below, and optionally `author-url` (all strings, so `roles` and `modes` are comma-separated). The author is the skill's owner: see `CONTRIBUTING.md`.
+2. Frontmatter: `name`, `description` (what it does, when to use it, what it is not for; 1024 characters at most), `license: Apache-2.0`, and `metadata` with `title`, `summary` (one line for people, shown in plugin listings; 200 characters at most), `author`, `version`, the four tags from "Tags" below, and optionally `author-url` (all strings, so `roles` and `modes` are comma-separated). The author is the skill's owner: see `CONTRIBUTING.md`.
 3. Keep `SKILL.md` under 500 lines. Put detail in `references/`, one level deep.
 4. If the skill can be personalized, end it with a `## Their preferences` section that reads `~/my-ai/<name>/preferences.md` (in a Project, `<name>-preferences.md`), and put a blank form in `references/templates/preferences.md`. Never have anything personal written inside the skill: a reinstall erases it. File layout: `skills/pip-mentor/references/toolkit.md`.
 5. Prefer instructions over scripts. Most target platforms block network access, and some do not run scripts.
@@ -125,7 +125,7 @@ Rules:
 
 ## Releasing
 
-Nothing is released by hand. Every push to main runs `.github/workflows/release.yml`, which builds `dist/*.zip` and replaces the GitHub release named `latest`. Each skill gets `<name>.zip` (`SKILL.md` at its top) and `<name>-plugin.zip` (a `plugin.json` and `skills/<name>/`, for ChatGPT). The `download_url` and `plugin_download_url` values in the catalog point at that release. Do not create version tags.
+Nothing is released by hand. Every push to main runs `.github/workflows/ci.yml`, which checks the library, then builds `dist/*.zip` and publishes them as a new release marked latest, keeping the five newest. Each skill gets `<name>.zip` (`SKILL.md` at its top) and `<name>-plugin.zip` (a `plugin.json` and `skills/<name>/`, for ChatGPT). The `download_url` and `plugin_download_url` values in the catalog point at the latest release. Do not create tags or releases yourself.
 
 ## Install routes and platform support
 

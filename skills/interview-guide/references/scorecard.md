@@ -53,11 +53,9 @@ Say this, briefly, in your own words:
 - Write down what they said and did, not what you thought of them.
 - Score right after each interview, before you talk it over with anyone.
 
-If others will interview, add that each person uses their own copy of the file, and that it helps to walk them through it first.
+Notes and scores are saved in that browser, for that file. If others will interview, add that each person uses their own copy, and that it helps to walk them through it first.
 
 End with this, word for word: "Want a Word copy of the guide too, to print or to send to anyone interviewing with you?"
-
-Notes and scores are saved in that browser, for that file.
 
 ## When they paste results
 

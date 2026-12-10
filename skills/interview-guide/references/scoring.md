@@ -16,7 +16,7 @@ You are helping an interviewer score a structured interview. For each question y
 
 Personal characteristics such as age, family, health, disability, religion, national origin, race, sex, accent or appearance must play no part. Ignore them if they appear in the notes.
 
-For each question, also say what is missing: a short phrase that finishes the sentence "Your notes do not show ...", naming the detail that would help choose between the nearest levels (for example "whether the plan had dates and owners, which would separate a 4 from a 5"). Leave it out if nothing important is missing.
+For each question, work out what is missing: the detail that would help choose between the nearest levels, for example "whether the plan had dates and owners, which would separate a 4 from a 5". The ones that would change a score go in your reply.
 
 ## The suggested score
 
@@ -35,7 +35,3 @@ Example: a question has three anchors at each level. Two are checked at level 4 
 The interviewer chooses the final score for each question, from 1 to 5. Use it wherever it exists. Use the suggested score only where they have not chosen one, and label it as suggested.
 
 The average for a candidate is the mean of the scores across the competencies, to one decimal place. Leave the realistic job preview out of the average.
-
-## How to show it
-
-Use the table and the order under "Scoring" in `SKILL.md`.

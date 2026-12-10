@@ -31,7 +31,7 @@ The goal is simple, compatible and up to date, in that order.
 
 ChatGPT's rejection message lists what it accepts: `.codex-plugin/plugin.json`, `.agent-plugin/plugin.json`, `.claude-plugin/plugin.json`, or content such as `skills/*/SKILL.md`.
 
-Claude rejects an uploaded plugin whose `plugin.json` description is over 500 characters, so the build shortens it to whole sentences. The skill's own description is not changed.
+Claude rejects an uploaded plugin whose `plugin.json` description is over 500 characters. The plugin description is the skill's `metadata.summary`, which the build limits to 200. The skill's own description, which assistants use to decide when to load it, is separate.
 
 In ChatGPT, uploading a plugin again under the same name fails. To update one, open it, then the "..." menu, Edit, "..." again, "Upload new version".
 
@@ -100,7 +100,7 @@ Not tried: paid plans, the mobile and desktop apps, ChatGPT Projects, and whethe
 ## What we built on this
 
 - `scripts/build.py` writes `.claude-plugin/marketplace.json` from the catalog: one plugin per skill, Pip first. `claude plugin validate .` passes. Adding the repository on claude.ai works (tested).
-- `.github/workflows/release.yml` rebuilds every ZIP on each push to main and replaces the release named `latest`, so the download links never change and never go stale.
+- `.github/workflows/ci.yml` rebuilds every ZIP on each push to main and publishes a new release marked latest, so the `releases/latest/download` links never change, never go stale and are never missing a file.
 - `npx skills add . --list` finds exactly the three skills. Tested.
 
 ## Open questions
