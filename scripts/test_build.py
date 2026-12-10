@@ -291,3 +291,71 @@ def test_the_summary_is_the_plugin_description_and_has_a_limit(tmp_path, capsys)
     skill.write_text(skill.read_text().replace("summary: ", "summary: " + "y" * 200))
     assert build.main([], root) == 1
     assert "metadata.summary is" in capsys.readouterr().err
+
+
+PACK = """---
+id: {id}
+name: A Pack
+kind: prompts
+summary: Prompts for a thing.
+by: Dana Smith
+url: https://example.com/pack
+license: MIT
+roles: [hr]
+fluency: use
+modes: [collaboration]
+verdict: {verdict}
+reviewed: "2026-01-31"
+---
+
+## What you get
+
+## Recommend when
+
+## Skip when
+
+## Watch out
+
+## Start with
+"""
+
+
+def add_pack(root: Path, verdict: str = "recommend") -> Path:
+    (root / "packs").mkdir(exist_ok=True)
+    (root / "packs" / "a-pack.md").write_text(PACK.format(id="a-pack", verdict=verdict))
+    return root
+
+
+def test_packs_reach_the_catalog_and_pip_with_their_prompts(tmp_path):
+    root = add_pack(make_library(tmp_path))
+    (root / "packs" / "a-pack.json").write_text("[]\n")
+
+    assert build.main([], root) == 0
+
+    pack = json.loads((root / "catalog.json").read_text())["packs"][0]
+    assert (pack["id"], pack["verdict"], pack["prompts"]) == ("a-pack", "recommend", "packs/a-pack.json")
+    carried = root / "skills" / "pip-mentor" / "packs"
+    assert sorted(p.name for p in carried.iterdir()) == ["a-pack.json", "a-pack.md"]
+    assert "[A Pack](../packs/a-pack.md)" in (root / "docs" / "library.md").read_text()
+    assert build.main(["--check"], root) == 0
+
+
+def test_a_removed_pack_leaves_nothing_behind(tmp_path):
+    root = add_pack(make_library(tmp_path))
+    assert build.main([], root) == 0
+    (root / "packs" / "a-pack.md").unlink()
+
+    assert build.main(["--check"], root) == 1
+    assert build.main([], root) == 0
+    assert not (root / "skills" / "pip-mentor" / "packs" / "a-pack.md").exists()
+
+
+def test_a_bad_card_fails(tmp_path, capsys):
+    root = add_pack(make_library(tmp_path), verdict="amazing")
+    (root / "packs" / "orphan.json").write_text("[]\n")
+
+    assert build.main([], root) == 1
+
+    errors = capsys.readouterr().err
+    assert "verdict must be one of" in errors
+    assert "prompts without a card" in errors

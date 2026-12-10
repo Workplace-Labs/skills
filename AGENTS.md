@@ -29,9 +29,10 @@ Run `uv run scripts/build.py` after any change under `skills/` or `blueprints/`,
 - `.claude-plugin/marketplace.json` (the repository as a plugin marketplace, one plugin per skill; there is no `plugin.json` in the repository)
 - `skills/pip-mentor/catalog.json`
 - `skills/pip-mentor/blueprints/**`
+- `skills/pip-mentor/packs/**`
 - `skills/pip-mentor/library/**` (every other skill, with `SKILL.md` renamed to `SKILL.source.md` so installers do not find a second skill)
 
-They are built from the frontmatter of every `SKILL.md` and `BLUEPRINT.md`. The catalog is the only list of resources. Do not add a second list to the README, to Pip's instructions, or anywhere else. Pip's bundled copy exists because most chat apps block a skill from fetching files at runtime.
+They are built from the frontmatter of every `SKILL.md`, `BLUEPRINT.md` and pack card. The catalog is the only list of resources. Do not add a second list to the README, to Pip's instructions, or anywhere else. Pip's bundled copy exists because most chat apps block a skill from fetching files at runtime.
 
 ## Adding a skill
 
@@ -122,6 +123,14 @@ Rules:
 - A skill folder may contain exactly one file named `SKILL.md`, at its top level.
 - No client names, internal tools, personal details or secrets. This repository is public.
 - Writing style for anything a user reads: plain words, short sentences, no em dashes, no horizontal rules.
+
+## Packs and prompt kits
+
+A card in `packs/<id>.md` is what Pip knows about a skill pack or prompt collection. Copy the shape of an existing card; the build checks it. Keep it to 30 lines of text.
+
+- Read the actual files before writing or updating a card, using the checklist in `skills/pip-mentor/references/installing-skills.md`. Set `reviewed` to that day and name the version or commit in "Watch out".
+- Write about other people's work in our own words, with a link. Do not copy their text, and do not imply they endorse us.
+- Our own prompt kits are edited in [Keypop](https://github.com/Workplace-Labs/keypop). `packs/<id>.json` is a copy: never edit it here. Run `uv run scripts/sync_prompts.py`, then the build. To carry another kit, add it to `KITS` in that script and write its card.
 
 ## Releasing
 

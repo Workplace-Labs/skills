@@ -30,6 +30,24 @@ Ask Pip for any of these by name. He suggests one new thing a day, and more only
 | Structured Interview Guide | `interview-guide` | Dave Dubin, PhD, People Strategies | hr, recruiter, hiring-manager | guide | collaboration |
 | Meeting Partner (Milo Mentor) | `meeting-partner` | Workplace Labs | everyone | guide | collaboration, preparation |
 
+## Packs and prompt kits
+
+Collections Pip knows about and may suggest. Most are other people's work. Each has a short card with when to use it and what to watch out for.
+
+| Pack | What it is | By | For | Our take |
+|---|---|---|---|---|
+| [Concise Output (Caveman-based)](../packs/caveman-prompting.md) | Seven prompts that make an AI answer briefly while keeping commands, numbers and constraints exact. Mostly for people using coding agents. | Workplace Labs, based on Julius Brussee's work | developer | recommend |
+| [ChartHop HR Prompt Library](../packs/charthop-hr-prompts.md) | A free web article of copy-and-paste prompts for HR and People Ops covering survey summaries, vendor comparison, onboarding and testing how an announcement will land. | ChartHop (HR software vendor) | hr, manager | with-care |
+| [Compound Engineering Prompts](../packs/compound-engineering-prompts.md) | Ten prompts that walk a software task from goal and options through plan, build, review, simplify and writing down the lesson. | Workplace Labs, based on Every Inc's work | developer | with-care |
+| [Compound Engineering](../packs/compound-engineering.md) | A large plugin for AI coding tools that guides developers through brainstorm, plan, build, review and saving lessons, with optional hands-off modes that open pull requests. | Every Inc (maintained by Kieran Klaassen and Trevin Chow) | developer | with-care |
+| [Compound Knowledge](../packs/compound-knowledge.md) | Six Claude Code skills that take office work from brain dump to plan, review and delivery, then save the lessons to files for next time. For people who plan, write briefs or run campaigns. | Every Inc | everyone | with-care |
+| [gstack-Inspired Stages](../packs/gstack-inspired.md) | Five prompts that take a product idea through hard questions, a scope call, a build plan, a review gate and a pull request note. | Workplace Labs, based on Garry Tan's work | developer, founder | recommend |
+| [J Wynia Agent Skills](../packs/jwynia-agent-skills.md) | A personal collection of 119 skills, about half for fiction writing, the rest for coding, research, documents and productivity. Best used by picking one skill at a time. | J Wynia (individual) | writer, developer | with-care |
+| [Agentic Coding (from a Karpathy talk)](../packs/karpathy-agentic-coding.md) | Ten prompts for people using an AI coding agent: inspect, write a spec, work in test loops, debug, simplify, review and verify. | Workplace Labs, based on Andrej Karpathy's work | developer | with-care |
+| [Workplace Labs HR](../packs/workplace-labs-hr.md) | Six prompts for HR and people managers: coaching, draft review, source checking, retention plans, focus group summaries and AI pilot risks. | Workplace Labs | hr, manager | with-care |
+| [Workplace Labs Thinking](../packs/workplace-labs-thinking.md) | Four prompts for working through a decision: options and tradeoffs, a premortem, multiple choice questions and a one-page decision summary. | Workplace Labs | everyone, manager | recommend |
+| [Workplace Labs Top 5](../packs/workplace-labs-top5.md) | Five short follow-up prompts that get any AI chat to interview you, challenge your work and save what worked. For anyone. | Workplace Labs | everyone | recommend |
+
 Fluency: The Workplace Labs AI Fluency Level at which this is a good next step. **understand:** Unsure what AI can do. **use:** Uses AI for drafts and summaries, starting from scratch each time. **guide:** Gives context, asks for options, pushes back on answers. **integrate:** Has reusable prompts, assistants or skills, and thinks in workflows. **expand:** Uses AI to take on harder work and improve their judgment. [Read the guide](https://docs.workplacelabs.io/doc/ai-fluency-levels-iDgbnCh7Wd).
 
 Way of working: Which of the Three Ways to Work with AI it supports. **delegation:** AI does it for me. **collaboration:** AI does it with me. **preparation:** AI helps me prepare and get better. [Read the guide](https://docs.workplacelabs.io/doc/three-ways-to-work-with-ai-a-framework-for-hr-professionals-LuJKXLM3mm).

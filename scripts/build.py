@@ -9,13 +9,17 @@ Canonical sources (edit these):
     skills/<name>/SKILL.md          installable skills
     blueprints/<id>/BLUEPRINT.md    guided experiences Pip facilitates
     <either>/RESEARCH.md            optional: what informed the resource and how it was checked
+    packs/<id>.md                   cards for skill packs and prompt kits Pip may recommend
+    packs/<id>.json                 the prompts themselves, for our own kits (copied from Keypop
+                                    by scripts/sync_prompts.py)
 
 Generated outputs (never edit by hand):
-    catalog.json                    the one list of skills and blueprints
+    catalog.json                    the one list of skills, blueprints and packs
     skills/pip-mentor/catalog.json      the copy Pip carries when he cannot fetch
     skills/pip-mentor/blueprints/       the blueprints Pip carries when he cannot fetch
     skills/pip-mentor/library/          the other skills Pip carries, with SKILL.md renamed
                                     to SKILL.source.md so installers do not find them
+    skills/pip-mentor/packs/            the pack cards and prompts Pip carries
     docs/library.md                 the library as a page for people: Core first, then the rest
     dist/<name>.zip                 upload packages, SKILL.md at the top (only with --zip)
     dist/<name>-plugin.zip          the same skill as a plugin, for ChatGPT and Claude (only with --zip)
@@ -49,7 +53,7 @@ PUBLISHER_URL = "https://workplacelabs.io"
 
 PIP_SKILL = "pip-mentor"
 BUNDLED_SKILL_FILE = "SKILL.source.md"
-BUNDLE_FOLDERS = ("blueprints", "library")
+BUNDLE_FOLDERS = ("blueprints", "library", "packs")
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MAX_NAME = 64
 MAX_DESCRIPTION = 1024
@@ -59,6 +63,11 @@ BLUEPRINT_HEADINGS = ("## Outcome", "## When it fits", "## Facilitation", "## Do
 ZIP_TIMESTAMP = (2026, 1, 1, 0, 0, 0)
 RESEARCH_HEADINGS = ("## Sources", "## Validation")
 EVALUATED_VALUES = ("none", "simulated", "piloted")
+PACK_HEADINGS = ("## What you get", "## Recommend when", "## Skip when", "## Watch out", "## Start with")
+PACK_KINDS = ("skills", "prompts")
+PACK_VERDICTS = ("recommend", "with-care", "reference-only")
+MAX_PACK_LINES = 30  # a card is read into the conversation, so it stays short
+DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 # Tags every skill and blueprint carries. Pip uses them to choose what to suggest next.
 LIBRARY_FILE = Path("docs") / "library.md"
@@ -143,15 +152,23 @@ def as_list(value: object) -> list[str]:
 
 def load_tags(source: dict, where: Path, problems: list[str]) -> dict:
     """tier, roles, fluency and modes: required on every skill and blueprint."""
-    tier, fluency = source.get("tier"), source.get("fluency")
+    tier = source.get("tier")
+    if tier not in TAGS["tier"]["values"]:
+        problems.append(f"{where}: tier must be one of {', '.join(TAGS['tier']['values'])}")
+    return {"tier": tier, **load_fit_tags(source, where, problems)}
+
+
+def load_fit_tags(source: dict, where: Path, problems: list[str]) -> dict:
+    """roles, fluency and modes: who something suits. Packs carry these and no tier."""
+    fluency = source.get("fluency")
     roles, modes = as_list(source.get("roles")), as_list(source.get("modes"))
-    for label, values in (("tier", [tier]), ("fluency", [fluency]), ("modes", modes)):
+    for label, values in (("fluency", [fluency]), ("modes", modes)):
         allowed = TAGS[label]["values"]
         if not values or any(v not in allowed for v in values):
             problems.append(f"{where}: {label} must be one of {', '.join(allowed)}")
     if not roles or not all(NAME_PATTERN.match(role) for role in roles):
         problems.append(f"{where}: roles must list `everyone` or one or more role names")
-    return {"tier": tier, "roles": roles, "fluency": fluency, "modes": modes}
+    return {"roles": roles, "fluency": fluency, "modes": modes}
 
 
 def load_research(folder: Path, root: Path, problems: list[str]) -> dict | None:
@@ -295,10 +312,63 @@ def in_pathway_order(blueprints: list[dict], problems: list[str]) -> list[dict]:
     return ordered
 
 
+def load_packs(root: Path, problems: list[str]) -> list[dict]:
+    """Skill packs and prompt kits from elsewhere, or from our other repositories."""
+    base = root / "packs"
+    for stray in base.glob("*.json"):
+        if not stray.with_suffix(".md").exists():
+            problems.append(f"{stray}: prompts without a card ({stray.stem}.md)")
+    packs = []
+    for card in sorted(base.glob("*.md")):
+        meta, body = read_frontmatter(card)
+        pack_id = card.stem
+        if meta.get("id") != pack_id or not NAME_PATTERN.match(pack_id):
+            problems.append(f"{card}: id must be lowercase with hyphens and match the file name")
+        for key in ("name", "summary", "by", "license"):
+            if not isinstance(meta.get(key), str) or not meta[key].strip():
+                problems.append(f"{card}: {key} is required")
+        summary = " ".join(str(meta.get("summary", "")).split())
+        if len(summary) > MAX_SUMMARY:
+            problems.append(f"{card}: summary is {len(summary)} characters, limit is {MAX_SUMMARY}")
+        if not str(meta.get("url", "")).startswith("https://"):
+            problems.append(f"{card}: url must start with https://")
+        for key, allowed in (("kind", PACK_KINDS), ("verdict", PACK_VERDICTS)):
+            if meta.get(key) not in allowed:
+                problems.append(f"{card}: {key} must be one of {', '.join(allowed)}")
+        reviewed = str(meta.get("reviewed", ""))
+        if not DATE_PATTERN.match(reviewed):
+            problems.append(f"{card}: reviewed must be a date, YYYY-MM-DD")
+        for heading in PACK_HEADINGS:
+            if f"\n{heading}\n" not in body:
+                problems.append(f"{card}: missing section {heading!r}")
+        lines = sum(1 for line in body.splitlines() if line.strip())
+        if lines > MAX_PACK_LINES:
+            problems.append(f"{card}: {lines} lines of text, keep it to {MAX_PACK_LINES}")
+        prompts = card.with_suffix(".json")
+        packs.append(
+            {
+                "id": pack_id,
+                "name": meta.get("name", ""),
+                "kind": meta.get("kind"),
+                "summary": summary,
+                "by": meta.get("by", ""),
+                "url": meta.get("url", ""),
+                "license": meta.get("license", ""),
+                **load_fit_tags(meta, card, problems),
+                "verdict": meta.get("verdict"),
+                "reviewed": reviewed,
+                "card": f"packs/{pack_id}.md",
+                "prompts": f"packs/{pack_id}.json" if prompts.exists() else None,
+            }
+        )
+    return packs
+
+
 def build_catalog(root: Path) -> dict:
     problems: list[str] = []
     skills = load_skills(root, problems)
     blueprints = load_blueprints(root, {s["id"] for s in skills}, problems)
+    packs = load_packs(root, problems)
     if problems:
         raise LibraryError("\n".join(problems))
     return {
@@ -309,6 +379,7 @@ def build_catalog(root: Path) -> dict:
         "tags": TAGS,
         "skills": skills,
         "blueprints": blueprints,
+        "packs": packs,
     }
 
 
@@ -402,6 +473,22 @@ def build_library_page(catalog: dict) -> str:
     ]
     for skill in sorted(catalog["skills"], key=lambda s: (s["tier"] != "core", s["id"])):
         lines.append(f"| {skill['name']} | `{skill['id']}` | {skill['author']} | {tags(skill)} |")
+    if catalog["packs"]:
+        lines += [
+            "",
+            "## Packs and prompt kits",
+            "",
+            "Collections Pip knows about and may suggest. Most are other people's work. "
+            "Each has a short card with when to use it and what to watch out for.",
+            "",
+            "| Pack | What it is | By | For | Our take |",
+            "|---|---|---|---|---|",
+        ]
+        for pack in catalog["packs"]:
+            lines.append(
+                f"| [{pack['name']}](../{pack['card']}) | {pack['summary']} | {pack['by']} "
+                f"| {', '.join(pack['roles'])} | {pack['verdict']} |"
+            )
     lines += [
         "",
         f"Fluency: {tag_note('fluency')}",
@@ -425,6 +512,9 @@ def generated_files(root: Path, catalog: dict) -> dict[Path, bytes]:
     for source in sorted((root / "blueprints").rglob("*")):
         if source.is_file() and source.name != ".DS_Store":
             files[pip / "blueprints" / source.relative_to(root / "blueprints")] = source.read_bytes()
+    for source in sorted((root / "packs").glob("*")):
+        if source.suffix in (".md", ".json"):
+            files[pip / "packs" / source.name] = source.read_bytes()
     for skill in catalog["skills"]:
         if skill["id"] == PIP_SKILL:
             continue
@@ -519,7 +609,8 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     if args.zip:
         for path in write_zips(root, catalog):
             print(f"wrote {path.relative_to(root)}")
-    print(f"{len(catalog['skills'])} skills, {len(catalog['blueprints'])} blueprints: ok")
+    counts = (f"{len(catalog[key])} {key}" for key in ("skills", "blueprints", "packs"))
+    print(f"{', '.join(counts)}: ok")
     return 0
 
 

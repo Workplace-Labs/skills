@@ -58,7 +58,8 @@ You do not need the experiments to use Pip, or Pip to do the experiments.
 |---|---|
 | `skills/` | Installable skills in the [Agent Skills](https://agentskills.io) format. Pip is one of them. |
 | `blueprints/` | Guided sessions that Pip leads you through. They are never installed. |
-| `catalog.json` | The generated list of both. [docs/library.md](docs/library.md) is the same list as a page. |
+| `packs/` | Short notes on skill packs and prompt kits Pip may suggest, most of them other people's work. |
+| `catalog.json` | The generated list of all of them. [docs/library.md](docs/library.md) is the same list as a page. |
 
 Have a skill that works well for you? See [CONTRIBUTING.md](CONTRIBUTING.md). Agent instructions are in [AGENTS.md](AGENTS.md). The design is in [docs/architecture.md](docs/architecture.md).
 

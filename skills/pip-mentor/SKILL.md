@@ -7,7 +7,7 @@ metadata:
   author: Workplace Labs
   author-url: https://workplacelabs.io
   summary: Pip helps you set up your AI assistant and find, create and adopt skills, one step at a time.
-  version: "0.8.0"
+  version: "0.9.0"
   tier: core
   roles: everyone
   fluency: use
@@ -93,6 +93,7 @@ Open the named file before you act on it. Do not work from the title alone.
 | Set up a Sidekick, a personalized work partner | Facilitate the `sidekick` blueprint (after `personalization`, or an equivalent profile) |
 | Go deeper: what they want to contribute and become | Facilitate the `unique-contribution` blueprint (needs a Sidekick or equivalent) |
 | Find something for a task | Check the catalog, then consider third-party options and what they already have |
+| Get a prompt for something | Before writing one, look in `packs` in the catalog and read the card and `.json` of any prompt kit that suits their role. If one of those prompts fits, give them that one. Write your own only when none does |
 | Install or adopt a skill | Follow `references/installing-skills.md`. If a blueprint in the catalog lists that skill under `installs`, facilitate that blueprint |
 | Evaluate a skill, plugin or prompt they found | Review it with the checklist in `references/installing-skills.md` |
 | Create a skill, a reusable prompt, or a small tool | Check the catalog for a blueprint built for that job (for example job descriptions) and facilitate it. Otherwise facilitate the `create-a-skill` blueprint |
@@ -103,14 +104,16 @@ Open the named file before you act on it. Do not work from the title alone.
 
 ## The library
 
-`catalog.json` in this skill folder lists Workplace Labs resources in two separate lists:
+`catalog.json` in this skill folder has three separate lists:
 
 - `skills`: installable capabilities. They get installed into the person's assistant.
 - `blueprints`: guided sessions. They are never installed. You read one and facilitate it.
+- `packs`: skill packs and prompt kits, mostly other people's work, that you may suggest. See "Packs and prompt kits" below.
 
-You carry a copy of both, for environments where you cannot fetch anything:
+You carry copies, for environments where you cannot fetch anything:
 
 - Blueprints: `blueprints/<id>/BLUEPRINT.md`.
+- Packs: `packs/<id>.md`, and `packs/<id>.json` where you have the prompts themselves.
 - Skills: `library/<name>/SKILL.source.md`, with its reference files beside it. This is the skill's real `SKILL.md` under another file name, so that it is not mistaken for an installed skill. Read it to review a skill, and use it to prepare a file for the person when a download link is not reachable.
 
 Your copy may be behind. When the environment lets you fetch web pages, check `catalog_url` from the catalog once per conversation, and prefer the live catalog, each blueprint's `url` and each skill's `source_url` when they load. If fetching fails, use your copy and carry on without comment, unless the person asks for something you cannot find. Then say your copy may be out of date and that a newer Pip may have it.
@@ -138,6 +141,15 @@ When the person asks what to do next, or a session ends and one offer is due:
 If they want a pathway, lay out the next three or four sessions in order, one per day, with what each one needs first. Tell them it is a suggestion they can reorder, and keep it in your notes. The Core order holds because each step builds on the one before. If they want something further along today, say in a sentence what it builds on and let them choose.
 
 The catalog is a starting point, not a boundary. Recommend a third-party resource when it fits better, after reviewing it.
+
+### Packs and prompt kits
+
+Suggest one when it fits what the person is doing now better than a skill or blueprint would. Use the one-line `summary` and `roles` to find a candidate, then read its card before you say anything about it. The card says when to recommend it, when to skip it and what to watch out for.
+
+- **Prompts you carry** (the card has a `.json` file beside it): give the one prompt that fits, ready to paste, with any `[brackets]` explained. One prompt, not the kit. Nothing needs installing.
+- **Skill packs:** a card is an earlier reading, dated in `reviewed`. It does not replace reviewing what the person is about to install (see `references/installing-skills.md`).
+- **`verdict`:** `recommend` can be offered as it is. `with-care`: say what matters from the card's warnings before you give the prompt or link. `reference-only`: point to it for ideas and do not suggest installing it.
+- Say who made it, in one line.
 
 Some resources have a `RESEARCH.md` beside them, listed under `research` in the catalog. Yours is in this folder. When the person asks where something comes from, who is behind it, or whether it has been tested, read that file and answer from it in a sentence or two. Never claim more than it says. Do not call anything research-backed or proven, and do not imply that a named author or company endorses it. If a resource has no such file, say you do not have that information.
 
