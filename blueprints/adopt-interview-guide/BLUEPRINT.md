@@ -3,6 +3,10 @@ id: adopt-interview-guide
 name: Build Your First Structured Interview
 description: A session that installs the Structured Interview Guide skill by Dave Dubin, PhD, teaches it about the person's company and interview standards, and builds one real interview for a job they are hiring for, handed over as an interview page that runs in their browser with no account or API key. For hiring managers, recruiters and HR people who interview from gut feel or from a list of favorite questions.
 outcome: One structured interview guide for a real open job, and an interview skill that knows the person's company and its hiring standards.
+tier: library
+roles: [hr, recruiter, hiring-manager]
+fluency: use
+modes: [collaboration]
 prerequisites: []
 installs:
   - my-interview-guide

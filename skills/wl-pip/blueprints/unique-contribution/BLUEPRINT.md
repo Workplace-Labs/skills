@@ -3,6 +3,10 @@ id: unique-contribution
 name: Discover Your Unique Contribution
 description: A reflective conversation that helps the person put words to the contribution they want to make and who they want to become, then teaches their Sidekick to use it. Deepens an existing Sidekick. It does not create a new assistant.
 outcome: A one-page contribution profile the person recognizes as theirs, and a Sidekick that uses it to give better-judged help.
+tier: library
+roles: [everyone]
+fluency: integrate
+modes: [preparation]
 prerequisites:
   - sidekick
 installs: []

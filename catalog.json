@@ -11,6 +11,16 @@
       "version": "0.4.0",
       "author": "Dave Dubin, PhD, People Strategies",
       "author_url": "https://people-strategies.com/structured-interview-maker/",
+      "tier": "library",
+      "roles": [
+        "hr",
+        "recruiter",
+        "hiring-manager"
+      ],
+      "fluency": "use",
+      "modes": [
+        "collaboration"
+      ],
       "path": "skills/my-interview-guide",
       "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/my-interview-guide",
       "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/my-interview-guide.zip",
@@ -29,6 +39,15 @@
       "version": "0.3.0",
       "author": "Workplace Labs",
       "author_url": "https://workplacelabs.io",
+      "tier": "library",
+      "roles": [
+        "everyone"
+      ],
+      "fluency": "use",
+      "modes": [
+        "collaboration",
+        "preparation"
+      ],
       "path": "skills/my-meeting-partner",
       "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/my-meeting-partner",
       "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/my-meeting-partner.zip",
@@ -44,9 +63,18 @@
       "id": "wl-pip",
       "name": "Pip",
       "description": "Pip is a personal AI toolkit mentor from Workplace Labs. He helps a person set up and personalize their AI assistant (their Sidekick), find, vet, install and adopt skills, create their own skills and reusable prompts, build small AI-powered tools, improve their AI fluency, and keep their toolkit small and working. Use when the person mentions Pip, wants to set up or personalize their AI, asks to find, review, install, create, fix or remove a skill or reusable prompt, asks what to improve next in how they work with AI, or wants to discover their unique contribution. Not for doing the everyday work itself, which belongs to the person's own assistant. Not related to Python's pip package installer.",
-      "version": "0.4.9",
+      "version": "0.5.0",
       "author": "Workplace Labs",
       "author_url": "https://workplacelabs.io",
+      "tier": "core",
+      "roles": [
+        "everyone"
+      ],
+      "fluency": "understand",
+      "modes": [
+        "collaboration",
+        "preparation"
+      ],
       "path": "skills/wl-pip",
       "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/wl-pip",
       "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/wl-pip.zip",
@@ -61,10 +89,72 @@
   ],
   "blueprints": [
     {
+      "id": "personalization",
+      "name": "Personalize Your AI Tool",
+      "description": "A five minute session that writes a short profile of the person (their role, their work and how they like answers) and saves it in the personalization settings of the AI tool they already use, so every new conversation starts with their context. The first thing to set up after installing Pip, and the foundation a Sidekick builds on.",
+      "outcome": "A short profile saved in the person's AI tool that every new conversation reads, and a copy they keep.",
+      "tier": "core",
+      "roles": [
+        "everyone"
+      ],
+      "fluency": "understand",
+      "modes": [
+        "collaboration"
+      ],
+      "prerequisites": [],
+      "installs": [],
+      "path": "blueprints/personalization/BLUEPRINT.md",
+      "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/personalization/BLUEPRINT.md",
+      "research": {
+        "path": "blueprints/personalization/RESEARCH.md",
+        "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/personalization/RESEARCH.md",
+        "research_informed": false,
+        "practitioner_informed": true,
+        "evaluated": "none"
+      }
+    },
+    {
+      "id": "sidekick",
+      "name": "Build Your Sidekick",
+      "description": "A short guided conversation that turns the person's everyday AI assistant into a Sidekick, a personalized partner that knows their role, their work and how they like to collaborate.",
+      "outcome": "A Sidekick configured in the person's own AI assistant, used once on a real task, with a portable copy they own.",
+      "tier": "core",
+      "roles": [
+        "everyone"
+      ],
+      "fluency": "use",
+      "modes": [
+        "collaboration"
+      ],
+      "prerequisites": [
+        "personalization"
+      ],
+      "installs": [],
+      "path": "blueprints/sidekick/BLUEPRINT.md",
+      "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/sidekick/BLUEPRINT.md",
+      "research": {
+        "path": "blueprints/sidekick/RESEARCH.md",
+        "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/sidekick/RESEARCH.md",
+        "research_informed": false,
+        "practitioner_informed": true,
+        "evaluated": "simulated"
+      }
+    },
+    {
       "id": "adopt-interview-guide",
       "name": "Build Your First Structured Interview",
       "description": "A session that installs the Structured Interview Guide skill by Dave Dubin, PhD, teaches it about the person's company and interview standards, and builds one real interview for a job they are hiring for, handed over as an interview page that runs in their browser with no account or API key. For hiring managers, recruiters and HR people who interview from gut feel or from a list of favorite questions.",
       "outcome": "One structured interview guide for a real open job, and an interview skill that knows the person's company and its hiring standards.",
+      "tier": "library",
+      "roles": [
+        "hr",
+        "recruiter",
+        "hiring-manager"
+      ],
+      "fluency": "use",
+      "modes": [
+        "collaboration"
+      ],
       "prerequisites": [],
       "installs": [
         "my-interview-guide"
@@ -78,6 +168,15 @@
       "name": "Meet Milo, Your Meeting Partner",
       "description": "A short session that puts Milo to work on one real meeting, wherever the person is with it today, whether deciding if it should happen, designing it, preparing for it, or wrapping it up. Use it when meetings run long, end without a decision, or leave the person unsure how they did.",
       "outcome": "Milo helped with one real meeting, the person knows his five modes and how to call him, and he is tuned to the meetings they run and attend.",
+      "tier": "library",
+      "roles": [
+        "everyone"
+      ],
+      "fluency": "use",
+      "modes": [
+        "collaboration",
+        "preparation"
+      ],
       "prerequisites": [],
       "installs": [
         "my-meeting-partner"
@@ -91,6 +190,14 @@
       "name": "Turn Your Work Into a Skill",
       "description": "Helps the person capture something they do repeatedly as a reusable prompt or a personal skill, test it on real work, and save it. Also covers skills that produce an artifact such as an interactive HTML report or dashboard.",
       "outcome": "One reusable prompt or skill built from the person's own work pattern, tested on a real example, and saved in their toolkit.",
+      "tier": "library",
+      "roles": [
+        "everyone"
+      ],
+      "fluency": "guide",
+      "modes": [
+        "collaboration"
+      ],
       "prerequisites": [],
       "installs": [],
       "path": "blueprints/create-a-skill/BLUEPRINT.md",
@@ -102,6 +209,16 @@
       "name": "Build Your Job Description Assistant",
       "description": "A guided session in which the person writes one real job description the careful way, starting from the work itself, and then saves that way of working as their own reusable job description assistant. For anyone who writes or reviews job descriptions and gets generic drafts from AI.",
       "outcome": "One real job description the person would be willing to send for review, and their own job description assistant that knows their company and their standards.",
+      "tier": "library",
+      "roles": [
+        "hr",
+        "recruiter",
+        "hiring-manager"
+      ],
+      "fluency": "guide",
+      "modes": [
+        "collaboration"
+      ],
       "prerequisites": [],
       "installs": [],
       "path": "blueprints/job-description-assistant/BLUEPRINT.md",
@@ -115,27 +232,18 @@
       }
     },
     {
-      "id": "sidekick",
-      "name": "Build Your Sidekick",
-      "description": "A short guided conversation that turns the person's everyday AI assistant into a Sidekick, a personalized partner that knows their role, their work and how they like to collaborate.",
-      "outcome": "A Sidekick configured in the person's own AI assistant, used once on a real task, with a portable copy they own.",
-      "prerequisites": [],
-      "installs": [],
-      "path": "blueprints/sidekick/BLUEPRINT.md",
-      "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/sidekick/BLUEPRINT.md",
-      "research": {
-        "path": "blueprints/sidekick/RESEARCH.md",
-        "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/blueprints/sidekick/RESEARCH.md",
-        "research_informed": false,
-        "practitioner_informed": true,
-        "evaluated": "simulated"
-      }
-    },
-    {
       "id": "unique-contribution",
       "name": "Discover Your Unique Contribution",
       "description": "A reflective conversation that helps the person put words to the contribution they want to make and who they want to become, then teaches their Sidekick to use it. Deepens an existing Sidekick. It does not create a new assistant.",
       "outcome": "A one-page contribution profile the person recognizes as theirs, and a Sidekick that uses it to give better-judged help.",
+      "tier": "library",
+      "roles": [
+        "everyone"
+      ],
+      "fluency": "integrate",
+      "modes": [
+        "preparation"
+      ],
       "prerequisites": [
         "sidekick"
       ],

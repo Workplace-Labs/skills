@@ -25,7 +25,15 @@ In Claude Code you can also run `/plugin install wl-pip --marketplace Workplace-
 1. Download [wl-pip.zip](https://github.com/Workplace-Labs/skills/releases/latest/download/wl-pip.zip). Do not unzip it.
 2. Upload it where your assistant adds skills.
 
-Then say: "Pip, help me get started."
+## The three things everyone sets up
+
+1. **Install Pip.** That is the step above.
+2. **Personalize your AI tool.** Five minutes. Pip helps you write a short profile and save it in your tool's settings, so every conversation starts with your context.
+3. **Build your Sidekick.** About fifteen minutes. Pip turns that profile into a work partner that knows your role, your work and how you like to collaborate.
+
+To begin, say: "Pip, help me get started." He works the same way in Claude, ChatGPT, Gemini and Copilot.
+
+After that, pick from the [library](docs/library.md) what fits your role. Pip suggests one new thing a day and lays out a path when one session builds on another.
 
 Menus in these products move often. What we know about each one, and when we last checked, is in [docs/platform-support.md](docs/platform-support.md).
 
@@ -35,7 +43,7 @@ Menus in these products move often. What we know about each one, and when we las
 |---|---|
 | `skills/` | Installable skills in the [Agent Skills](https://agentskills.io) format. Pip is one of them. |
 | `blueprints/` | Guided sessions that Pip leads you through. They are never installed. |
-| `catalog.json` | The generated list of both. |
+| `catalog.json` | The generated list of both. [docs/library.md](docs/library.md) is the same list as a page. |
 
 Have a skill that works well for you? See [CONTRIBUTING.md](CONTRIBUTING.md). Agent instructions are in [AGENTS.md](AGENTS.md). The design is in [docs/architecture.md](docs/architecture.md).
 

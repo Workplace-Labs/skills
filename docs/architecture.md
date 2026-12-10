@@ -7,6 +7,7 @@ How the Workplace Labs skills and blueprints library is put together, why, and w
 | | What it is | Who it serves |
 |---|---|---|
 | **Pip** | A mentor, shipped as the skill `wl-pip`. Helps a person build and maintain their AI toolkit. | The toolkit |
+| **Personalization** | The `personalization` blueprint. A short profile saved in the tool's own settings. The second Core step, after installing Pip. | Every conversation |
 | **Sidekick** | The person's own assistant, configured around them through a blueprint. Not a skill. | The person's work |
 | **Deeper personalization** | The `unique-contribution` blueprint. Adds what the person wants to contribute and become to an existing Sidekick. | What that work means |
 
@@ -103,7 +104,7 @@ Verified by running it:
 
 - The `skills` CLI lists exactly `wl-pip` and `my-meeting-partner` from this repository, with and without `--full-depth`, and ignores `blueprints/` and Pip's bundled copies.
 - Installing `wl-pip` with the CLI carries the bundled catalog, blueprints and library.
-- Build, staleness check, ZIP layout and research files (ten tests), and the same check in GitHub Actions.
+- Build, staleness check, ZIP layout and research files (thirteen tests), and the same check in GitHub Actions.
 - `claude plugin validate .` passes on the generated marketplace file.
 - The release workflow, in its earlier tag-driven form, produced the ZIPs as release files. It now runs on every push to main.
 - The public links, checked without signing in on 2026-12-09: both release downloads and the raw `catalog.json` return 200, and the `skills` CLI lists both skills from `Workplace-Labs/skills`.

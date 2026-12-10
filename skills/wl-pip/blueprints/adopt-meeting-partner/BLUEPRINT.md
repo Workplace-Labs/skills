@@ -3,6 +3,10 @@ id: adopt-meeting-partner
 name: Meet Milo, Your Meeting Partner
 description: A short session that puts Milo to work on one real meeting, wherever the person is with it today, whether deciding if it should happen, designing it, preparing for it, or wrapping it up. Use it when meetings run long, end without a decision, or leave the person unsure how they did.
 outcome: Milo helped with one real meeting, the person knows his five modes and how to call him, and he is tuned to the meetings they run and attend.
+tier: library
+roles: [everyone]
+fluency: use
+modes: [collaboration, preparation]
 prerequisites: []
 installs:
   - my-meeting-partner

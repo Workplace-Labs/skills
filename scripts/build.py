@@ -16,6 +16,7 @@ Generated outputs (never edit by hand):
     skills/wl-pip/blueprints/       the blueprints Pip carries when he cannot fetch
     skills/wl-pip/library/          the other skills Pip carries, with SKILL.md renamed
                                     to SKILL.source.md so installers do not find them
+    docs/library.md                 the library as a page for people: Core first, then the rest
     dist/<name>.zip                 upload packages (only with --zip)
 
 Usage:
@@ -56,6 +57,13 @@ ZIP_TIMESTAMP = (2026, 1, 1, 0, 0, 0)
 RESEARCH_HEADINGS = ("## Sources", "## Validation")
 EVALUATED_VALUES = ("none", "simulated", "piloted")
 
+# Tags every skill and blueprint carries. Pip uses them to choose what to suggest next.
+LIBRARY_FILE = Path("docs") / "library.md"
+TIERS = ("core", "library")
+FLUENCY_LEVELS = ("understand", "use", "guide", "integrate", "expand")
+MODES = ("delegation", "collaboration", "preparation")
+ROLES = ("everyone", "hr", "recruiter", "hiring-manager")
+
 
 class LibraryError(Exception):
     """One or more problems in the canonical sources."""
@@ -87,6 +95,29 @@ def check_description(value: object, folder: Path, problems: list[str]) -> None:
         problems.append(f"{folder}: description is required")
     elif len(value) > MAX_DESCRIPTION:
         problems.append(f"{folder}: description is {len(value)} characters, limit is {MAX_DESCRIPTION}")
+
+
+def as_list(value: object) -> list[str]:
+    """A YAML list, or the comma-separated string that skill metadata requires."""
+    if isinstance(value, str):
+        return [item.strip() for item in value.split(",") if item.strip()]
+    if isinstance(value, list):
+        return [str(item) for item in value]
+    return []
+
+
+def load_tags(source: dict, where: Path, problems: list[str]) -> dict:
+    """tier, roles, fluency and modes: required on every skill and blueprint."""
+    tier, fluency = source.get("tier"), source.get("fluency")
+    roles, modes = as_list(source.get("roles")), as_list(source.get("modes"))
+    if tier not in TIERS:
+        problems.append(f"{where}: tier must be one of {', '.join(TIERS)}")
+    if fluency not in FLUENCY_LEVELS:
+        problems.append(f"{where}: fluency must be one of {', '.join(FLUENCY_LEVELS)}")
+    for label, values, allowed in (("roles", roles, ROLES), ("modes", modes, MODES)):
+        if not values or any(v not in allowed for v in values):
+            problems.append(f"{where}: {label} must list one or more of {', '.join(allowed)}")
+    return {"tier": tier, "roles": roles, "fluency": fluency, "modes": modes}
 
 
 def load_research(folder: Path, root: Path, problems: list[str]) -> dict | None:
@@ -151,6 +182,7 @@ def load_skills(root: Path, problems: list[str]) -> list[dict]:
                 "version": extra.get("version", ""),
                 "author": extra.get("author", ""),
                 "author_url": author_url,
+                **load_tags(extra, skill_file, problems),
                 "path": f"skills/{name}",
                 "source_url": f"{REPOSITORY}/tree/main/skills/{name}",
                 "download_url": DOWNLOAD_URL.format(name=name),
@@ -189,6 +221,7 @@ def load_blueprints(root: Path, skill_ids: set[str], problems: list[str]) -> lis
                 "name": meta.get("name", ""),
                 "description": " ".join(str(meta.get("description", "")).split()),
                 "outcome": " ".join(str(meta.get("outcome", "")).split()),
+                **load_tags(meta, blueprint_file, problems),
                 "prerequisites": list(meta.get("prerequisites") or []),
                 "installs": list(installs),
                 "path": f"blueprints/{folder.name}/BLUEPRINT.md",
@@ -196,12 +229,31 @@ def load_blueprints(root: Path, skill_ids: set[str], problems: list[str]) -> lis
                 "research": load_research(folder, root, problems),
             }
         )
-    known = {b["id"] for b in blueprints}
+    by_id = {b["id"]: b for b in blueprints}
     for blueprint in blueprints:
         for needed in blueprint["prerequisites"]:
-            if needed not in known:
+            if needed not in by_id:
                 problems.append(f"blueprints/{blueprint['id']}: prerequisite {needed!r} is not a blueprint")
-    return blueprints
+            elif blueprint["tier"] == "core" and by_id[needed]["tier"] != "core":
+                problems.append(f"blueprints/{blueprint['id']}: a core blueprint cannot need {needed!r}, which is not core")
+    return in_pathway_order(blueprints, problems)
+
+
+def in_pathway_order(blueprints: list[dict], problems: list[str]) -> list[dict]:
+    """Core first, and every blueprint after the ones it needs. Ties keep id order."""
+    ordered: list[dict] = []
+    placed: set[str] = set()
+    waiting = sorted(blueprints, key=lambda b: (b["tier"] != "core", b["id"]))
+    known = {b["id"] for b in blueprints}
+    while waiting:
+        ready = [b for b in waiting if all(n in placed or n not in known for n in b["prerequisites"])]
+        if not ready:
+            problems.append("blueprints: prerequisites form a loop: " + ", ".join(b["id"] for b in waiting))
+            return ordered + waiting
+        ordered.append(ready[0])
+        placed.add(ready[0]["id"])
+        waiting.remove(ready[0])
+    return ordered
 
 
 def build_catalog(root: Path) -> dict:
@@ -248,6 +300,64 @@ def build_marketplace(catalog: dict) -> dict:
     }
 
 
+def build_library_page(catalog: dict) -> str:
+    """The library for people to read: what everyone sets up first, then the rest."""
+    names = {b["id"]: b["name"] for b in catalog["blueprints"]}
+    skills = {s["id"]: s for s in catalog["skills"]}
+
+    def tags(item: dict) -> str:
+        return f"{', '.join(item['roles'])} | {item['fluency']} | {', '.join(item['modes'])}"
+
+    lines = [
+        "# The library",
+        "",
+        "Generated from `catalog.json` by `scripts/build.py`. Do not edit by hand.",
+        "",
+        "## Core: what everyone sets up",
+        "",
+        "Do these first, in this order. Pip leads each session.",
+        "",
+        "1. **Install Pip.** See the [README](../README.md#get-pip).",
+    ]
+    core = [b for b in catalog["blueprints"] if b["tier"] == "core"]
+    for number, blueprint in enumerate(core, start=2):
+        lines.append(f"{number}. **{blueprint['name']}.** {blueprint['outcome']}")
+    lines += [
+        "",
+        "## Library: pick what fits your work",
+        "",
+        "Ask Pip for any of these by name. He suggests one new thing a day, and more only if you ask.",
+        "",
+        "| Session | What you end up with | For | Fluency | Way of working | Do first | Installs |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for blueprint in catalog["blueprints"]:
+        if blueprint["tier"] == "core":
+            continue
+        needs = ", ".join(names[n] for n in blueprint["prerequisites"]) or "Core"
+        installs = ", ".join(skills[s]["name"] for s in blueprint["installs"]) or ""
+        lines.append(f"| {blueprint['name']} | {blueprint['outcome']} | {tags(blueprint)} | {needs} | {installs} |")
+    lines += [
+        "",
+        "## Skills",
+        "",
+        "| Skill | Install name | By | For | Fluency | Way of working |",
+        "|---|---|---|---|---|---|",
+    ]
+    for skill in sorted(catalog["skills"], key=lambda s: (s["tier"] != "core", s["id"])):
+        lines.append(f"| {skill['name']} | `{skill['id']}` | {skill['author']} | {tags(skill)} |")
+    lines += [
+        "",
+        (
+            "Fluency is the Workplace Labs AI Fluency Level a resource suits: understand, use, guide, integrate or expand. "
+            "Way of working is one of the Three Ways to Work with AI: delegation (for me), collaboration (with me) "
+            "or preparation (help me prepare)."
+        ),
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def generated_files(root: Path, catalog: dict) -> dict[Path, bytes]:
     """Every generated file, keyed by path relative to the repo root."""
     catalog_bytes = (json.dumps(catalog, indent=2, ensure_ascii=False) + "\n").encode()
@@ -255,6 +365,7 @@ def generated_files(root: Path, catalog: dict) -> dict[Path, bytes]:
         Path("catalog.json"): catalog_bytes,
         Path("skills") / PIP_SKILL / "catalog.json": catalog_bytes,
         MARKETPLACE_FILE: (json.dumps(build_marketplace(catalog), indent=2, ensure_ascii=False) + "\n").encode(),
+        LIBRARY_FILE: build_library_page(catalog).encode(),
     }
     pip = Path("skills") / PIP_SKILL
     for source in sorted((root / "blueprints").rglob("*")):

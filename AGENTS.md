@@ -25,6 +25,7 @@ Run `uv run scripts/build.py` after any change under `skills/` or `blueprints/`,
 ## Generated files: do not edit
 
 - `catalog.json`
+- `docs/library.md` (the catalog as a page for people: Core first, then the library)
 - `.claude-plugin/marketplace.json` (the repository as a plugin marketplace, one plugin per skill; there is no `plugin.json`)
 - `skills/wl-pip/catalog.json`
 - `skills/wl-pip/blueprints/**`
@@ -35,7 +36,7 @@ They are built from the frontmatter of every `SKILL.md` and `BLUEPRINT.md`. The 
 ## Adding a skill
 
 1. Create `skills/<name>/SKILL.md`. The folder name and `name` must match. Name it `my-<job>`, for example `my-meeting-partner`. One skill per job: the published folder is the Workplace Labs starting point and becomes the person's own skill once they personalize it, so there is never a `wl-` copy beside a `my-` copy. Only Pip is `wl-pip`, because he is the steward and not a template.
-2. Frontmatter: `name`, `description` (what it does, when to use it, what it is not for; 1024 characters at most), `license: Apache-2.0`, and `metadata` with `title`, `author`, `version` and optionally `author-url` (all strings). The author is the skill's owner: see `CONTRIBUTING.md`.
+2. Frontmatter: `name`, `description` (what it does, when to use it, what it is not for; 1024 characters at most), `license: Apache-2.0`, and `metadata` with `title`, `author`, `version`, the four tags from "Tags" below, and optionally `author-url` (all strings, so `roles` and `modes` are comma-separated). The author is the skill's owner: see `CONTRIBUTING.md`.
 3. Keep `SKILL.md` under 500 lines. Put detail in `references/`, one level deep.
 4. If the skill can be personalized, end it with a `## My preferences` section. That section belongs to the user and survives updates.
 5. Prefer instructions over scripts. Most target platforms block network access, and some do not run scripts.
@@ -51,6 +52,10 @@ They are built from the frontmatter of every `SKILL.md` and `BLUEPRINT.md`. The 
    name: Human Readable Name
    description: What the session is and who it is for.
    outcome: What the person has at the end, in one sentence.
+   tier: library             # see Tags below
+   roles: [everyone]
+   fluency: use
+   modes: [collaboration]
    prerequisites: []         # ids of other blueprints
    installs: []              # names of skills this blueprint installs
    ---
@@ -59,6 +64,19 @@ They are built from the frontmatter of every `SKILL.md` and `BLUEPRINT.md`. The 
 3. Required sections: `## Outcome`, `## When it fits`, `## Facilitation`, `## Done when`, `## Never`. Recommended: `## Look first`, `## Outputs`.
 4. Write it for Pip to follow in conversation: one question at a time, look before asking, do the work in the conversation instead of handing over prompts to paste.
 5. A blueprint needs a meaningful outcome the person can recognize. Installing something is not an outcome. Using it on real work is.
+
+## Tags
+
+Every skill and blueprint carries four tags. The build rejects a missing or unknown value. Pip uses them to choose what to suggest next, and `docs/library.md` shows them.
+
+| Tag | Values | Meaning |
+|---|---|---|
+| `tier` | `core`, `library` | Core is what everyone sets up: Pip, `personalization`, `sidekick`. Do not add to Core without Jonathan's say. |
+| `roles` | `everyone`, `hr`, `recruiter`, `hiring-manager` | Who it is for. New roles are added to `ROLES` in `scripts/build.py`. |
+| `fluency` | `understand`, `use`, `guide`, `integrate`, `expand` | The Workplace Labs AI Fluency Level it suits. One value. |
+| `modes` | `delegation`, `collaboration`, `preparation` | The Three Ways to Work with AI: for me, with me, help me prepare. |
+
+Order comes from blueprint `prerequisites`, not from a separate pathway file. The catalog lists blueprints Core first and each one after the ones it needs.
 
 ## Where a resource comes from
 

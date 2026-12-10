@@ -3,6 +3,10 @@ id: job-description-assistant
 name: Build Your Job Description Assistant
 description: A guided session in which the person writes one real job description the careful way, starting from the work itself, and then saves that way of working as their own reusable job description assistant. For anyone who writes or reviews job descriptions and gets generic drafts from AI.
 outcome: One real job description the person would be willing to send for review, and their own job description assistant that knows their company and their standards.
+tier: library
+roles: [hr, recruiter, hiring-manager]
+fluency: guide
+modes: [collaboration]
 prerequisites: []
 installs: []
 ---

@@ -23,6 +23,10 @@ metadata:
   author: Dana Smith
   author-url: https://example.com/dana
   version: "1.0.0"
+  tier: {tier}
+  roles: everyone
+  fluency: use
+  modes: collaboration, preparation
 ---
 
 # A thing
@@ -33,6 +37,10 @@ id: {id}
 name: Do The Thing
 description: Guides the person through the thing.
 outcome: The thing is done.
+tier: {tier}
+roles: [everyone]
+fluency: use
+modes: [collaboration]
 prerequisites: {prerequisites}
 installs: {installs}
 ---
@@ -54,15 +62,17 @@ installs: {installs}
 def make_library(root: Path) -> Path:
     for name in ("wl-pip", "wl-thing"):
         (root / "skills" / name).mkdir(parents=True)
-        (root / "skills" / name / "SKILL.md").write_text(SKILL.format(name=name))
+        (root / "skills" / name / "SKILL.md").write_text(
+            SKILL.format(name=name, tier="core" if name == "wl-pip" else "library")
+        )
     (root / "blueprints" / "first" / "references").mkdir(parents=True)
     (root / "blueprints" / "first" / "BLUEPRINT.md").write_text(
-        BLUEPRINT.format(id="first", prerequisites="[]", installs="[wl-thing]")
+        BLUEPRINT.format(id="first", tier="library", prerequisites="[]", installs="[wl-thing]")
     )
     (root / "blueprints" / "first" / "references" / "notes.md").write_text("notes\n")
     (root / "blueprints" / "second").mkdir()
     (root / "blueprints" / "second" / "BLUEPRINT.md").write_text(
-        BLUEPRINT.format(id="second", prerequisites="[first]", installs="[]")
+        BLUEPRINT.format(id="second", tier="library", prerequisites="[first]", installs="[]")
     )
     return root
 
@@ -158,7 +168,7 @@ def test_check_fails_when_a_removed_blueprint_is_still_bundled(tmp_path):
 
 def test_a_skill_file_inside_blueprints_is_rejected(tmp_path, capsys):
     root = make_library(tmp_path)
-    (root / "blueprints/first/SKILL.md").write_text(SKILL.format(name="first"))
+    (root / "blueprints/first/SKILL.md").write_text(SKILL.format(name="first", tier="library"))
 
     assert build.main([], root) == 1
     assert "must never contain SKILL.md" in capsys.readouterr().err
@@ -167,9 +177,9 @@ def test_a_skill_file_inside_blueprints_is_rejected(tmp_path, capsys):
 def test_unknown_prerequisite_and_mismatched_name_are_rejected(tmp_path, capsys):
     root = make_library(tmp_path)
     (root / "blueprints/second/BLUEPRINT.md").write_text(
-        BLUEPRINT.format(id="second", prerequisites="[missing]", installs="[]")
+        BLUEPRINT.format(id="second", tier="library", prerequisites="[missing]", installs="[]")
     )
-    (root / "skills/wl-thing/SKILL.md").write_text(SKILL.format(name="other-name"))
+    (root / "skills/wl-thing/SKILL.md").write_text(SKILL.format(name="other-name", tier="library"))
 
     assert build.main([], root) == 1
     errors = capsys.readouterr().err
@@ -202,3 +212,45 @@ def test_marketplace_lists_one_plugin_per_skill_with_pip_first(tmp_path):
         assert plugin["source"] == "./"
         assert plugin["skills"] == [f"./skills/{plugin['name']}"]
     assert not (root / "plugin.json").exists()
+
+
+def test_tags_reach_the_catalog_and_unknown_values_fail(tmp_path, capsys):
+    root = make_library(tmp_path)
+    assert build.main([], root) == 0
+    catalog = json.loads((root / "catalog.json").read_text())
+    thing = next(s for s in catalog["skills"] if s["id"] == "wl-thing")
+    assert (thing["tier"], thing["roles"], thing["fluency"]) == ("library", ["everyone"], "use")
+    assert thing["modes"] == ["collaboration", "preparation"]
+    assert catalog["blueprints"][0]["modes"] == ["collaboration"]
+
+    blueprint = root / "blueprints" / "second" / "BLUEPRINT.md"
+    blueprint.write_text(blueprint.read_text().replace("fluency: use", "fluency: wizard"))
+    assert build.main([], root) == 1
+    assert "fluency must be one of" in capsys.readouterr().err
+
+
+def test_blueprints_are_listed_core_first_and_after_what_they_need(tmp_path):
+    root = make_library(tmp_path)
+    for name, tier, needs in (("zeta", "core", "[]"), ("alpha", "core", "[zeta]"), ("early", "library", "[second]")):
+        (root / "blueprints" / name).mkdir()
+        (root / "blueprints" / name / "BLUEPRINT.md").write_text(
+            BLUEPRINT.format(id=name, tier=tier, prerequisites=needs, installs="[]")
+        )
+
+    assert build.main([], root) == 0
+
+    catalog = json.loads((root / "catalog.json").read_text())
+    assert [b["id"] for b in catalog["blueprints"]] == ["zeta", "alpha", "first", "second", "early"]
+    page = (root / "docs" / "library.md").read_text()
+    assert page.index("1. **Install Pip.**") < page.index("2. **Do The Thing.**")
+    assert "| Do The Thing |" in page
+
+
+def test_core_cannot_depend_on_the_library(tmp_path, capsys):
+    root = make_library(tmp_path)
+    (root / "blueprints" / "base").mkdir()
+    (root / "blueprints" / "base" / "BLUEPRINT.md").write_text(
+        BLUEPRINT.format(id="base", tier="core", prerequisites="[first]", installs="[]")
+    )
+    assert build.main([], root) == 1
+    assert "a core blueprint cannot need" in capsys.readouterr().err

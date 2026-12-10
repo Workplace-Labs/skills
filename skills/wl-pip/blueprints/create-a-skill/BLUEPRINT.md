@@ -3,6 +3,10 @@ id: create-a-skill
 name: Turn Your Work Into a Skill
 description: Helps the person capture something they do repeatedly as a reusable prompt or a personal skill, test it on real work, and save it. Also covers skills that produce an artifact such as an interactive HTML report or dashboard.
 outcome: One reusable prompt or skill built from the person's own work pattern, tested on a real example, and saved in their toolkit.
+tier: library
+roles: [everyone]
+fluency: guide
+modes: [collaboration]
 prerequisites: []
 installs: []
 ---

@@ -15,6 +15,9 @@ Updated: 2026-12-09
 - Claude (personal, Pro). Main assistant.
 - Microsoft 365 Copilot (employer). Work documents only.
 
+## My profile
+- Saved in: Claude profile preferences, 2026-12-08. Copy: my-ai-profile.md
+
 ## My Sidekick
 - Name: Juniper. Lives in: Claude profile preferences. Portable copy: my-sidekick.md
 - Last updated: 2026-12-09
@@ -23,6 +26,7 @@ Updated: 2026-12-09
 - my-meeting-partner 0.3.0 (Milo), Workplace Labs, installed 2026-12-09, tuned, used for a weekly 1:1
 
 ## Blueprints
+- personalization: done 2026-12-08
 - sidekick: done 2026-12-09
 - unique-contribution: paused at "stories", 2026-12-12. Future picture settled.
 

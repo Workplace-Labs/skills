@@ -3,7 +3,12 @@ id: sidekick
 name: Build Your Sidekick
 description: A short guided conversation that turns the person's everyday AI assistant into a Sidekick, a personalized partner that knows their role, their work and how they like to collaborate.
 outcome: A Sidekick configured in the person's own AI assistant, used once on a real task, with a portable copy they own.
-prerequisites: []
+tier: core
+roles: [everyone]
+fluency: use
+modes: [collaboration]
+prerequisites:
+  - personalization
 installs: []
 ---
 
@@ -26,6 +31,7 @@ Suggest something else when:
 
 - They already have a well-personalized assistant. Do not rebuild it. Read it, offer the one or two additions that would matter most (often the working agreement or the Pip section from `references/sidekick-instructions.md`), and record it as their Sidekick.
 - They want help with one specific task right now. Help with that first and offer this afterward.
+- Their tool has no saved profile at all and they are new to this. Do the five minute `personalization` session first. A profile they wrote some other way counts, so do not make them redo it.
 
 ## Look first
 
@@ -69,6 +75,8 @@ Ask for permission, then install the instructions in the place their environment
 
 - Where you can write the file or setting yourself, show what will change, get a yes, and do it. Read it back to check it saved. That counts as confirmation.
 - Where you cannot, give them the text and the exact place to paste it, one step at a time, and wait until they confirm it is saved.
+
+If a profile from the `personalization` session is already saved there, keep it. Fold it into the Sidekick's instructions so the person has one text, not two that can disagree, and show them the result before it replaces anything.
 
 Also give them the portable copy: the same instructions as a file or text block named `my-sidekick.md` that they keep somewhere of their own. Explain in one sentence why: it is theirs, and it works in any AI tool.
 
