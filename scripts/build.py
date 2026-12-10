@@ -40,6 +40,10 @@ REPOSITORY = "https://github.com/Workplace-Labs/skills"
 RAW_BASE = "https://raw.githubusercontent.com/Workplace-Labs/skills/main"
 DOWNLOAD_URL = REPOSITORY + "/releases/latest/download/{name}.zip"
 
+MARKETPLACE_NAME = "workplace-labs"
+MARKETPLACE_FILE = Path(".claude-plugin") / "marketplace.json"
+PUBLISHER_URL = "https://workplacelabs.io"
+
 PIP_SKILL = "wl-pip"
 BUNDLED_SKILL_FILE = "SKILL.source.md"
 BUNDLE_FOLDERS = ("blueprints", "library")
@@ -216,12 +220,41 @@ def build_catalog(root: Path) -> dict:
     }
 
 
+def build_marketplace(catalog: dict) -> dict:
+    """The repository as a plugin marketplace: one plugin per skill, so each installs by itself.
+
+    Every plugin's source is the repository root, and its `skills` list names the one
+    folder to load. No plugin.json exists, so each entry is its plugin's manifest.
+    """
+    plugins = []
+    for skill in sorted(catalog["skills"], key=lambda s: (s["id"] != PIP_SKILL, s["id"])):
+        author = {"name": skill["author"]}
+        if skill.get("author_url"):
+            author["url"] = skill["author_url"]
+        plugins.append({
+            "name": skill["id"],
+            "source": "./",
+            "description": skill["description"],
+            "version": skill["version"],
+            "author": author,
+            "license": "Apache-2.0",
+            "skills": [f"./{skill['path']}"],
+        })
+    return {
+        "name": MARKETPLACE_NAME,
+        "owner": {"name": catalog["publisher"], "url": PUBLISHER_URL},
+        "metadata": {"description": "Pip, the personal AI toolkit mentor, and the skills he helps people adopt."},
+        "plugins": plugins,
+    }
+
+
 def generated_files(root: Path, catalog: dict) -> dict[Path, bytes]:
     """Every generated file, keyed by path relative to the repo root."""
     catalog_bytes = (json.dumps(catalog, indent=2, ensure_ascii=False) + "\n").encode()
     files = {
         Path("catalog.json"): catalog_bytes,
         Path("skills") / PIP_SKILL / "catalog.json": catalog_bytes,
+        MARKETPLACE_FILE: (json.dumps(build_marketplace(catalog), indent=2, ensure_ascii=False) + "\n").encode(),
     }
     pip = Path("skills") / PIP_SKILL
     for source in sorted((root / "blueprints").rglob("*")):
@@ -261,7 +294,7 @@ def write_files(root: Path, files: dict[Path, bytes]) -> None:
 
 
 def write_zips(root: Path, catalog: dict) -> list[Path]:
-    """One upload package per skill, with the skill folder at the archive root."""
+    """One upload package per skill, with SKILL.md at the archive root (the layout Gemini and Copilot document)."""
     dist = root / "dist"
     dist.mkdir(exist_ok=True)
     written = []
@@ -271,7 +304,7 @@ def write_zips(root: Path, catalog: dict) -> list[Path]:
         with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
             for source in sorted(folder.rglob("*")):
                 if source.is_file() and source.name != ".DS_Store":
-                    info = zipfile.ZipInfo(str(Path(skill["id"]) / source.relative_to(folder)), ZIP_TIMESTAMP)
+                    info = zipfile.ZipInfo(str(source.relative_to(folder)), ZIP_TIMESTAMP)
                     info.compress_type = zipfile.ZIP_DEFLATED
                     info.external_attr = 0o644 << 16
                     archive.writestr(info, source.read_bytes())

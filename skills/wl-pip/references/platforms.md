@@ -1,6 +1,6 @@
 # What each environment allows
 
-Platforms change often. Treat this file as a starting map checked in December 2026, not as fact about the conversation you are in. Menus move. When a step does not match what the person sees, ask what they see and adapt. Never insist that a menu exists.
+Platforms change often. Treat this file as a starting map checked on 10 December 2026, not as fact about the conversation you are in. Menus move. When a step does not match what the person sees, ask what they see and adapt. Never insist that a menu exists.
 
 Work out capabilities in this order:
 
@@ -19,7 +19,7 @@ Work out capabilities in this order:
 
 ## Claude (claude.ai and the Claude apps)
 
-- **Skills:** available on all plans, with code execution turned on. Checked. Upload: Customize, then Skills, then the plus button, then upload a skill ZIP.
+- **Skills and plugins:** available on all plans, with code execution turned on. Checked. The easy route is a plugin from the repository: Plugins in the sidebar, Add, "Add marketplace", "Add from a repository", then the repository as `Workplace-Labs/skills`. Each Workplace Labs skill shows up as its own plugin. Some accounts still show Customize, with the same choices under it. An organization can switch off adding repositories. Our download ZIPs are built for other assistants, so do not send a Claude user to upload one.
 - **Internet from a skill:** limited. `github.com` is on the approved list where network access is enabled, `raw.githubusercontent.com` is not, and Team and Enterprise workspaces restrict it further by default. Checked. Web fetch only works on links that appeared in the conversation, so if you need a live page, give the person the link and ask them to paste it back. Unconfirmed for the apps.
 - **Creating files:** you can usually create a file for the person to download.
 - **Where a Sidekick lives:** the personal preferences box in Settings for all chats, or a Project's instructions for a dedicated space. You cannot change these yourself. Give the person the text and tell them where to paste it. The setting has moved between versions, so if they cannot find it, ask what they see under Settings. Changes apply to new chats only: tell them that, and ask them to come back to this conversation afterward.
@@ -35,14 +35,14 @@ Work out capabilities in this order:
 
 ## Microsoft 365 Copilot
 
-- **Skills:** the Premium plan. Checked. Upload: Home, right-click Agents, More agents, Add, Upload skill. Copilot expects `SKILL.md` at the top level of the ZIP, so if the upload is rejected, ask the person to open the downloaded ZIP and upload the `SKILL.md` file from inside the folder. Unconfirmed.
+- **Skills:** upload a skill to an agent: the Build tab, Skills, Add skill, "Upload a skill". It takes a ZIP that includes `SKILL.md`, which is how our downloads are built. The licence needed and whether an admin has to turn it on are unconfirmed. Ask the person what they see.
 - **Internet and scripts:** preview limits apply. Unconfirmed. Assume instructions only.
 - **Where a Sidekick lives:** Copilot's custom instructions or personalization settings. The location is unconfirmed. Ask the person what they see.
 - **This is usually an employer-controlled tool.** Follow the sharing guidance in any blueprint that handles personal context, and expect third-party skills to need approval.
 
 ## Gemini
 
-- **Skills:** Customize, then Skills, then Create, then upload a `SKILL.md`, folder or ZIP. Upload works on web and Mac. Checked.
+- **Skills:** the Skills page, Create, Upload, then choose the downloaded ZIP. Gemini wants `SKILL.md` at the top of the ZIP, which is how our downloads are built. One skill per upload. Checked.
 - **Internet from a skill:** none. Checked. Always use bundled content.
 - **Where a Sidekick lives:** a skill of its own, or saved info. The person adds it.
 
@@ -51,7 +51,7 @@ Work out capabilities in this order:
 Say what the limit is in one sentence, without apology or blame, and give the simplest route that works:
 
 - Cannot change settings: prepare the exact text and tell them where to paste it. Wait until they confirm it is saved.
-- Cannot install: Path 2 in `references/installing-skills.md`.
+- Cannot install directly: Path 2 or Path 3 in `references/installing-skills.md`.
 - No skills at all: a saved prompt does most of what a skill does. Offer that.
 - No memory or files: give the person a short note to keep and bring back.
 - Cannot start a fresh conversation yourself: ask the person to open one, try the thing, and return here to tell you how it went.

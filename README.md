@@ -6,19 +6,28 @@ He is a mentor, not a product catalog. Ask him to set up your assistant so it kn
 
 ## Get Pip
 
+**In Claude** (web, desktop or Cowork):
+
+1. Open Plugins in the sidebar and choose Add, then "Add marketplace", then "Add from a repository".
+2. Enter `Workplace-Labs/skills`.
+3. Add the plugin named `wl-pip`. Code execution has to be on in Settings.
+
 **If your assistant can run commands** (Claude Code, Cursor, Codex and similar):
 
 ```
 npx skills add Workplace-Labs/skills --skill wl-pip
 ```
 
-**If you use a chat app** (Claude, ChatGPT, Gemini, Copilot):
+In Claude Code you can also run `/plugin install wl-pip --marketplace Workplace-Labs/skills`.
+
+**In Gemini or Copilot:**
 
 1. Download [wl-pip.zip](https://github.com/Workplace-Labs/skills/releases/latest/download/wl-pip.zip). Do not unzip it.
-2. Open your assistant's Skills settings and upload it. In Claude, turn on code execution in Settings first.
-3. Turn the skill on.
+2. Upload it where your assistant adds skills.
 
 Then say: "Pip, help me get started."
+
+Menus in these products move often. What we know about each one, and when we last checked, is in [docs/platform-support.md](docs/platform-support.md).
 
 ## What is in this repository
 

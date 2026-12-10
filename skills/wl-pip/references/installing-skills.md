@@ -32,7 +32,7 @@ A platform's own scan or a verified badge is useful and does not replace reading
 
 ## Installing: the simple paths
 
-Keep this easy. Most people should never have to learn a platform's settings to get started. Choose by what the environment allows. Check `references/platforms.md`, and test before promising.
+Keep this easy. Most people should never have to learn a platform's settings to get started. We build for people whose tools can reach GitHub, so assume they can unless something shows otherwise. Choose by what the environment allows. Check `references/platforms.md`, and test before promising.
 
 ### Path 1: Direct installation
 
@@ -46,16 +46,30 @@ Use when you have internet access and can write to the place skills are loaded f
 
 The person never needs to visit GitHub or handle a ZIP.
 
-### Path 2: Direct download
+### Path 2: Add from the repository (Claude)
 
-Use when you cannot install directly (for example a chat app in the browser).
+Use in Claude's chat app, on the web or desktop, when you cannot install directly. Nothing is downloaded.
 
-1. Review the skill if you can read it. If you cannot fetch it, say that your review is limited to what is in the catalog.
-2. Give the download link from the catalog's `download_url`, as a link they can click, with the skill's name and author. If the link does not work for them and you can create files here, build the skill file from your copy in `library/<name>/` (saving `SKILL.source.md` as `SKILL.md`) and offer that instead.
-3. Walk them through uploading it in their assistant's Skills settings, one step at a time, using `references/platforms.md`. Tell them not to unzip it. Wait at each step until they confirm.
+1. Review the skill from your own copy in `library/<name>/`, or from the source if you can fetch it.
+2. Tell the person what it does and who it is by, and get a yes.
+3. Walk them through it one step at a time, waiting at each step:
+   - Open Plugins in the sidebar. Choose Add, then "Add marketplace", then "Add from a repository".
+   - Enter the catalog's `repository`, in the form `Workplace-Labs/skills`. They only do this once.
+   - Find the plugin with the skill's name and add it.
+4. Ask them to confirm it shows in their list, and note it.
+
+If they already added the repository, skip to finding the plugin. If their account shows Customize where you expected Plugins, the same choices are under Customize. If their organization does not allow adding a repository, say so plainly and use Path 3.
+
+### Path 3: Upload a file (Gemini, Copilot and others)
+
+Use when the assistant adds skills by upload.
+
+1. Review the skill, as above.
+2. Give the download link from the catalog's `download_url`, as a link they can click, with the skill's name and author.
+3. Walk them through uploading it where their assistant adds skills, one step at a time, using `references/platforms.md`. Tell them not to unzip it. Wait at each step until they confirm.
 4. Ask them to confirm it shows in their list of skills, and note it.
 
-If they cannot find the Skills setting, believe them. Their plan or workspace probably does not support skills. Say so plainly, without blame. The fallback is a reusable prompt: give them the skill's own instructions, from your copy in `library/<name>/` or from the source, as a saved prompt or a file they can keep in a Project. If you cannot read the skill's real text, write the prompt from what you know and say clearly that it is your version, not the publisher's. Note the limitation in your toolkit notes.
+If they cannot find where to add a skill, believe them. Their plan or workspace probably does not support skills. Say so plainly, without blame, and offer the skill's own instructions, from your copy in `library/<name>/`, as a saved prompt or a file they can keep in a Project.
 
 When the person needs the result today, do the task with them first and sort out the setup afterward.
 

@@ -25,6 +25,7 @@ Run `uv run scripts/build.py` after any change under `skills/` or `blueprints/`,
 ## Generated files: do not edit
 
 - `catalog.json`
+- `.claude-plugin/marketplace.json` (the repository as a plugin marketplace, one plugin per skill; there is no `plugin.json`)
 - `skills/wl-pip/catalog.json`
 - `skills/wl-pip/blueprints/**`
 - `skills/wl-pip/library/**` (every other skill, with `SKILL.md` renamed to `SKILL.source.md` so installers do not find a second skill)
@@ -101,4 +102,8 @@ Rules:
 
 ## Releasing
 
-Pushing a tag `v*` runs `.github/workflows/release.yml`, which builds `dist/*.zip` and attaches the files to a GitHub release. The `download_url` values in the catalog point at the latest release. The workflow last ran for `v0.4.0`. Cut a new tag whenever a skill's version changes, or the download links serve the old version.
+Nothing is released by hand. Every push to main runs `.github/workflows/release.yml`, which builds `dist/*.zip` and replaces the GitHub release named `latest`. Each ZIP has `SKILL.md` at its top. The `download_url` values in the catalog point at that release. Do not create version tags.
+
+## Install routes and platform support
+
+`docs/platform-support.md` records how each assistant installs skills, the sources we read, the date, and the direction we chose. Before changing packaging, the workflow, the README's install steps or Pip's `references/installing-skills.md` and `references/platforms.md`, read the vendor pages it lists again and update it first. Keep to its direction: one source, the fewest routes that cover small businesses whose tools can reach GitHub.

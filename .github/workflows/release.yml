@@ -1,9 +1,14 @@
 name: release
+# Rebuilds every skill ZIP on each push to main and replaces the release named
+# "latest", so the download links in the catalog never change and never go stale.
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
 permissions:
   contents: write
+concurrency:
+  group: release
+  cancel-in-progress: true
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -11,6 +16,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: uv run scripts/build.py --check --zip
-      - run: gh release create "$GITHUB_REF_NAME" dist/*.zip --generate-notes
+      - run: |
+          gh release delete latest --cleanup-tag --yes || true
+          gh release create latest dist/*.zip --latest --target "$GITHUB_SHA" \
+            --title "Latest" \
+            --notes "Built automatically from ${GITHUB_SHA::7} on every push to main. Each ZIP has SKILL.md at its top, for assistants that install by upload."
         env:
           GH_TOKEN: ${{ github.token }}

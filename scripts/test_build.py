@@ -177,13 +177,28 @@ def test_unknown_prerequisite_and_mismatched_name_are_rejected(tmp_path, capsys)
     assert "must match the folder name" in errors
 
 
-def test_zip_puts_the_skill_folder_at_the_archive_root(tmp_path):
+def test_zip_puts_skill_md_at_the_archive_root(tmp_path):
     root = make_library(tmp_path)
 
     assert build.main(["--zip"], root) == 0
 
     with zipfile.ZipFile(root / "dist/wl-pip.zip") as archive:
         names = archive.namelist()
-    assert "wl-pip/SKILL.md" in names
-    assert "wl-pip/blueprints/first/BLUEPRINT.md" in names
-    assert all(name.startswith("wl-pip/") for name in names)
+    assert "SKILL.md" in names
+    assert "blueprints/first/BLUEPRINT.md" in names
+    assert not any(name.startswith("wl-pip/") for name in names)
+
+
+def test_marketplace_lists_one_plugin_per_skill_with_pip_first(tmp_path):
+    root = make_library(tmp_path)
+
+    assert build.main([], root) == 0
+
+    marketplace = json.loads((root / ".claude-plugin/marketplace.json").read_text())
+    plugins = marketplace["plugins"]
+    assert [p["name"] for p in plugins][0] == "wl-pip"
+    assert {p["name"] for p in plugins} == {s["id"] for s in json.loads((root / "catalog.json").read_text())["skills"]}
+    for plugin in plugins:
+        assert plugin["source"] == "./"
+        assert plugin["skills"] == [f"./skills/{plugin['name']}"]
+    assert not (root / "plugin.json").exists()
