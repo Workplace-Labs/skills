@@ -33,6 +33,10 @@ ChatGPT's rejection message lists what it accepts: `.codex-plugin/plugin.json`, 
 
 Claude rejects an uploaded plugin whose `plugin.json` description is over 500 characters, so the build shortens it to whole sentences. The skill's own description is not changed.
 
+In ChatGPT, uploading a plugin again under the same name fails. To update one, open it, then the "..." menu, Edit, "..." again, "Upload new version".
+
+ChatGPT can read a skill's files as text, but they are not on its working disk, so it cannot copy a template and fill it (tested with the interview page, `interview-guide` 0.7.2). Asked for HTML, it wrote its own page. When the person attached the template to the chat, it filled that file.
+
 Claude Projects (Free):
 
 - Context takes uploaded files, pasted text or a GitHub connection. There are no folders.
