@@ -17,12 +17,13 @@ Generated outputs (never edit by hand):
     skills/pip-mentor/library/          the other skills Pip carries (no assets/), with SKILL.md renamed
                                     to SKILL.source.md so installers do not find them
     docs/library.md                 the library as a page for people: Core first, then the rest
-    dist/<name>.zip                 upload packages (only with --zip)
+    dist/<name>.zip                 upload packages, SKILL.md at the top (only with --zip)
+    dist/<name>-plugin.zip          the same skill as a plugin, for ChatGPT and Claude (only with --zip)
 
 Usage:
     uv run scripts/build.py            validate and regenerate
     uv run scripts/build.py --check    validate and fail if generated files are stale
-    uv run scripts/build.py --zip      also write dist/<name>.zip for every skill
+    uv run scripts/build.py --zip      also write both ZIPs for every skill
 """
 
 from __future__ import annotations
@@ -40,6 +41,7 @@ import yaml
 REPOSITORY = "https://github.com/Workplace-Labs/skills"
 RAW_BASE = "https://raw.githubusercontent.com/Workplace-Labs/skills/main"
 DOWNLOAD_URL = REPOSITORY + "/releases/latest/download/{name}.zip"
+PLUGIN_DOWNLOAD_URL = REPOSITORY + "/releases/latest/download/{name}-plugin.zip"
 
 MARKETPLACE_NAME = "workplace-labs"
 MARKETPLACE_FILE = Path(".claude-plugin") / "marketplace.json"
@@ -51,6 +53,7 @@ BUNDLE_FOLDERS = ("blueprints", "library")
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MAX_NAME = 64
 MAX_DESCRIPTION = 1024
+MAX_PLUGIN_DESCRIPTION = 500  # claude.ai rejects an uploaded plugin whose plugin.json says more
 MAX_SKILL_LINES = 500
 BLUEPRINT_HEADINGS = ("## Outcome", "## When it fits", "## Facilitation", "## Done when", "## Never")
 ZIP_TIMESTAMP = (2026, 1, 1, 0, 0, 0)
@@ -217,6 +220,7 @@ def load_skills(root: Path, problems: list[str]) -> list[dict]:
                 "path": f"skills/{name}",
                 "source_url": f"{REPOSITORY}/tree/main/skills/{name}",
                 "download_url": DOWNLOAD_URL.format(name=name),
+                "plugin_download_url": PLUGIN_DOWNLOAD_URL.format(name=name),
                 "research": load_research(folder, root, problems),
             }
         )
@@ -304,25 +308,43 @@ def build_catalog(root: Path) -> dict:
     }
 
 
+def plugin_info(skill: dict) -> dict:
+    """What a plugin says about itself, in a marketplace entry or a plugin.json."""
+    author = {"name": skill["author"]}
+    if skill.get("author_url"):
+        author["url"] = skill["author_url"]
+    return {
+        "name": skill["id"],
+        "description": skill["description"],
+        "version": skill["version"],
+        "author": author,
+        "license": "Apache-2.0",
+    }
+
+
+def whole_sentences(text: str, limit: int) -> str:
+    """As many whole sentences from the start of text as fit in limit."""
+    kept = ""
+    for sentence in re.split(r"(?<=\.)\s+", text):
+        longer = f"{kept} {sentence}".strip()
+        if len(longer) > limit:
+            break
+        kept = longer
+    return kept or text[: limit - 3].rstrip() + "..."
+
+
 def build_marketplace(catalog: dict) -> dict:
     """The repository as a plugin marketplace: one plugin per skill, so each installs by itself.
 
     Every plugin's source is the repository root, and its `skills` list names the one
-    folder to load. No plugin.json exists, so each entry is its plugin's manifest, and says so
-    with `strict: false`.
+    folder to load. The repository has no plugin.json, so each entry is its plugin's manifest,
+    and says so with `strict: false`.
     """
     plugins = []
     for skill in sorted(catalog["skills"], key=lambda s: (s["id"] != PIP_SKILL, s["id"])):
-        author = {"name": skill["author"]}
-        if skill.get("author_url"):
-            author["url"] = skill["author_url"]
         plugins.append({
-            "name": skill["id"],
+            **plugin_info(skill),
             "source": "./",
-            "description": skill["description"],
-            "version": skill["version"],
-            "author": author,
-            "license": "Apache-2.0",
             "strict": False,  # claude.ai rejects an entry without plugin.json unless this is set
             "skills": [f"./{skill['path']}"],
         })
@@ -445,29 +467,47 @@ def write_files(root: Path, files: dict[Path, bytes]) -> None:
         target.write_bytes(data)
 
 
+def write_zip(target: Path, entries: dict[str, bytes]) -> Path:
+    """A ZIP that comes out byte for byte the same when nothing changed."""
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name, data in entries.items():
+            info = zipfile.ZipInfo(name, ZIP_TIMESTAMP)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            archive.writestr(info, data)
+    return target
+
+
 def write_zips(root: Path, catalog: dict) -> list[Path]:
-    """One upload package per skill, with SKILL.md at the archive root (the layout Gemini and Copilot document)."""
+    """Two upload packages per skill, because products want different layouts.
+
+    <name>.zip has SKILL.md at its top (what Gemini and Copilot document).
+    <name>-plugin.zip has a plugin.json and the skill under skills/<name>/ (what ChatGPT needs).
+    """
     dist = root / "dist"
     dist.mkdir(exist_ok=True)
     written = []
     for skill in catalog["skills"]:
         folder = root / skill["path"]
-        target = dist / f"{skill['id']}.zip"
-        with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
-            for source in sorted(folder.rglob("*")):
-                if source.is_file() and source.name != ".DS_Store":
-                    info = zipfile.ZipInfo(str(source.relative_to(folder)), ZIP_TIMESTAMP)
-                    info.compress_type = zipfile.ZIP_DEFLATED
-                    info.external_attr = 0o644 << 16
-                    archive.writestr(info, source.read_bytes())
-        written.append(target)
+        files = {
+            source.relative_to(folder).as_posix(): source.read_bytes()
+            for source in sorted(folder.rglob("*"))
+            if source.is_file() and source.name != ".DS_Store"
+        }
+        info = plugin_info(skill)
+        info["description"] = whole_sentences(info["description"], MAX_PLUGIN_DESCRIPTION)
+        manifest = (json.dumps(info, indent=2, ensure_ascii=False) + "\n").encode()
+        plugin = {".claude-plugin/plugin.json": manifest}
+        plugin |= {f"skills/{skill['id']}/{name}": data for name, data in files.items()}
+        written.append(write_zip(dist / f"{skill['id']}.zip", files))
+        written.append(write_zip(dist / f"{skill['id']}-plugin.zip", plugin))
     return written
 
 
 def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="fail if generated files are stale; write nothing")
-    parser.add_argument("--zip", action="store_true", help="also write dist/<name>.zip for every skill")
+    parser.add_argument("--zip", action="store_true", help="also write both upload ZIPs for every skill")
     args = parser.parse_args(argv)
     root = root or Path(__file__).resolve().parent.parent
 

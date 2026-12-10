@@ -20,6 +20,6 @@ jobs:
           gh release delete latest --cleanup-tag --yes || true
           gh release create latest dist/*.zip --latest --target "$GITHUB_SHA" \
             --title "Latest" \
-            --notes "Built automatically from ${GITHUB_SHA::7} on every push to main. Each ZIP has SKILL.md at its top, for assistants that install by upload."
+            --notes "Built automatically from ${GITHUB_SHA::7} on every push to main. For ChatGPT use the -plugin ZIP. Other assistants that install by upload use the plain one."
         env:
           GH_TOKEN: ${{ github.token }}

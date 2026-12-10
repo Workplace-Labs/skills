@@ -60,12 +60,12 @@ Use in Claude's chat app, on the web or desktop, when you cannot install directl
 
 If they already added the repository, skip to finding the plugin. If their account shows Customize where you expected Plugins, the same choices are under Customize. If their organization does not allow adding a repository, say so plainly and use Path 3.
 
-### Path 3: Upload a file (Gemini, Copilot and others)
+### Path 3: Upload a file (ChatGPT, Gemini, Copilot and others)
 
 Use when the assistant adds skills by upload.
 
 1. Review the skill, as above.
-2. Give the download link from the catalog's `download_url`, as a link they can click, with the skill's name and author.
+2. Give the download link from the catalog, as a link they can click, with the skill's name and author. In ChatGPT use `plugin_download_url`. Everywhere else use `download_url`.
 3. Walk them through uploading it where their assistant adds skills, one step at a time, using `references/platforms.md`. Tell them not to unzip it. Wait at each step until they confirm.
 4. Ask them to confirm it shows in their list of skills, and note it.
 

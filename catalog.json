@@ -56,6 +56,7 @@
       "path": "skills/interview-guide",
       "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/interview-guide",
       "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/interview-guide.zip",
+      "plugin_download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/interview-guide-plugin.zip",
       "research": {
         "path": "skills/interview-guide/RESEARCH.md",
         "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/skills/interview-guide/RESEARCH.md",
@@ -83,6 +84,7 @@
       "path": "skills/meeting-partner",
       "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/meeting-partner",
       "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/meeting-partner.zip",
+      "plugin_download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/meeting-partner-plugin.zip",
       "research": {
         "path": "skills/meeting-partner/RESEARCH.md",
         "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/skills/meeting-partner/RESEARCH.md",
@@ -95,7 +97,7 @@
       "id": "pip-mentor",
       "name": "Pip",
       "description": "Pip is a personal AI toolkit mentor from Workplace Labs. He helps a person set up and personalize their AI assistant (their Sidekick), find, vet, install and adopt skills, create their own skills and reusable prompts, build small AI-powered tools, improve their AI fluency, and keep their toolkit small and working. Use when the person mentions Pip, wants to set up or personalize their AI, asks to find, review, install, create, fix or remove a skill or reusable prompt, asks what to improve next in how they work with AI, or wants to discover their unique contribution. Not for doing the everyday work itself, which belongs to the person's own assistant. Not related to Python's pip package installer.",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "author": "Workplace Labs",
       "author_url": "https://workplacelabs.io",
       "tier": "core",
@@ -110,6 +112,7 @@
       "path": "skills/pip-mentor",
       "source_url": "https://github.com/Workplace-Labs/skills/tree/main/skills/pip-mentor",
       "download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/pip-mentor.zip",
+      "plugin_download_url": "https://github.com/Workplace-Labs/skills/releases/latest/download/pip-mentor-plugin.zip",
       "research": {
         "path": "skills/pip-mentor/RESEARCH.md",
         "url": "https://raw.githubusercontent.com/Workplace-Labs/skills/main/skills/pip-mentor/RESEARCH.md",

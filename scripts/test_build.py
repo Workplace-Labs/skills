@@ -199,6 +199,28 @@ def test_zip_puts_skill_md_at_the_archive_root(tmp_path):
     assert not any(name.startswith("pip-mentor/") for name in names)
 
 
+def test_plugin_zip_holds_a_manifest_and_the_skill_in_its_folder(tmp_path):
+    root = make_library(tmp_path)
+
+    assert build.main(["--zip"], root) == 0
+
+    with zipfile.ZipFile(root / "dist/pip-mentor-plugin.zip") as archive:
+        names = archive.namelist()
+        manifest = json.loads(archive.read(".claude-plugin/plugin.json"))
+    assert manifest["name"] == "pip-mentor"
+    assert "skills/pip-mentor/SKILL.md" in names
+    assert "SKILL.md" not in names
+    skill = json.loads((root / "catalog.json").read_text())["skills"][0]
+    assert skill["plugin_download_url"].endswith("/pip-mentor-plugin.zip")
+
+
+def test_plugin_description_keeps_whole_sentences_within_the_limit():
+    text = "First one. Second one. " + "x" * 600 + "."
+
+    assert build.whole_sentences(text, 500) == "First one. Second one."
+    assert len(build.whole_sentences("y" * 600, 500)) == 500
+
+
 def test_marketplace_lists_one_plugin_per_skill_with_pip_first(tmp_path):
     root = make_library(tmp_path)
 

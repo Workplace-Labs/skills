@@ -7,7 +7,7 @@ Public library behind Pip, the personal AI toolkit mentor. Design and decisions:
 ```
 uv run scripts/build.py            # validate, regenerate catalog.json and Pip's bundled copy
 uv run scripts/build.py --check    # what CI runs: validate, fail if generated files are stale
-uv run scripts/build.py --zip      # also write dist/<skill>.zip upload packages
+uv run scripts/build.py --zip      # also write the upload ZIPs in dist/
 uv run --with pyyaml --with pytest pytest scripts
 ```
 
@@ -26,7 +26,7 @@ Run `uv run scripts/build.py` after any change under `skills/` or `blueprints/`,
 
 - `catalog.json`
 - `docs/library.md` (the catalog as a page for people: Core first, then the library)
-- `.claude-plugin/marketplace.json` (the repository as a plugin marketplace, one plugin per skill; there is no `plugin.json`)
+- `.claude-plugin/marketplace.json` (the repository as a plugin marketplace, one plugin per skill; there is no `plugin.json` in the repository)
 - `skills/pip-mentor/catalog.json`
 - `skills/pip-mentor/blueprints/**`
 - `skills/pip-mentor/library/**` (every other skill without its `assets/`, with `SKILL.md` renamed to `SKILL.source.md` so installers do not find a second skill)
@@ -125,7 +125,7 @@ Rules:
 
 ## Releasing
 
-Nothing is released by hand. Every push to main runs `.github/workflows/release.yml`, which builds `dist/*.zip` and replaces the GitHub release named `latest`. Each ZIP has `SKILL.md` at its top. The `download_url` values in the catalog point at that release. Do not create version tags.
+Nothing is released by hand. Every push to main runs `.github/workflows/release.yml`, which builds `dist/*.zip` and replaces the GitHub release named `latest`. Each skill gets `<name>.zip` (`SKILL.md` at its top) and `<name>-plugin.zip` (a `plugin.json` and `skills/<name>/`, for ChatGPT). The `download_url` and `plugin_download_url` values in the catalog point at that release. Do not create version tags.
 
 ## Install routes and platform support
 

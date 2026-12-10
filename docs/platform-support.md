@@ -14,9 +14,10 @@ The goal is simple, compatible and up to date, in that order.
 - **One source:** this repository. Every install route reads from it or from files built from it on every push. Nothing is released by hand.
 - **Claude:** add this repository as a plugin marketplace. No file to download.
 - **Assistants that run commands:** `npx skills add Workplace-Labs/skills`.
-- **Everything else:** upload one ZIP per skill, with `SKILL.md` at the top of the ZIP.
+- **ChatGPT:** upload the skill's plugin ZIP (`<name>-plugin.zip`: `.claude-plugin/plugin.json` and `skills/<name>/`).
+- **Everything else:** upload the skill's plain ZIP (`<name>.zip`, with `SKILL.md` at the top).
 - **One skill at a time.** Each skill is its own plugin, so Pip can still recommend and review them one by one.
-- We do not ship a second ZIP layout, a ChatGPT plugin package, or a fallback for tools with no skill support until someone needs one and we can test it.
+- Two ZIP layouts, because no single one satisfies both: ChatGPT rejects `SKILL.md` at the top, and Gemini documents that layout and has failed on hidden folders. We do not ship more, or a fallback for tools with no skill support, until someone needs one and we can test it.
 
 ## Tested in the products (2026-12-10, Free accounts, web)
 
@@ -24,11 +25,13 @@ The goal is simple, compatible and up to date, in that order.
 |---|---|---|
 | Upload page | Plugins, Add, "Upload plugin" | Plugins, Add, "Upload plugin archive" |
 | Our ZIP (`SKILL.md` at the top) | Accepted | Rejected |
-| ZIP with `skills/pip-mentor/SKILL.md` | Not tried | Accepted, then "Install plugin" |
+| Plugin ZIP (`.claude-plugin/plugin.json` and `skills/<name>/`) | Accepted (Meeting Partner) | Accepted, then "Install plugin". Interview guide answered in a chat |
 | "Pip, help me get started" in a normal chat | Pip loads and follows the three steps | Pip loads. He wrongly said the plan did not support skills, from our old notes |
-| Add the GitHub repository | Failed: each marketplace entry needed `strict: false`. Fixed in this repository, not yet retested | No such choice in the Add menu |
+| Add the GitHub repository | Works: all three skills are listed. It failed until each marketplace entry had `strict: false` | No such choice in the Add menu |
 
 ChatGPT's rejection message lists what it accepts: `.codex-plugin/plugin.json`, `.agent-plugin/plugin.json`, `.claude-plugin/plugin.json`, or content such as `skills/*/SKILL.md`.
+
+Claude rejects an uploaded plugin whose `plugin.json` description is over 500 characters, so the build shortens it to whole sentences. The skill's own description is not changed.
 
 Claude Projects (Free):
 
@@ -45,7 +48,7 @@ Not tried: paid plans, the mobile and desktop apps, ChatGPT Projects, and whethe
 |---|---|---|---|
 | Claude (web chat, desktop Chat tab, Cowork) | Plugins in the sidebar, Add, then either "Add marketplace" or "Upload plugin". Older accounts see Customize, Skills | Upload: our ZIP with `SKILL.md` at the top works (tested) | Yes. Add marketplace, "Add from a repository", `owner/repo`. All plans. An organization can restrict it |
 | Claude Code | `/plugin marketplace add owner/repo`, or `npx skills add` | A marketplace file at `.claude-plugin/marketplace.json` | Yes |
-| ChatGPT | Plugins, Add, "Upload plugin archive". Works on Free (tested) | A ZIP with `skills/<name>/SKILL.md` (tested) | Through a command line, or a workspace admin import. Not a route for a non-technical person |
+| ChatGPT | Plugins, Add, "Upload plugin archive". Works on Free (tested) | Our plugin ZIP (tested) | Through a command line, or a workspace admin import. Not a route for a non-technical person |
 | Gemini | Skills page, Create, Upload | A `SKILL.md`, a folder, or a ZIP with `SKILL.md` at its top | No. Download first |
 | Microsoft Copilot | Upload a skill to an agent: Build tab, Skills, Add skill, Upload a skill | A Markdown file, or a ZIP that includes `SKILL.md`. Where it must sit is not stated | Not stated |
 | Cursor, Codex and other coding agents | `npx skills add owner/repo --skill <name>` | A folder with `SKILL.md` | Yes |
@@ -86,17 +89,15 @@ Not tried: paid plans, the mobile and desktop apps, ChatGPT Projects, and whethe
 
 ## What we built on this
 
-- `scripts/build.py` writes `.claude-plugin/marketplace.json` from the catalog: one plugin per skill, Pip first. `claude plugin validate .` passes. Adding the repository on claude.ai failed once, before `strict: false`, and has not been retried.
+- `scripts/build.py` writes `.claude-plugin/marketplace.json` from the catalog: one plugin per skill, Pip first. `claude plugin validate .` passes. Adding the repository on claude.ai works (tested).
 - `.github/workflows/release.yml` rebuilds every ZIP on each push to main and replaces the release named `latest`, so the download links never change and never go stale.
 - `npx skills add . --list` finds exactly the three skills. Tested.
 
 ## Open questions
 
-1. With `strict: false` on main, does adding the repository in Claude show each skill as a separate plugin?
-2. Does one ZIP with `.claude-plugin/plugin.json` and a `skills/` folder work in both Claude and ChatGPT?
-3. Does Gemini accept our ZIPs as built, and Pip's in particular, with its bundled copies of other skills?
-4. Where does Copilot want `SKILL.md`, and which licence does a small business need?
-5. Which products show a skill's HTML file in a side panel, and which only offer it as a download?
+1. Does Gemini accept our ZIPs as built, and Pip's in particular, with its bundled copies of other skills?
+2. Where does Copilot want `SKILL.md`, and which licence does a small business need?
+3. Which products show a skill's HTML file in a side panel, and which only offer it as a download?
 
 ## Sources
 

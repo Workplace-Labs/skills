@@ -20,6 +20,12 @@ npx skills add Workplace-Labs/skills --skill pip-mentor
 
 In Claude Code you can also run `/plugin install pip-mentor --marketplace Workplace-Labs/skills`.
 
+**In ChatGPT:**
+
+1. Download [pip-mentor-plugin.zip](https://github.com/Workplace-Labs/skills/releases/latest/download/pip-mentor-plugin.zip). Do not unzip it.
+2. Open Plugins in the sidebar and choose Add, then "Upload plugin archive".
+3. Choose the file, then "Add plugin", then "Install plugin".
+
 **In Gemini or Copilot:**
 
 1. Download [pip-mentor.zip](https://github.com/Workplace-Labs/skills/releases/latest/download/pip-mentor.zip). Do not unzip it.

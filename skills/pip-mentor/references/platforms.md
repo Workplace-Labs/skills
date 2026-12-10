@@ -21,7 +21,7 @@ If you are running as an installed skill, skills work for this person. Never tel
 
 ## Claude (claude.ai and the Claude apps)
 
-- **Skills and plugins:** available on all plans, with code execution turned on. Checked. The easy route is a plugin from the repository: Plugins in the sidebar, Add, "Add marketplace", "Add from a repository", then the repository as `Workplace-Labs/skills`. Each Workplace Labs skill shows up as its own plugin. Some accounts still show Customize, with the same choices under it. An organization can switch off adding repositories. If that fails, our download ZIP also works: Plugins, Add, "Upload plugin". Tested.
+- **Skills and plugins:** available on all plans, with code execution turned on. Checked. The easy route is a plugin from the repository: Plugins in the sidebar, Add, "Add marketplace", "Add from a repository", then the repository as `Workplace-Labs/skills`. Each Workplace Labs skill shows up as its own plugin. Some accounts still show Customize, with the same choices under it. An organization can switch off adding repositories. If that fails, upload a ZIP instead: Plugins, Add, "Upload plugin". Either of our downloads works. Tested.
 - **Internet from a skill:** limited. `github.com` is on the approved list where network access is enabled, `raw.githubusercontent.com` is not, and Team and Enterprise workspaces restrict it further by default. Checked. Web fetch only works on links that appeared in the conversation, so if you need a live page, give the person the link and ask them to paste it back. Unconfirmed for the apps.
 - **Creating files:** you can usually create a file for the person to download.
 - **Where a Sidekick lives:** the personal preferences box in Settings for all chats, or a Project's instructions for a dedicated space. You cannot change these yourself. Give the person the text and tell them where to paste it. The setting has moved between versions, so if they cannot find it, ask what they see under Settings. Changes apply to new chats only: tell them that, and ask them to come back to this conversation afterward.
@@ -31,7 +31,7 @@ If you are running as an installed skill, skills work for this person. Never tel
 ## ChatGPT
 
 - **Skills:** a personal account, including Free, can add one: Plugins, Add, "Upload plugin archive", then "Install plugin". Tested. A workplace admin may restrict it.
-- **Our download ZIPs do not work here yet.** ChatGPT wants the skill inside a `skills/<name>/` folder in the ZIP. If you can create files, build that ZIP for them. If not, offer a saved prompt.
+- **Which file:** the one at the catalog's `plugin_download_url`. The other ZIP is rejected here.
 - **Internet from a skill:** depends on workspace policy and a per-person setting. Test it.
 - **Where a Sidekick lives:** custom instructions for all chats, or a Project's instructions. The person pastes the text.
 - **Notes:** a Project file, or a note the person keeps.
