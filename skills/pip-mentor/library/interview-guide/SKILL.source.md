@@ -6,7 +6,7 @@ metadata:
   title: Structured Interview Guide
   author: Dave Dubin, PhD, People Strategies
   author-url: https://people-strategies.com/structured-interview-maker/
-  version: "0.7.0"
+  version: "0.7.1"
   tier: library
   roles: hr, recruiter, hiring-manager
   fluency: guide
@@ -65,12 +65,14 @@ The skill carries the Structured Interview Maker as a page that runs in the pers
 
 The page is the first choice for a full interview. Read `references/app-setup.md` before you make one, and follow it. Never retype the page. Copy the file and fill in its two blocks.
 
+Whenever the person asks for a page, an HTML file, something printable or something nicer to look at, use this page, even for a single question. Never design a page of your own. Theirs would be missing the notes, the scoring and the method's credit.
+
 When the page needs an AI again, to revise a question or check notes, it gives the person text to paste here. When someone pastes text that begins "You are an I/O psychologist" or "You are helping an interviewer score a structured interview" and asks for a JSON object, follow it exactly and reply with only that JSON object in one code block. They paste your reply back into the page.
 
 Give the guide as text in the conversation instead, with the layout in `references/guide-layout.md`, when:
 
 - You cannot create or copy files here.
-- The person wants one quick question, a change to a guide that is already in this conversation, or notes scored here.
+- The person wants one quick question, a change to a guide that is already in this conversation, or notes scored here, and has not asked for a page.
 - They say they would rather have it in the chat.
 
 ## Full guide
@@ -143,7 +145,9 @@ When they are happy, the guide is final. Give the whole guide once more in one p
 
 For someone who wants one question now. From the job title or description, choose the one competency that most separates people who do this job well from people who struggle in it. Write one behavioral question, three probes, and anchors for 5 to 1, following `references/guide-rules.md`. Name the competency you chose and why, in one line.
 
-Then offer the full guide in one sentence. A single question is a start, not a structured interview.
+Then offer the full interview in one sentence, as a page where they can take notes and score each candidate. A single question is a start, not a structured interview. If you cannot create files here, offer the full guide and leave out the page.
+
+If they want a page for just this question, make the interview page with this one competency and no realistic job preview.
 
 ## Scoring
 

@@ -746,7 +746,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 (() => {
   'use strict';
   const $ = (sel) => document.querySelector(sel);
-  const MINUTES = { 3: 30, 4: 45, 5: 60, 6: 75 };
+  const MINUTES = { 1: 10, 2: 20, 3: 30, 4: 45, 5: 60, 6: 75 };
   const PICK_MIN = 3, PICK_MAX = 6, PICK_START = 4;
   const LABELS = { 5: 'Outstanding', 4: 'Strong', 3: 'Acceptable', 2: 'Weak', 1: 'Poor' };
   const LV = { 5: 'var(--l5)', 4: 'var(--l4)', 3: 'var(--l3)', 2: 'var(--l2)', 1: 'var(--l1)' };
@@ -1639,7 +1639,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     ensureCandidate();
     setStep(4);
     $('#ghTitle').textContent = g.role.title;
-    $('#ghMeta').textContent = ['About ' + g.role.length + ' minutes', g.comps.length + ' competencies and a realistic job preview', '1 to 5 rating scale with behavioral anchors'].join(' · ');
+    $('#ghMeta').textContent = ['About ' + g.role.length + ' minutes', g.comps.length + (g.comps.length === 1 ? ' competency' : ' competencies') + (g.rjp ? ' and a realistic job preview' : ''), '1 to 5 rating scale with behavioral anchors'].join(' · ');
     $('#instrList').innerHTML = '';
     INSTRUCTIONS.forEach((t) => $('#instrList').append(h('li', { text: t })));
     const box = $('#items');
