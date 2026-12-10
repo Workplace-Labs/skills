@@ -35,7 +35,7 @@ Claude rejects an uploaded plugin whose `plugin.json` description is over 500 ch
 
 In ChatGPT, uploading a plugin again under the same name fails. To update one, open it, then the "..." menu, Edit, "..." again, "Upload new version".
 
-ChatGPT can read a skill's files as text, but they are not on its working disk, so it cannot copy a template and fill it (tested with the interview page, `interview-guide` 0.7.2). Asked for HTML, it wrote its own page. When the person attached the template to the chat, it filled that file. So from 0.8.0 the skill asks for that, and each release publishes `interview-guide.html` for download.
+ChatGPT can read a skill's files as text, but they are not on its working disk, so it cannot copy a template and fill it (tested with the interview page, `interview-guide` 0.7.2). Asked for HTML, it wrote its own page. When the person attached the template to the chat, it filled that file. So from 0.8.0 the skill asks for that, and each release publishes `interview-guide.html` for download. Tested with 0.8.0: asked for HTML, it gave the link; given the file, it filled it. ChatGPT keeps attached files in its Library and can reuse one in a later chat, including an out-of-date copy.
 
 Claude Projects (Free):
 
