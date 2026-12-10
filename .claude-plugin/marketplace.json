@@ -11,7 +11,7 @@
     {
       "name": "pip-mentor",
       "description": "Pip is a personal AI toolkit mentor from Workplace Labs. He helps a person set up and personalize their AI assistant (their Sidekick), find, vet, install and adopt skills, create their own skills and reusable prompts, build small AI-powered tools, improve their AI fluency, and keep their toolkit small and working.",
-      "version": "0.7.8",
+      "version": "0.7.9",
       "author": {
         "name": "Workplace Labs",
         "url": "https://workplacelabs.io"
