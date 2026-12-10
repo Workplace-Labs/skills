@@ -11,6 +11,7 @@ He is a mentor, not a product catalog. Ask him to set up your assistant so it kn
 1. Open Plugins in the sidebar and choose Add, then "Add marketplace", then "Add from a repository".
 2. Enter `Workplace-Labs/skills`.
 3. Add the plugin named `pip-mentor`. Code execution has to be on in Settings.
+4. Turn on updates, or you will stay on today's version: choose Add, then "Manage marketplaces", open the "..." menu next to `skills` and switch on "Sync automatically".
 
 **If your assistant can run commands** (Claude Code, Cursor, Codex and similar):
 

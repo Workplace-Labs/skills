@@ -56,9 +56,10 @@ Use in Claude's chat app, on the web or desktop, when you cannot install directl
    - Open Plugins in the sidebar. Choose Add, then "Add marketplace", then "Add from a repository".
    - Enter the catalog's `repository`, in the form `Workplace-Labs/skills`. They only do this once.
    - Find the plugin with the skill's name and add it.
+   - Turn on updates, which are off to start: Add, then "Manage marketplaces", the "..." menu next to `skills`, then "Sync automatically". Without this they keep the version they added.
 4. Ask them to confirm it shows in their list, and note it.
 
-If they already added the repository, skip to finding the plugin. If their account shows Customize where you expected Plugins, the same choices are under Customize. If their organization does not allow adding a repository, say so plainly and use Path 3.
+If they already added the repository, skip to finding the plugin, and check that updates are on. If their account shows Customize where you expected Plugins, the same choices are under Customize. If their organization does not allow adding a repository, say so plainly and use Path 3.
 
 ### Path 3: Upload a file (ChatGPT, Gemini, Copilot and others)
 
