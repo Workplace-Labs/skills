@@ -29,7 +29,7 @@ Run `uv run scripts/build.py` after any change under `skills/` or `blueprints/`,
 - `.claude-plugin/marketplace.json` (the repository as a plugin marketplace, one plugin per skill; there is no `plugin.json`)
 - `skills/wl-pip/catalog.json`
 - `skills/wl-pip/blueprints/**`
-- `skills/wl-pip/library/**` (every other skill, with `SKILL.md` renamed to `SKILL.source.md` so installers do not find a second skill)
+- `skills/wl-pip/library/**` (every other skill without its `assets/`, with `SKILL.md` renamed to `SKILL.source.md` so installers do not find a second skill)
 
 They are built from the frontmatter of every `SKILL.md` and `BLUEPRINT.md`. The catalog is the only list of resources. Do not add a second list to the README, to Pip's instructions, or anywhere else. Pip's bundled copy exists because most chat apps block a skill from fetching files at runtime.
 

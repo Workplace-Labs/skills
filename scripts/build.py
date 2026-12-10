@@ -14,7 +14,7 @@ Generated outputs (never edit by hand):
     catalog.json                    the one list of skills and blueprints
     skills/wl-pip/catalog.json      the copy Pip carries when he cannot fetch
     skills/wl-pip/blueprints/       the blueprints Pip carries when he cannot fetch
-    skills/wl-pip/library/          the other skills Pip carries, with SKILL.md renamed
+    skills/wl-pip/library/          the other skills Pip carries (no assets/), with SKILL.md renamed
                                     to SKILL.source.md so installers do not find them
     docs/library.md                 the library as a page for people: Core first, then the rest
     dist/<name>.zip                 upload packages (only with --zip)
@@ -415,6 +415,8 @@ def generated_files(root: Path, catalog: dict) -> dict[Path, bytes]:
         for source in sorted(folder.rglob("*")):
             if source.is_file() and source.name != ".DS_Store":
                 relative = source.relative_to(folder)
+                if relative.parts[0] == "assets":
+                    continue  # pages and templates ship with the skill; Pip only needs what he reads
                 if relative == Path("SKILL.md"):
                     relative = Path(BUNDLED_SKILL_FILE)
                 files[pip / "library" / skill["id"] / relative] = source.read_bytes()
