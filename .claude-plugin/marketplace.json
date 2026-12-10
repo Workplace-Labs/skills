@@ -11,7 +11,7 @@
     {
       "name": "pip-mentor",
       "description": "Pip is a personal AI toolkit mentor from Workplace Labs. He helps a person set up and personalize their AI assistant (their Sidekick), find, vet, install and adopt skills, create their own skills and reusable prompts, build small AI-powered tools, improve their AI fluency, and keep their toolkit small and working.",
-      "version": "0.7.7",
+      "version": "0.7.8",
       "author": {
         "name": "Workplace Labs",
         "url": "https://workplacelabs.io"
@@ -26,7 +26,7 @@
     {
       "name": "interview-guide",
       "description": "Builds a structured behavioral interview for one job, using the method of Dave Dubin, PhD, of People Strategies. From a job title, a level and an optional job description, it works out what the job comes down to, then writes one past-behavior question per competency with follow-up probes and a 5 to 1 rating scale of observable behaviors, and closes with a realistic job preview. After an interview it matches the interviewer's notes to the scale and suggests a score.",
-      "version": "0.11.2",
+      "version": "0.11.3",
       "author": {
         "name": "Dave Dubin, PhD, People Strategies",
         "url": "https://people-strategies.com/structured-interview-maker/"

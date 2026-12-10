@@ -39,6 +39,10 @@ ChatGPT can read a skill's files as text, but they are not on its working disk, 
 
 ChatGPT keeps attached and generated files in its Library and can reuse one in a later chat, including an out-of-date copy. Uploading a new plugin version needs a new version number.
 
+In Claude, a marketplace added from GitHub does not update by itself. "Sync automatically" is off until the person turns it on, under Plugins, Add, "Manage marketplaces", the "..." menu. Until then they keep the version from the day they added it, or choose "Check for updates". Syncing also warns about any plugin description over 500 characters.
+
+With `interview-guide` 0.11.2, Claude copied the scorecard from the skill's files, matched the original apart from the data block, and showed it working in a side panel. A Free account ran out of messages after about five turns of this.
+
 Claude Projects (Free):
 
 - Context takes uploaded files, pasted text or a GitHub connection. There are no folders.
@@ -103,7 +107,7 @@ Not tried: paid plans, the mobile and desktop apps, ChatGPT Projects, and whethe
 
 1. Does Gemini accept our ZIPs as built, and Pip's in particular, with its bundled copies of other skills?
 2. Where does Copilot want `SKILL.md`, and which licence does a small business need?
-3. Which products show a skill's HTML file in a side panel, and which only offer it as a download?
+3. Does Gemini or Copilot show a skill's HTML file in a side panel? Claude and ChatGPT do (tested).
 
 ## Sources
 
