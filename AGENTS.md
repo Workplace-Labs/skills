@@ -75,11 +75,9 @@ Core is Pip, `personalization` and `sidekick`. Do not add to Core without Jonath
 
 Order comes from blueprint `prerequisites`, not from a separate pathway file. The catalog lists blueprints Core first and each one after the ones it needs.
 
-## The interview page
+## The interview scorecard
 
-`skills/interview-guide/assets/interview-guide.html` is the source. There is no build step for it: edit the file directly, and keep the two empty blocks (`guide-data` and `company-context`) that the skill fills in. It is adapted from Dave Dubin's Structured Interview Maker. Keep his one-line credit on the page and in the Word files, leave his company's branding off, and check with Jonathan before changing how the method works.
-
-Every release also publishes this file by itself, because ChatGPT cannot copy a file out of a skill, so the person downloads it and attaches it to the chat.
+`skills/interview-guide/assets/scorecard.html` is the source, with no build step. It has one empty JSON block that the skill fills in. Keep it small: ChatGPT cannot copy a file out of a skill, so it writes the whole page out again from its text, and every added line is one it can get wrong. Anything the chat can do (revising, Word files, comparing candidates) belongs in the chat. It is adapted from Dave Dubin's Structured Interview Maker: keep his one-line credit, leave his company's branding off, and check with Jonathan before changing how the method works.
 
 ## Scenario runs
 

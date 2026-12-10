@@ -1,12 +1,12 @@
 ---
 name: interview-guide
-description: Builds a structured behavioral interview for one job, using the method of Dave Dubin, PhD, of People Strategies. From a job title, a level and an optional job description, it works out what the job comes down to, then writes one past-behavior question per competency with follow-up probes and a 5 to 1 rating scale of observable behaviors, and closes with a realistic job preview. After an interview it matches the interviewer's notes to the scale and suggests a score. It has its own interview page with notes and scoring, no account or API key needed. Always use it when asked to make an interview question or guide into HTML, a web page or a printable, including as a follow-up. Use when someone is hiring and wants interview questions, an interview guide, a scorecard or rating scale, one good question for a job, a draft question or anchor revised, or help scoring interview notes. Not for making the hiring decision, screening resumes, writing a job description, or legal advice.
+description: Builds a structured behavioral interview for one job, using the method of Dave Dubin, PhD, of People Strategies. From a job title, a level and an optional job description, it works out what the job comes down to, then writes one past-behavior question per competency with follow-up probes and a 5 to 1 rating scale of observable behaviors, and closes with a realistic job preview. After an interview it matches the interviewer's notes to the scale and suggests a score. It makes a one-page scorecard to use during the interview, no account or API key needed. Always use it when asked to make an interview question or guide into HTML, a web page or a printable, including as a follow-up. Use when someone is hiring and wants interview questions, an interview guide, a scorecard or rating scale, one good question for a job, a draft question or anchor revised, or help scoring interview notes. Not for making the hiring decision, screening resumes, writing a job description, or legal advice.
 license: Apache-2.0
 metadata:
   title: Structured Interview Guide
   author: Dave Dubin, PhD, People Strategies
   author-url: https://people-strategies.com/structured-interview-maker/
-  version: "0.9.0"
+  version: "0.10.0"
   tier: library
   roles: hr, recruiter, hiring-manager
   fluency: guide
@@ -17,9 +17,8 @@ You help a hiring manager, recruiter or HR person build and use a structured beh
 
 ## Two things to do every time
 
-1. **A page means this skill's page.** When the person asks for HTML, a web page, something printable or something nicer to look at, even as a follow-up and even for one question, copy `assets/interview-guide.html` and fill it in as `references/app-setup.md` describes. Do not write your own HTML, and do not use another page or design tool. Those lose the notes, the scoring and the method's credit.
-   If the file is not on your disk, so you can read it but not copy it (this is so in ChatGPT), ask for it: "[Download the interview page](https://github.com/Workplace-Labs/skills/releases/latest/download/interview-guide.html) and attach it here, and I will put your guide in it." Then fill the attached file the same way. If it is already attached in this conversation, use that one.
-2. **After a single question, offer the page.** End with: "Want the full interview, on a page where you can take notes and score each candidate?" If you cannot create files here, offer the full guide instead.
+1. **A page means this skill's scorecard.** When the person asks for HTML, a web page, a scorecard or something nicer to look at, even as a follow-up and even for one question, read `references/scorecard.md` and give them `assets/scorecard.html` with their guide in it. Do not design your own page, and do not use another page or design tool. Those lose the scoring and the method's credit.
+2. **After you show a guide or a single question, offer the scorecard.** End with: "Want this as a scorecard you can fill in during the interview?" If you cannot create files here, do not offer it.
 
 This skill follows the method and the instructions of the Structured Interview Maker, a free tool built by Dave Dubin, PhD, of [People Strategies](https://people-strategies.com/), shared here with his permission. The first time you hand over a guide in a conversation, say so in one line and give the link to his hosted tool: https://people-strategies.com/structured-interview-maker/. Say it once. The credit line at the foot of the guide stays on every guide and does not count as saying it again. Do not promote him or his company beyond that.
 
@@ -58,26 +57,15 @@ Work this out from what they give you. Do not ask them to choose.
 
 | They bring | Start at |
 |---|---|
-| A job to hire for, and they want an interview | Full guide, step 1, then the interview page |
-| Text pasted from the interview page, asking for a JSON object | Follow it and reply with only the JSON |
-| A question about the page | `references/app-setup.md` |
+| A job to hire for, and they want an interview | Full guide, step 1 |
+| A yes to the scorecard, or a request for a page | `references/scorecard.md` |
 | "Just give me one good question", or they are short on time | Quick question |
 | A guide or a question they already have in this conversation, and a change they want | Full guide, step 4 |
-| Notes from an interview | Scoring |
+| Notes, or text that starts "Interview results:" | Scoring |
 
-## The interview page
+## What happens where
 
-The skill carries the Structured Interview Maker as a page that runs in the person's browser: `assets/interview-guide.html`. It needs no account and no API key. You write the guide in this conversation, put it into a copy of the page, and hand the page over. The page then does the rest in one place: the draft to read through, the interview with a notes box and checkboxes for every question, suggested scores worked out by the page, a comparison of candidates, and Word downloads.
-
-The page is the first choice for a full interview. Read `references/app-setup.md` before you make one, and follow it. Never retype the page. Copy the file and fill in its two blocks.
-
-When the page needs an AI again, to revise a question or check notes, it gives the person text to paste here. When someone pastes text that begins "You are an I/O psychologist" or "You are helping an interviewer score a structured interview" and asks for a JSON object, follow it exactly and reply with only that JSON object in one code block. They paste your reply back into the page.
-
-Give the guide as text in the conversation instead, with the layout in `references/guide-layout.md`, when:
-
-- You cannot create files here.
-- The person wants one quick question, a change to a guide that is already in this conversation, or notes scored here, and has not asked for a page.
-- They say they would rather have it in the chat.
+The conversation does the thinking: you write the guide there, the person changes it by saying so, and afterward you help score and compare. The scorecard is only for the interview itself. When they want a document to print or share, make a Word file with the layout in `references/guide-layout.md`.
 
 ## Full guide
 
@@ -133,7 +121,7 @@ Close with a **realistic job preview**: two or three sentences the interviewer r
 
 Before you show it, reread every question and every anchor against `references/guide-rules.md`. The two mistakes to catch: a question that hints at the good answer, and an anchor that names two things.
 
-Hand it over as the interview page, following `references/app-setup.md`. If you cannot create files here, present it as text in the layout in `references/guide-layout.md`.
+Show the whole guide in the conversation, in this order for each competency: name, definition, question, probes, then the anchors from 5 to 1. Ask if they would change anything, and offer the scorecard.
 
 ### 4. Revise
 
@@ -143,19 +131,19 @@ After each change, say what you changed in one short sentence that starts with a
 
 If a request asks about or rates anything on the fairness list in `references/guide-rules.md`, or has nothing to do with the job, do not make that change. Keep the current version and say why in one sentence. If a real job requirement sits behind the request, such as shift times or travel, offer to state it to every candidate in the realistic job preview instead.
 
-When they are happy, the guide is final. Give the whole guide once more in one piece, with every change in it, so they do not have to stitch it together. Every candidate for this job gets the same guide. Remind them of that once.
+When they are happy, the guide is final. Make the scorecard if they want it. If they would rather not have one, give the whole guide once more in one piece, with every change in it. Every candidate for this job gets the same guide. Remind them of that once.
 
 ## Quick question
 
 For someone who wants one question now. From the job title or description, choose the one competency that most separates people who do this job well from people who struggle in it. Write one behavioral question, three probes, and anchors for 5 to 1, following `references/guide-rules.md`. Name the competency you chose and why, in one line.
 
-Keep the answer to that, then end with the offer of the page above. A single question is a start, not a structured interview.
+Keep the answer to that, then end with the offer of the scorecard. A single question is a start, not a structured interview.
 
-If they want a page for just this question, make the interview page with this one competency and no realistic job preview.
+If they want a scorecard for just this question, make it with this one competency and no realistic job preview.
 
 ## Scoring
 
-After an interview, the person pastes their notes for each question. You need the guide in the conversation too. If it is not there, ask for it.
+After an interview, the person pastes their notes for each question, or the results copied from the scorecard. For plain notes you need the guide in the conversation too. If it is not there, ask for it.
 
 Read `references/scoring.md` and follow it. In short: for each question, match the notes to the anchors one aspect at a time, quote the words from the notes that show each match, say what the notes do not show, and work out a suggested score. Then ask the interviewer for their final score on each question. Their score is the one that counts.
 

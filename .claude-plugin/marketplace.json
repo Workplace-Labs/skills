@@ -11,7 +11,7 @@
     {
       "name": "pip-mentor",
       "description": "Pip is a personal AI toolkit mentor from Workplace Labs. He helps a person set up and personalize their AI assistant (their Sidekick), find, vet, install and adopt skills, create their own skills and reusable prompts, build small AI-powered tools, improve their AI fluency, and keep their toolkit small and working. Use when the person mentions Pip, wants to set up or personalize their AI, asks to find, review, install, create, fix or remove a skill or reusable prompt, asks what to improve next in how they work with AI, or wants to discover their unique contribution. Not for doing the everyday work itself, which belongs to the person's own assistant. Not related to Python's pip package installer.",
-      "version": "0.7.3",
+      "version": "0.7.4",
       "author": {
         "name": "Workplace Labs",
         "url": "https://workplacelabs.io"
@@ -25,8 +25,8 @@
     },
     {
       "name": "interview-guide",
-      "description": "Builds a structured behavioral interview for one job, using the method of Dave Dubin, PhD, of People Strategies. From a job title, a level and an optional job description, it works out what the job comes down to, then writes one past-behavior question per competency with follow-up probes and a 5 to 1 rating scale of observable behaviors, and closes with a realistic job preview. After an interview it matches the interviewer's notes to the scale and suggests a score. It has its own interview page with notes and scoring, no account or API key needed. Always use it when asked to make an interview question or guide into HTML, a web page or a printable, including as a follow-up. Use when someone is hiring and wants interview questions, an interview guide, a scorecard or rating scale, one good question for a job, a draft question or anchor revised, or help scoring interview notes. Not for making the hiring decision, screening resumes, writing a job description, or legal advice.",
-      "version": "0.9.0",
+      "description": "Builds a structured behavioral interview for one job, using the method of Dave Dubin, PhD, of People Strategies. From a job title, a level and an optional job description, it works out what the job comes down to, then writes one past-behavior question per competency with follow-up probes and a 5 to 1 rating scale of observable behaviors, and closes with a realistic job preview. After an interview it matches the interviewer's notes to the scale and suggests a score. It makes a one-page scorecard to use during the interview, no account or API key needed. Always use it when asked to make an interview question or guide into HTML, a web page or a printable, including as a follow-up. Use when someone is hiring and wants interview questions, an interview guide, a scorecard or rating scale, one good question for a job, a draft question or anchor revised, or help scoring interview notes. Not for making the hiring decision, screening resumes, writing a job description, or legal advice.",
+      "version": "0.10.0",
       "author": {
         "name": "Dave Dubin, PhD, People Strategies",
         "url": "https://people-strategies.com/structured-interview-maker/"

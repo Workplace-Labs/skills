@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interview Scorecard</title>
+<style>
+body{margin:0;background:#f5f6f8;color:#1d2026;font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}
+section{background:#fff;border:1px solid #dde0e6;border-radius:12px;padding:20px;margin:16px 0}
+h1,h2{margin:0 0 4px;line-height:1.25}
+h2{font-size:1.2rem}
+h3{font-size:.9rem;color:#2f5597;margin:16px 0 4px}
+.ask{background:#eef2fa;border-radius:8px;padding:12px;font-weight:600}
+.muted{color:#5f6672;font-size:.9rem}
+label{display:flex;gap:8px;align-items:flex-start;padding:3px 0}
+input[type=checkbox]{margin-top:5px}
+textarea,input[type=text],select{box-sizing:border-box;font:inherit;padding:8px;border:1px solid #c6cad3;border-radius:8px}
+textarea{width:100%;min-height:84px}
+button{font:inherit;padding:8px 16px;border:1px solid #2f5597;border-radius:8px;background:#fff;color:#2f5597;cursor:pointer}
+button.on,button.main{background:#2f5597;color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+@media print{body{background:#fff}section{border:0;padding:0}.row,#results{display:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script type="application/json" id="guide">
+{}
+</script>
+
+<script>
+const G = JSON.parse(document.getElementById('guide').textContent);
+const NAMES = {5:'Outstanding',4:'Strong',3:'Acceptable',2:'Weak',1:'Poor'};
+const items = [...(G.competencies || []), ...(G.preview ? [G.preview] : [])];
+const KEY = 'scorecard:' + G.title + ':' + items.map(q => q.question).join('|');
+const blank = () => ({name:'', notes:{}, checks:{}, scores:{}});
+let data = {list:[blank()], at:0};
+try { data = JSON.parse(localStorage.getItem(KEY)) || data; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} };
+const cand = () => data.list[data.at];
+
+function el(tag, props, ...kids) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...kids.filter(Boolean));
+  return node;
+}
+
+// Suggested score: each checked level, weighted by the share of its behaviors that were checked.
+function suggest(i) {
+  let sum = 0, weight = 0;
+  for (const level of [5,4,3,2,1]) {
+    const list = items[i].anchors[level] || [];
+    const hits = list.filter((_, n) => cand().checks[i + '-' + level + '-' + n]).length;
+    if (hits) { sum += level * hits / list.length; weight += hits / list.length; }
+  }
+  return weight ? Math.round(sum / weight) : null;
+}
+const isPreview = i => G.preview && i === items.length - 1;
+const used = i => cand().scores[i] || suggest(i);
+function average() {
+  const v = items.map((_, i) => isPreview(i) ? null : used(i)).filter(Boolean);
+  return v.length ? (v.reduce((a, b) => a + b) / v.length).toFixed(1) : '–';
+}
+
+function question(q, i) {
+  const status = el('p', {className:'muted'});
+  const buttons = [1,2,3,4,5].map(n => el('button', {type:'button', textContent:n, onclick() {
+    cand().scores[i] = cand().scores[i] === n ? null : n; save(); update();
+  }}));
+  const update = () => {
+    const s = suggest(i);
+    status.textContent = s ? 'Suggested score from what you checked: ' + s + ' ' + NAMES[s] : 'Check what you heard to get a suggested score.';
+    buttons.forEach((b, n) => b.className = cand().scores[i] === n + 1 ? 'on' : '');
+    document.getElementById('average').textContent = 'Average: ' + average();
+  };
+  const anchors = [5,4,3,2,1].flatMap(level => [
+    el('h3', {textContent: level + ' ' + NAMES[level]}),
+    ...(q.anchors[level] || []).map((text, n) => {
+      const id = i + '-' + level + '-' + n;
+      return el('label', {}, el('input', {type:'checkbox', checked:!!cand().checks[id], onchange(e) {
+        cand().checks[id] = e.target.checked; save(); update();
+      }}), text);
+    })
+  ]);
+  const box = el('section', {},
+    el('p', {className:'muted', textContent: isPreview(i) ? 'Closing: realistic job preview' : 'Question ' + (i + 1)}),
+    el('h2', {textContent:q.name}),
+    q.definition && el('p', {textContent:q.definition}),
+    q.readAloud && el('p', {}, el('b', {textContent:'Read aloud: '}), q.readAloud),
+    el('p', {className:'ask', textContent:q.question}),
+    el('h3', {textContent:'Follow-ups'}),
+    el('ul', {}, ...(q.probes || []).map(p => el('li', {textContent:p}))),
+    el('h3', {textContent:'Notes'}),
+    el('textarea', {value:cand().notes[i] || '', placeholder:'What the candidate said and did', oninput(e) { cand().notes[i] = e.target.value; save(); }}),
+    ...anchors,
+    status,
+    el('div', {className:'row'}, 'Your score:', ...buttons));
+  box.update = update;
+  return box;
+}
+
+function results() {
+  const out = ['Interview results: ' + G.title, 'Candidate: ' + (cand().name || 'Candidate ' + (data.at + 1)), ''];
+  items.forEach((q, i) => {
+    const checked = [];
+    for (const level of [5,4,3,2,1]) (q.anchors[level] || []).forEach((t, n) => { if (cand().checks[i + '-' + level + '-' + n]) checked.push('- ' + level + ': ' + t); });
+    out.push(q.name, 'Question: ' + q.question, 'Notes: ' + (cand().notes[i] || '(none)'), 'Checked:', ...(checked.length ? checked : ['- nothing']),
+      'Suggested score: ' + (suggest(i) || 'none'), "Interviewer's score: " + (cand().scores[i] || 'not given'), '');
+  });
+  out.push('Average (job preview left out): ' + average());
+  return out.join('\n');
+}
+
+function render() {
+  const app = document.getElementById('app');
+  const output = el('textarea', {id:'results', hidden:true, readOnly:true});
+  const cards = items.map(question);
+  const picker = el('select', {ariaLabel:'Candidate', onchange(e) { data.at = +e.target.value; save(); render(); }},
+    ...data.list.map((c, n) => el('option', {value:n, textContent:c.name || 'Candidate ' + (n + 1), selected:n === data.at})));
+  app.replaceChildren(
+    el('section', {},
+      el('h1', {textContent:G.title}),
+      el('p', {className:'muted', textContent:'Ask every candidate the same questions, in order. Write down what they said and did. Rate only what they show they actually did.'}),
+      el('div', {className:'row'}, picker,
+        el('input', {type:'text', value:cand().name, placeholder:'Candidate initials', ariaLabel:'Candidate initials', oninput(e) { cand().name = e.target.value; picker.options[data.at].textContent = e.target.value || 'Candidate ' + (data.at + 1); save(); }}),
+        el('button', {type:'button', textContent:'New candidate', onclick() { data.list.push(blank()); data.at = data.list.length - 1; save(); render(); }}))),
+    ...cards,
+    el('section', {},
+      el('h2', {id:'average'}),
+      el('p', {textContent:'Copy the results and paste them into your chat to get a second opinion on the scores, compare candidates or make a Word document.'}),
+      el('div', {className:'row'}, el('button', {type:'button', className:'main', textContent:'Copy results', onclick(e) {
+        output.value = results(); output.hidden = false; output.select();
+        const fail = () => e.target.textContent = 'Select the text below and copy it';
+        try { navigator.clipboard.writeText(output.value).then(() => e.target.textContent = 'Copied', fail); } catch (x) { fail(); }
+      }})),
+      output),
+    el('p', {className:'muted', textContent:'Method by Dave Dubin, PhD, of People Strategies (people-strategies.com). Notes stay in this browser.'}));
+  cards.forEach(c => c.update());
+}
+
+if (items.length) render();
+else document.getElementById('app').append(el('section', {textContent:'This scorecard is empty. Ask your AI assistant to make one for the job you are hiring for.'}));
+</script>
+</body>
+</html>

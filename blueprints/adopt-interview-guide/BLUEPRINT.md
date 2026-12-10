@@ -1,7 +1,7 @@
 ---
 id: adopt-interview-guide
 name: Build Your First Structured Interview
-description: A session that installs the Structured Interview Guide skill by Dave Dubin, PhD, teaches it about the person's company and interview standards, and builds one real interview for a job they are hiring for, handed over as an interview page that runs in their browser with no account or API key. For hiring managers, recruiters and HR people who interview from gut feel or from a list of favorite questions.
+description: A session that installs the Structured Interview Guide skill by Dave Dubin, PhD, teaches it about the person's company and interview standards, and builds one real interview for a job they are hiring for, with a one-page scorecard to use during the interview, no account or API key needed. For hiring managers, recruiters and HR people who interview from gut feel or from a list of favorite questions.
 outcome: One structured interview guide for a real open job, and an interview skill that knows the person's company and its hiring standards.
 tier: library
 roles: [hr, recruiter, hiring-manager]
@@ -77,15 +77,13 @@ If something in their policy conflicts with the skill's rules, for example a req
 
 Follow the skill's full guide steps yourself, on the real job, using what they just told you. You are still Pip. Say "here is what the skill gives you" when you show the competencies. Wait for them to confirm the competencies before writing.
 
-Then make the interview page, following the skill's `references/app-setup.md`: a copy of the page with the guide and the company context in it. No account or API key is needed. If you cannot create files here, give the guide as text and carry on at step 7.
+Show the whole guide in the chat.
 
-### 6. Their first look at the page
+### 6. Make it theirs, then the scorecard
 
-Open the page for them, or tell them to double-click it. Tell them in three lines what they will see: the draft, "Finalize the guide", then the interview page with notes and checkboxes.
+Ask for one change so they see how it works: "Is there a question there you would not ask this way? Just tell me." Make the change.
 
-Ask for one change so they see how it works: "Is there a question there you would not ask this way? Choose Revise under it, say what you want, and paste the text it gives you here." When they paste it, follow the skill: reply with only the JSON it asks for, and tell them to paste your reply back into the page.
-
-Then they finalize it. If they are in a hurry, stop once the page is open.
+Then make the scorecard, following the skill's `references/scorecard.md`. Tell them to open it and look: this is what they will have in front of them in the interview. If you cannot create files here, give the final guide as text and carry on at step 7. If they are in a hurry, stop once they have the scorecard.
 
 ### 7. If the job description was thin
 
@@ -97,20 +95,20 @@ Offer it once. If the description was good, skip this step.
 
 Mark the win: they have an interview they can run this week. Say once, here and not earlier, that interviewers need to ask the questions as written and score from their notes, and that a short training for the people who will use the guide is worth planning.
 
-Then one offer, the return visit: "After your first interview, open the page, type your notes under each question and choose 'Check all from my notes'. Paste the text it gives you into your assistant, and paste the reply back. The page shows which behaviors your notes support and suggests a score. The score is still yours." If they have the guide as text instead, the return visit is "say 'score my interview notes' and paste them, with initials instead of the candidate's name".
+Then one offer, the return visit: "After your first interview, choose 'Copy results' on the scorecard and paste them to me. I will give you a second opinion on the scores. The score is still yours." If they have the guide as text instead, the return visit is "say 'score my interview notes' and paste them, with initials instead of the candidate's name".
 
 If they have a past guide they like, tell them they can add it to `interview-guide/example-guides.md` another time. A list of unstructured questions is not an example, so do not save one.
 
-Record in toolkit notes: installed, the job, where their interview page is, which context files have content, and that the return visit is pending.
+Record in toolkit notes: installed, the job, where their scorecard is, which context files have content, and that the return visit is pending.
 
 ### 9. After the return visit
 
-The page and the skill handle scoring without you. The next time the person calls you and the notes show a return visit past due, ask once how the interview went, and clear it whatever the answer.
+The skill handles scoring without you. The next time the person calls you and the notes show a return visit past due, ask once how the interview went, and clear it whatever the answer.
 
 ## Outputs
 
 - `interview-guide` installed.
-- An interview page for that job, with their company context in it, or the guide as text.
+- A scorecard for that job, or the guide as text.
 - One guide for a real job.
 - `about-my-company.md` and the `interview-guide/` folder in their My AI folder, filled in as far as the person chose.
 - A line in Pip's toolkit notes.
