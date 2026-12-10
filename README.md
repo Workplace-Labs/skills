@@ -52,8 +52,6 @@ Most training teaches about AI and leaves your setup as it was. Most skill libra
 
 You do not need the experiments to use Pip, or Pip to do the experiments.
 
-Menus in these products move often. What we know about each one, and when we last checked, is in [docs/platform-support.md](docs/platform-support.md).
-
 ## What is in this repository
 
 | Folder | What it holds |
@@ -63,6 +61,12 @@ Menus in these products move often. What we know about each one, and when we las
 | `catalog.json` | The generated list of both. [docs/library.md](docs/library.md) is the same list as a page. |
 
 Have a skill that works well for you? See [CONTRIBUTING.md](CONTRIBUTING.md). Agent instructions are in [AGENTS.md](AGENTS.md). The design is in [docs/architecture.md](docs/architecture.md).
+
+## Research and ownership
+
+Each skill has a `RESEARCH.md` listing what it is built on: the professional experience, published guidance and evaluations behind it, with dates and links. So do the blueprints that build something new. Read it before you rely on a skill for a decision. A skill is owned by one person, either a Workplace Labs expert or an outside contributor who wrote it. The owner decides on changes, as [CONTRIBUTING.md](CONTRIBUTING.md) describes.
+
+Menus in these products move often. What we know about each one, and when we last checked, is in [docs/platform-support.md](docs/platform-support.md).
 
 ## Attribution
 
