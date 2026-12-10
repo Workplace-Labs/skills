@@ -80,7 +80,7 @@ We also encourage preserving the research acknowledgments, recognizing the autho
 
 ### Contributors
 
-- **Dave Dubin, PhD, [People Strategies](https://people-strategies.com/).** The Structured Interview Guide skill is adapted, with his permission, from his free [Structured Interview Maker](https://people-strategies.com/structured-interview-maker/).
+- **Dave Dubin, PhD, [People Strategies](https://people-strategies.com/).** He contributed the Structured Interview Guide skill, based on his free [Structured Interview Maker](https://people-strategies.com/structured-interview-maker/).
 
 ## License
 
