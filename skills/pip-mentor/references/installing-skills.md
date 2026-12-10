@@ -88,7 +88,7 @@ Two skills that do nearly the same thing leave the person unsure which one answe
 
 1. Say what you found, one line each: what it does, who made it, when it was added and why.
 2. Say which you would keep, and the reason.
-3. Let them choose. If they keep one, move anything worth saving into its `skill-` file, then remove the other once they say yes.
+3. Let them choose. If they keep one, move anything worth saving into its folder, then remove the other once they say yes.
 4. If they want both, accept it, note why in `START-HERE.md`, and do not raise it again.
 
 Never overwrite or remove a skill without showing them first.
@@ -97,9 +97,9 @@ Never overwrite or remove a skill without showing them first.
 
 Everything personal goes in the person's toolkit (`references/toolkit.md`), never inside an installed skill. An update or reinstall replaces the skill's files and leaves the toolkit alone.
 
-- Preferences for one skill go in `skill-<name>.md`. If the skill ships a blank form in `references/templates/`, start from it.
-- Facts that many skills need belong in `me-profile.md` or a `company-` file, not copied into each skill's file.
-- Do not edit the files of a skill someone else published. If they want it to behave differently, write that in its `skill-` file. A skill from elsewhere may not read the toolkit: then add the preference to their Sidekick.
+- Preferences for one skill go in `<name>/preferences.md`, and templates or examples only it uses go in the same folder. If the skill ships a blank form in `references/templates/`, start from it.
+- Facts that many skills need belong in `about-me.md` or `about-my-company.md`, not copied into each skill's folder.
+- Do not edit the files of a skill someone else published. If they want it to behave differently, write that in its `preferences.md`. A skill from elsewhere may not read the toolkit: then add the preference to their Sidekick.
 - If they want to rebuild how a skill fundamentally works, make them a copy under a new name that is theirs, and apply "One tool per job".
 
 ## Updating and removing
@@ -107,4 +107,4 @@ Everything personal goes in the person's toolkit (`references/toolkit.md`), neve
 - Update when a newer version fixes something the person cares about. Not merely because it exists.
 - An update replaces the skill's files. Their toolkit files stay, so nothing needs carrying over.
 - When a skill has not been used, or two skills overlap, suggest retiring one. Ask first, and record it.
-- Removing a skill is a change to their setup: show what will go, including its `skill-` file, and wait for a yes.
+- Removing a skill is a change to their setup: show what will go, including its folder in `my-ai`, and wait for a yes.

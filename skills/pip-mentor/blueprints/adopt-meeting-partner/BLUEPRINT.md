@@ -77,7 +77,7 @@ Skip any question their Sidekick, their notes or this conversation already answe
 2. What is one thing they want to get better at in meetings?
 3. Do they have a notes format or a notes assistant they already like?
 
-Show the lines you will save to `skill-meeting-partner.md` in their toolkit, get a yes, and write them, starting from the blank form in the skill's `references/templates/`. Keep names of individuals and sensitive detail out. Whatever they answered is saved, and a partial answer counts as tuned. Record the session as paused at "tune" only if they answered nothing.
+Show the lines you will save to `meeting-partner/preferences.md` in their My AI folder, get a yes, and write them, starting from the blank form in the skill's `references/templates/`. Keep names of individuals and sensitive detail out. Whatever they answered is saved, and a partial answer counts as tuned. Record the session as paused at "tune" only if they answered nothing.
 
 ### 5. Close with the return visit
 
@@ -95,7 +95,7 @@ The next time the person calls you and the notes show a return visit past its da
 
 ## Outputs
 
-- `meeting-partner` installed, with `skill-meeting-partner.md` in their toolkit if they chose to tune it.
+- `meeting-partner` installed, with `meeting-partner/preferences.md` in their My AI folder if they chose to tune it.
 - One real result for the meeting they named.
 - A line in Pip's toolkit notes, including whether the return visit is pending.
 

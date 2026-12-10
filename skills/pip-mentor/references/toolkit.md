@@ -4,29 +4,50 @@ The toolkit is a small set of files the person owns. They hold everything person
 
 ## Where it lives
 
+The folder is called `my-ai`. When you talk about it, call it their "My AI" folder.
+
 | Environment | Place |
 |---|---|
-| File access (coding or desktop agents) | The folder `~/ai-toolkit/`. Skills look there |
-| A chat app with Projects | Files in the Project where they work with you. If you cannot write Project files yourself, create the file and ask them to add it |
+| File access (coding or desktop agents) | The folder `~/my-ai/`. Skills look there |
+| A chat app with Projects | A Project named "My AI". If you cannot write Project files yourself, create the file and ask them to add it |
 | A chat app with memory only | Ask the assistant's memory to keep a few short lines, and offer the files to save |
 | Nothing persistent | Give the person the text at the end, and ask them to paste it in next time |
 
-## The files
+## What is in it
 
-Names are flat and start with what the file is about, so they sort together in a folder or a Project.
+```
+my-ai/
+  START-HERE.md             the map: what is here and why
+  about-me.md               who they are and how they like answers
+  about-my-company.md       their organization, in brief
+  my-sidekick.md            a copy of their Sidekick's instructions
+  my-contribution.md        their contribution profile
+  documents/                originals they add: handbooks, policies, anything
+  meeting-partner/          one folder per skill that has something of theirs
+    preferences.md
+  slides/
+    preferences.md
+    company-template.pptx   files only that skill uses
+```
 
-| File | What it holds | Written by |
-|---|---|---|
-| `START-HERE.md` | The map: what is installed and why, what each file is for, session status | You |
-| `me-profile.md` | Who they are and how they like answers | `personalization` |
-| `me-sidekick.md` | A copy of their Sidekick's instructions | `sidekick` |
-| `me-contribution.md` | Their contribution profile | `unique-contribution` |
-| `company-<topic>.md` | Facts about their organization that more than one skill can use, such as `company-profile.md` | Whichever session learns them |
-| `skill-<name>.md` | Their preferences for one skill, such as `skill-meeting-partner.md` | You, or the skill |
+Create a file or folder only when you have something to put in it. Most people start with two or three files.
 
-Create a file only when you have something to put in it. Every file starts with a title and one line saying what it is and who reads it, so someone opening it months later knows why it is there.
+- **The short files at the top are what you know.** Keep each under a page. Every one starts with a title and one line saying what it is and who reads it, so someone opening it months later knows why it is there.
+- **`documents/` is where it came from.** Originals stay as they are.
+- **A skill's folder holds everything that belongs to that skill alone**, including templates and examples. When the skill is removed, its folder can go with it.
 
-A fact about the person goes in `me-profile.md`, a fact about the organization in a `company-` file, and only what concerns one skill in its `skill-` file. Say each thing in one place.
+Say each thing in one place: about the person in `about-me.md`, about the organization in `about-my-company.md`, about one skill in its folder.
+
+Where there are no folders, as in a Project's files, join the folder and file name with a dash: `meeting-partner-preferences.md`. Originals keep their own names.
+
+## When they add a document
+
+1. Read it. Pull out only the facts that will change how they get helped.
+2. Show what you will add to which short file, and get a yes.
+3. Note the source on the line, for example "(from documents/employee-handbook.pdf)".
+4. Keep the original in `documents/`, or in the skill's folder if only that skill uses it. Open it again when a task needs the detail, instead of copying more of it into the short files.
+
+Leave out secrets and details about named individuals. If a document is full of them, say so once, and do not store it without their yes.
 
 ## START-HERE.md
 
@@ -45,9 +66,9 @@ Updated: 2026-12-09
 ## My files
 | File | What it is | Used by |
 |---|---|---|
-| me-profile.md | Who I am and how I like answers | Everything. Also saved in Claude's profile preferences |
-| me-sidekick.md | Juniper's instructions | Juniper, who lives in Claude's profile preferences |
-| skill-meeting-partner.md | My meeting rules | meeting-partner |
+| about-me.md | Who I am and how I like answers | Everything. Also saved in Claude's profile preferences |
+| my-sidekick.md | Juniper's instructions | Juniper, who lives in Claude's profile preferences |
+| meeting-partner/preferences.md | My meeting rules | meeting-partner |
 
 ## Where I work with AI
 - Claude (personal, Pro). Main assistant.
@@ -77,7 +98,7 @@ When someone asks why they have something, answer from this file: why, when, and
 ## What stays out
 
 - Passwords, keys, or any secret. Record where a secret is kept if that matters, never its value.
-- In `START-HERE.md`, personal reflections, stories, convictions, or anything from the `unique-contribution` conversation beyond its status line. Those live in `me-contribution.md`, which they control separately.
+- In `START-HERE.md`, personal reflections, stories, convictions, or anything from the `unique-contribution` conversation beyond its status line. Those live in `my-contribution.md`, which they control separately.
 - Confidential employer or client information.
 - A log of every conversation. The files are current state, not history.
 
@@ -97,4 +118,4 @@ Keep a separate toolkit per environment. Do not copy files from a personal assis
 
 ## Older setups
 
-If you find `pip-toolkit-notes.md`, preferences written inside an installed skill, or a skill whose name starts with `my-` that Workplace Labs published, offer once to move what is theirs into these files.
+If you find an `ai-toolkit` folder, `pip-toolkit-notes.md`, preferences written inside an installed skill, or a skill whose name starts with `my-` that Workplace Labs published, offer once to move what is theirs into `my-ai`.

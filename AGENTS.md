@@ -38,7 +38,7 @@ They are built from the frontmatter of every `SKILL.md` and `BLUEPRINT.md`. The 
 1. Create `skills/<name>/SKILL.md`. The folder name and `name` must match. Name it for what someone would start typing, for example `meeting-partner` or `interview-guide`, with no prefix. Pip is `pip-mentor` because `pip` is also the Python installer. One skill per job: a name that clashes with something the person has is a cue for Pip to recommend keeping one, so do not invent a longer name to avoid it.
 2. Frontmatter: `name`, `description` (what it does, when to use it, what it is not for; 1024 characters at most), `license: Apache-2.0`, and `metadata` with `title`, `author`, `version`, the four tags from "Tags" below, and optionally `author-url` (all strings, so `roles` and `modes` are comma-separated). The author is the skill's owner: see `CONTRIBUTING.md`.
 3. Keep `SKILL.md` under 500 lines. Put detail in `references/`, one level deep.
-4. If the skill can be personalized, end it with a `## Their preferences` section that reads `skill-<name>.md` from the person's toolkit, and put a blank form in `references/templates/`. Never have anything personal written inside the skill: a reinstall erases it. File layout: `skills/pip-mentor/references/toolkit.md`.
+4. If the skill can be personalized, end it with a `## Their preferences` section that reads `~/my-ai/<name>/preferences.md` (in a Project, `<name>-preferences.md`), and put a blank form in `references/templates/preferences.md`. Never have anything personal written inside the skill: a reinstall erases it. File layout: `skills/pip-mentor/references/toolkit.md`.
 5. Prefer instructions over scripts. Most target platforms block network access, and some do not run scripts.
 
 ## Adding a blueprint

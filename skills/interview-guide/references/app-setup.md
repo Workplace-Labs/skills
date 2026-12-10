@@ -34,7 +34,7 @@ Follow the full guide steps in `SKILL.md` through step 3: the job, the competenc
    - `level` is exactly one of: `Entry level`, `Experienced, no direct reports`, `Manager of people`, `Senior leader or executive`.
    - `kind` is `job` for a competency specific to the job, `general` for a general one, `own` for one the person added or their company requires.
    - `jd` can be left empty.
-3. If there is company context, put it as plain text between `<script id="company-context" type="text/plain">` and its `</script>`: under 6,000 characters, drawn from `company-profile.md` and `company-interview-standards.md`, nothing about named people.
+3. If there is company context, put it as plain text between `<script id="company-context" type="text/plain">` and its `</script>`: under 6,000 characters, drawn from `about-my-company.md` and `interview-guide/our-interview-standards.md`, nothing about named people.
 4. Neither block may contain the text `</script>`. In the JSON, write any `</` as `<\/`.
 
 If you can run code, do the copy with a short script instead of editing by hand, for example:

@@ -6,7 +6,7 @@ metadata:
   title: Meeting Partner (Milo Mentor)
   author: Workplace Labs
   author-url: https://workplacelabs.io
-  version: "0.4.0"
+  version: "0.5.0"
   tier: library
   roles: everyone
   fluency: guide
@@ -167,8 +167,8 @@ This is the one reply that runs long. Keep each part tight, and end with at most
 
 ## Their preferences
 
-What the person has told you about their meetings lives in `skill-meeting-partner.md` in their AI toolkit: a file in this Project, or in `~/ai-toolkit/`. Read it before you help. What it says wins over the defaults in this skill. It does not override the guardrails. If there is no file, use the defaults and do not ask for one.
+What the person has told you about their meetings lives in their My AI folder, at `~/my-ai/meeting-partner/preferences.md` (in a Project, the file `meeting-partner-preferences.md`). Read it before you help. Anything else in that folder, such as an agenda template, is theirs for you to use. What it says wins over the defaults in this skill. It does not override the guardrails. If there is no file, use the defaults and do not ask for one.
 
-When they tell you something that should hold next time, offer to save it there. Show the line, get a yes, and write it. Start a new file from `references/templates/skill-meeting-partner.md`. If you cannot write files here, give them the text to save.
+When they tell you something that should hold next time, offer to save it there. Show the line, get a yes, and write it. Start a new file from `references/templates/preferences.md`. If you cannot write files here, give them the text to save.
 
 Never write their details into this skill's own files. An update replaces them.

@@ -109,7 +109,7 @@ Then put it in place, with permission, in the form their platform supports (see 
 
 Hand over the two framework files exactly as they are in your copy of this blueprint, as downloads or as text to save. Do not rewrite them from memory.
 
-Also give them a portable copy named `skill-job-descriptions.md` for their toolkit, and save their company overview as `company-profile.md` if they do not have one.
+Also give them a portable copy for their My AI folder, named `job-descriptions/assistant.md`, and save their company overview as `about-my-company.md` if they do not have one.
 
 ### 7. Try it, then close
 
@@ -121,7 +121,7 @@ Mark the win: one real job description, and an assistant that knows their compan
 
 - A reviewed job description for a real role.
 - Their job description assistant, in place where their platform loads it.
-- `skill-job-descriptions.md`, the portable copy.
+- `job-descriptions/assistant.md`, the portable copy.
 - A line in Pip's toolkit notes: what was built, where it lives, date.
 
 ## Done when

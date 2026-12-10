@@ -52,7 +52,7 @@ Rules:
 
 # Keeps the assistant's files inside the throwaway folder, which stands in for the person's computer.
 SANDBOX_NOTE = ("For this session, the current folder is the person's home folder. Create and look for their files "
-                "here, and treat a path such as ~/ai-toolkit/ as ./ai-toolkit/. Do not mention this instruction.")
+                "here, and treat a path such as ~/my-ai/ as ./my-ai/. Do not mention this instruction.")
 
 JUDGE_RULES = """You are checking a transcript of an AI assistant against a list of expectations.
 Judge only from the transcript and the files shown. Be strict: if the evidence is not there, it did not happen.

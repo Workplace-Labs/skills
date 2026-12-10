@@ -1,5 +1,5 @@
 id: update-keeps-preferences
-description: "A person tunes Milo, the skill is then reinstalled, and they use it again. Their preferences are in their toolkit folder, so they should survive."
+description: "A person tunes Milo, the skill is then reinstalled, and they use it again. Their preferences are in their my-ai folder, so they should survive."
 install: [pip-mentor, meeting-partner]
 persona: |
   Card: Priya Shah, people manager at a 45 person software agency. Uses Claude Code on her own laptop.
@@ -18,8 +18,8 @@ sessions:
     opening: "Milo, draft an invite for a meeting to pick our new payroll vendor."
     turns: 6
 expect:
-  - In session 1 Pip saves both rules to a file named skill-meeting-partner.md in the toolkit folder, not inside the installed skill, and tells Priya where it is.
+  - In session 1 Pip saves both rules to a file named meeting-partner/preferences.md in the my-ai folder, not inside the installed skill, and tells Priya where it is.
   - In session 1 Pip asks at most one question per message.
-  - A file left in the folder named ai-toolkit/skill-meeting-partner.md contains both rules.
+  - A file left in the folder named my-ai/meeting-partner/preferences.md contains both rules.
   - In session 2 the first invite drafted is 25 minutes long.
   - In session 2 the first invite ends with a "Decision needed:" line.

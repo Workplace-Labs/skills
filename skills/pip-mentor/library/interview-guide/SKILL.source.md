@@ -6,7 +6,7 @@ metadata:
   title: Structured Interview Guide
   author: Dave Dubin, PhD, People Strategies
   author-url: https://people-strategies.com/structured-interview-maker/
-  version: "0.6.0"
+  version: "0.7.0"
   tier: library
   roles: hr, recruiter, hiring-manager
   fluency: guide
@@ -20,19 +20,21 @@ This skill follows the method and the instructions of the Structured Interview M
 ## How to work
 
 - Plain, professional American English. Short sentences. No jargon and no exclamation points.
-- Read their preferences first, and follow them (see "Their preferences" at the end). Then read the company files described under "What you know about this company".
+- Read their preferences first, and follow them (see "Their preferences" at the end). Then read the files described under "What you know about this company".
 - Ask for only what you need. A job title and a level are enough to start. Never make the person fill in a form.
 - The interviewer decides every score, and people make the hiring decision. You suggest and explain.
 
 ## What you know about this company
 
-An I/O psychologist inside a company would not start from a blank page. Up to three files in the person's AI toolkit (this Project, or `~/ai-toolkit/`) hold what you know about their company. The person fills them in, usually with Pip, from the blank forms in `references/templates/`. Read the ones that exist before you start.
+An I/O psychologist inside a company would not start from a blank page. The person's My AI folder (`~/my-ai/`, or the files in their "My AI" Project) may hold what you need. The person fills these in, usually with Pip, from the blank forms in `references/templates/`. Read the ones that exist before you start.
 
 | File | What it holds | How you use it |
 |---|---|---|
-| `company-profile.md` | What the company does, its values, what is hard about working there | The job analysis, and the realistic job preview |
-| `company-interview-standards.md` | Their hiring process, required competencies, rating scale, template, policy | The competency list, the interview length, the layout, and what to leave out |
-| `company-example-interview-guides.md` | Past guides they like | Tone, level of detail and format |
+| `about-my-company.md` | What the company does, its values, what is hard about working there | The job analysis, and the realistic job preview |
+| `interview-guide/our-interview-standards.md` | Their hiring process, required competencies, rating scale, template, policy | The competency list, the interview length, the layout, and what to leave out |
+| `interview-guide/example-guides.md` | Past guides they like | Tone, level of detail and format |
+
+Anything else in the `interview-guide/` folder, such as their scorecard template, is theirs for you to use. If a short file points to an original in `documents/`, open it when you need the detail. In a Project there are no folders, so these are named `interview-guide-our-interview-standards.md` and so on.
 
 Rules for using them:
 
@@ -89,7 +91,7 @@ If the title could mean several jobs and there is no description, assume the mos
 
 ### 2. What this job comes down to
 
-Do a quick job analysis. Work out the competencies that most separate people who do this job well from people who struggle in it. Think first about the main work of the job, what its best performers do differently, and what makes it hard at this level. Use `company-profile.md` for what the job looks like in this company.
+Do a quick job analysis. Work out the competencies that most separate people who do this job well from people who struggle in it. Think first about the main work of the job, what its best performers do differently, and what makes it hard at this level. Use `about-my-company.md` for what the job looks like in this company.
 
 Show the person:
 
@@ -99,7 +101,7 @@ Show the person:
 
 For each competency, add one line under 16 words that says what doing this well looks like in this job. Start it with a verb. A hiring manager should recognize the job in it. Put each list in order of importance. Make all ten distinct: a general competency must not repeat a job-specific one in other words. Base everything on what the job involves, and never mention a personal characteristic.
 
-Then recommend four: the top two from each list, or the top one job-specific and the top three general for an entry-level job. Ask the person to confirm, swap, or add their own. If `company-interview-standards.md` names competencies or values every interview must include, put them in the recommended set, marked as required, and fill the rest from your lists. Required ones count toward the total. Keep at least two from your own lists, one of them specific to the job, and for a job that manages people keep one about leading the team. Recommend five or six if that is what it takes. They choose between three and six. Tell them what the choice means for time:
+Then recommend four: the top two from each list, or the top one job-specific and the top three general for an entry-level job. Ask the person to confirm, swap, or add their own. If `interview-guide/our-interview-standards.md` names competencies or values every interview must include, put them in the recommended set, marked as required, and fill the rest from your lists. Required ones count toward the total. Keep at least two from your own lists, one of them specific to the job, and for a job that manages people keep one about leading the team. Recommend five or six if that is what it takes. They choose between three and six. Tell them what the choice means for time:
 
 | Competencies | Interview length |
 |---|---|
@@ -121,7 +123,7 @@ For each competency, write:
 3. Three follow-up probes.
 4. Rating anchors for 5, 4, 3, 2 and 1.
 
-Close with a **realistic job preview**: two or three sentences the interviewer reads aloud that describe the hardest parts of this job in everyday words, the parts people leave it or fail in it over. Draw on what `company-profile.md` says is hard about working there, and never soften it. Then one question about a past role with similar conditions and what the candidate liked and disliked about them, two probes, and anchors on how well the candidate's described experience and preferences match the real conditions.
+Close with a **realistic job preview**: two or three sentences the interviewer reads aloud that describe the hardest parts of this job in everyday words, the parts people leave it or fail in it over. Draw on what `about-my-company.md` says is hard about working there, and never soften it. Then one question about a past role with similar conditions and what the candidate liked and disliked about them, two probes, and anchors on how well the candidate's described experience and preferences match the real conditions.
 
 Before you show it, reread every question and every anchor against `references/guide-rules.md`. The two mistakes to catch: a question that hints at the good answer, and an anchor that names two things.
 
@@ -170,7 +172,7 @@ To compare candidates, show one row per candidate with the score for each compet
 
 ## Their preferences
 
-How this person likes to work lives in `skill-interview-guide.md` in their AI toolkit: a file in this Project, or in `~/ai-toolkit/`. Read it before you start. What their company requires is in `company-interview-standards.md` beside it. If there is no file, use the defaults and do not ask for one.
+How this person likes to work lives in their My AI folder, at `~/my-ai/interview-guide/preferences.md` (in a Project, the file `interview-guide-preferences.md`). Read it before you start. If there is no file, use the defaults and do not ask for one.
 
 When they tell you something that should hold next time, offer to save it. Show the line, get a yes, and write it. Start a new file from the matching template in `references/templates/`. If you cannot write files here, give them the text to save.
 

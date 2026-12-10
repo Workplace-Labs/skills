@@ -35,14 +35,14 @@ What we learned in December 2026 and have not yet turned into guidance. Platform
 
 The test: does it do good work on day one, for someone it knows nothing about?
 
-- Yes: a skill. If it can be tuned, it reads `skill-<name>.md` from the person's toolkit.
+- Yes: a skill. If it can be tuned, it reads `<name>/preferences.md` from the person's toolkit.
 - No, it needs the person's own material before it is useful: a blueprint, with a template the session fills in.
 
 Three levels of personalization follow from that: none (a plain skill), tuning (a skill with preferences), and built with the person (a blueprint). Blueprints that adopt an existing skill, like the Meeting Partner one, stay Workplace Labs only. Open question: how much of this a contributor needs to read before they submit.
 
 ### Where personal context lives
 
-Decided December 2026: the assistant's own personalization settings for who the person is, and a toolkit of flat files (`me-`, `company-`, `skill-`, with `START-HERE.md` as the map) for everything else. Open question: in a chat app, whether a skill used outside the toolkit's Project can find these files. Untested.
+Decided December 2026: the assistant's own personalization settings for who the person is, and one `my-ai` folder for everything else: short files at the top, `documents/` for originals, a folder per skill, and `START-HERE.md` as the map. Next: bring the AI Toolkit starter pack in line with this layout. Open question: in a chat app, whether a skill used outside the toolkit's Project can find these files. Untested.
 
 ### Updates
 

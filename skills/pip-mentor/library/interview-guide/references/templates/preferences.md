@@ -1,7 +1,7 @@
 # My interview preferences
 Read by Interview Guide. Delete this file if you remove that skill.
 
-This is about how I work. What my company requires goes in `company-interview-standards.md`.
+This is about how I work. What my company requires goes in `interview-guide/our-interview-standards.md`.
 
 - Jobs I hire for most often, and their level:
 - How I want the guide delivered (a document, text to copy):

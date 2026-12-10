@@ -74,7 +74,7 @@ For a skill, write a `SKILL.md` that follows the Agent Skills format:
 - `name`: lowercase letters, numbers and hyphens, the same as the folder name. Name it for what they would start typing, for example `headcount-page`. If they already have a skill with that name or that job, follow "One tool per job" in Pip's `references/installing-skills.md`.
 - `description`: what it does, when to use it, and when not to. The assistant chooses a skill by this line alone, so make it specific.
 - Body: the steps, the output format, the checks, and the points where the person decides. Keep it short. Move long examples into a `references/` file.
-- Keep details that change (names of teams, preferences) in `skill-<name>.md` in their toolkit, and have the skill read it. Record the skill and why they made it in `START-HERE.md`.
+- Keep details that change (names of teams, preferences) in `<name>/preferences.md` in their My AI folder, with any template the skill uses beside it, and have the skill read it. Record the skill and why they made it in `START-HERE.md`.
 
 Do not put confidential information, sensitive data about individuals, or any secret in it. Adjust how much of the format you explain to their fluency. A newer user needs the skill to work. They do not need the specification.
 

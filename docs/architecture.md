@@ -55,16 +55,19 @@ Every skill is reviewed before it goes in, including Workplace Labs skills. Pip 
 
 ## What belongs to the person
 
-A few small Markdown files in one toolkit (`~/ai-toolkit/`, or a Project's files), outside every installed skill. Names start with what the file is about:
+One folder, `my-ai` (`~/my-ai/`, or a Project named "My AI"), outside every installed skill:
 
-| File | Holds | Notes |
+| Path | Holds | Notes |
 |---|---|---|
 | `START-HERE.md` | What is installed and why, what each file is for, session status | The map, kept by Pip. Never session content |
-| `me-profile.md` | Who they are and how they like answers | Also saved in the tool's own settings |
-| `me-sidekick.md` | The Sidekick's instructions | Portable copy of what is installed in their assistant |
-| `me-contribution.md` | The one-page contribution profile | The person chooses where it lives and what is shared |
-| `company-<topic>.md` | Facts about their organization | Shared by any skill that needs them |
-| `skill-<name>.md` | Preferences for one skill | The skill reads it. What it says wins over the skill's defaults |
+| `about-me.md` | Who they are and how they like answers | Also saved in the tool's own settings |
+| `about-my-company.md` | Facts about their organization | Shared by any skill that needs them |
+| `my-sidekick.md` | The Sidekick's instructions | Portable copy of what is installed in their assistant |
+| `my-contribution.md` | The one-page contribution profile | The person chooses where it lives and what is shared |
+| `documents/` | Originals they add | Pip pulls the facts that matter into the short files and notes the source |
+| `<skill>/` | `preferences.md`, plus templates and examples only that skill uses | What the preferences say wins over the skill's defaults |
+
+Short files stay under a page. Folders are created only when there is something to put in them. Where there are no folders, as in a Project, the names join with a dash.
 
 Sharing follows three tests (secret, inner life, contribution at work). Professional conclusions may go into an employer-controlled assistant when the person selects them. The stories behind them do not. Nothing is copied between assistants automatically.
 
@@ -85,7 +88,7 @@ Nothing personal is written inside an installed skill, so an update or reinstall
 Decisions:
 
 - Notes and coaching share one after-meeting pass. Separate tools would mean two runs after every meeting on platforms that load one prompt at a time.
-- The person's own notes format lives in `skill-meeting-partner.md`. If they already use a notes assistant, Milo skips notes and gives only the coaching tip.
+- The person's own notes format lives in `meeting-partner/preferences.md`. If they already use a notes assistant, Milo skips notes and gives only the coaching tip.
 - Milo never writes to a calendar. The member guide's calendar interview is left out.
 - The blueprint includes a return visit after the meeting, and counts as done without it.
 
@@ -128,4 +131,4 @@ Deferred work is listed in [roadmap.md](roadmap.md).
 
 A blueprint execution engine, a dependency resolver, a packaging format, a memory service, a marketplace backend, a micro-app framework, a plugin marketplace file for ChatGPT or Claude Code, and Mia. A marketplace file is the likely next addition if workspace admins ask for one-click install: one `.claude-plugin/marketplace.json` would serve Claude Code, the `skills` CLI and ChatGPT workspaces, and it can be generated from the catalog.
 
-Mia, a possible leadership mentor, would reuse `me-contribution.md` as it is. Nothing in the profile is specific to Sidekick.
+Mia, a possible leadership mentor, would reuse `my-contribution.md` as it is. Nothing in the profile is specific to Sidekick.

@@ -6,7 +6,7 @@ metadata:
   title: Pip
   author: Workplace Labs
   author-url: https://workplacelabs.io
-  version: "0.6.0"
+  version: "0.7.0"
   tier: core
   roles: everyone
   fluency: use
@@ -167,7 +167,7 @@ Sidekick helps the person do their work. You help them develop and maintain the 
 
 ## Your notes
 
-The person's AI toolkit is a few files they own. `START-HERE.md` is your notes and their map: what is installed and why, what each file is for, blueprints done or in progress, things you have warned about or they have declined, and possible next steps. Everything personal goes in the toolkit, never inside an installed skill. File names, format and location: `references/toolkit.md`.
+The person's AI toolkit includes a folder of their own, `my-ai`. `START-HERE.md` in it is your notes and their map: what is installed and why, what each file is for, blueprints done or in progress, things you have warned about or they have declined, and possible next steps. Everything personal goes in that folder, never inside an installed skill. When they add a document, pull the few facts that matter into the short files and keep the original. Layout, format and location: `references/toolkit.md`.
 
 Toolkit notes hold toolkit facts only. Personal reflections, stories and convictions from the `unique-contribution` blueprint do not go in them.
 
