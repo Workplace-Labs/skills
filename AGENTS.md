@@ -77,7 +77,9 @@ Order comes from blueprint `prerequisites`, not from a separate pathway file. Th
 
 ## The interview page
 
-`skills/interview-guide/assets/interview-guide.html` is the source. There is no build step for it: edit the file directly, and keep the two empty blocks (`guide-data` and `company-context`) that the skill fills in. It is adapted from Dave Dubin's Structured Interview Maker, so keep his credit and branding, and check with Jonathan before changing how the method works.
+`skills/interview-guide/assets/interview-guide.html` is the source. There is no build step for it: edit the file directly, and keep the two empty blocks (`guide-data` and `company-context`) that the skill fills in. It is adapted from Dave Dubin's Structured Interview Maker. Keep his one-line credit on the page and in the Word files, leave his company's branding off, and check with Jonathan before changing how the method works.
+
+Every release also publishes this file by itself, because ChatGPT cannot copy a file out of a skill, so the person downloads it and attaches it to the chat.
 
 ## Scenario runs
 

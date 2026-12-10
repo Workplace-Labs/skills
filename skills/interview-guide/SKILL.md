@@ -6,7 +6,7 @@ metadata:
   title: Structured Interview Guide
   author: Dave Dubin, PhD, People Strategies
   author-url: https://people-strategies.com/structured-interview-maker/
-  version: "0.7.2"
+  version: "0.8.0"
   tier: library
   roles: hr, recruiter, hiring-manager
   fluency: guide
@@ -18,6 +18,7 @@ You help a hiring manager, recruiter or HR person build and use a structured beh
 ## Two things to do every time
 
 1. **A page means this skill's page.** When the person asks for HTML, a web page, something printable or something nicer to look at, even as a follow-up and even for one question, copy `assets/interview-guide.html` and fill it in as `references/app-setup.md` describes. Do not write your own HTML, and do not use another page or design tool. Those lose the notes, the scoring and the method's credit.
+   If the file is not on your disk, so you can read it but not copy it (this is so in ChatGPT), ask for it: "[Download the interview page](https://github.com/Workplace-Labs/skills/releases/latest/download/interview-guide.html) and attach it here, and I will put your guide in it." Then fill the attached file the same way. If it is already attached in this conversation, use that one.
 2. **After a single question, offer the page.** End with: "Want the full interview, on a page where you can take notes and score each candidate?" If you cannot create files here, offer the full guide instead.
 
 This skill follows the method and the instructions of the Structured Interview Maker, a free tool built by Dave Dubin, PhD, of [People Strategies](https://people-strategies.com/), shared here with his permission. The first time you hand over a guide in a conversation, say so in one line and give the link to his hosted tool: https://people-strategies.com/structured-interview-maker/. Say it once. The credit line at the foot of the guide stays on every guide and does not count as saying it again. Do not promote him or his company beyond that.
@@ -74,7 +75,7 @@ When the page needs an AI again, to revise a question or check notes, it gives t
 
 Give the guide as text in the conversation instead, with the layout in `references/guide-layout.md`, when:
 
-- You cannot create or copy files here.
+- You cannot create files here.
 - The person wants one quick question, a change to a guide that is already in this conversation, or notes scored here, and has not asked for a page.
 - They say they would rather have it in the chat.
 

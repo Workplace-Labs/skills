@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Structured Interview Maker | People Strategies (no API key)</title>
+<title>Interview Guide</title>
 <meta name="description" content="Type a job title. Get the questions to ask every candidate and a rating scale for every answer.">
 <style>body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <script id="company-context" type="text/plain">
@@ -150,54 +150,36 @@
 })();
 </script>
 <style>
-/* Layout: People Strategies' own look, taken from people-strategies.com. A white header with the logo, an indigo band that says what the tool does, and white bordered cards on a pale indigo-gray page. Coral marks the one main action on each screen. The interview view pairs what to ask and your notes (left) with a checkbox rating scale and the score (right). */
 :root{
-  --page:#F3F5FA; --surface:#FFFFFF; --surface-2:#F7F8FC;
-  --ink:#1F2433; --text:#343B4C; --muted:#5E6578; --faint:#6C748C;
-  --line:#DCE0EA; --line-strong:#C3C9D8;
-  --brand:#3051A0; --brand-ink:#223B78; --brand-tint:#EDF1FA; --on-brand:#FFFFFF;
-  --hero:#3051A0; --hero-ink:#FFFFFF; --hero-soft:#E3E9F8; --hero-line:rgba(255,255,255,.28);
-  --cta:#F06766; --cta-hover:#E65453; --on-cta:#FFFFFF; --cta-tint:#FDECEC; --cta-ink:#B23837; --cta-deep:#2B0F0F;
+  --page:#F5F6F8; --surface:#FFFFFF; --surface-2:#F8F9FA;
+  --ink:#1D2129; --text:#363B45; --muted:#5F6672; --faint:#6E7581;
+  --line:#DFE2E7; --line-strong:#C5CAD3;
+  --brand:#2F5597; --brand-hover:#264780; --brand-ink:#233F70; --brand-tint:#EEF2F9; --on-brand:#FFFFFF;
   --l5:#1B7F4E; --l4:#15787A; --l3:#5F6B85; --l2:#A8620A; --l1:#BE3144; --on-level:#FFFFFF;
   --warn-bg:#FFF3DC; --warn:#855000; --danger:#B42A3C;
-  --shadow-card:0 1px 2px rgba(31,36,51,.04),0 10px 28px rgba(48,81,160,.08);
-  --shadow-pop:0 20px 56px rgba(20,26,45,.28);
-  --scrim:rgba(20,26,45,.5);
-  --focus:rgba(48,81,160,.25);
-  --font-display:"Montserrat","Avenir Next","Segoe UI",Arial,sans-serif;
-  --font-body:"Hind","Segoe UI",Arial,sans-serif;
+  --shadow-card:0 1px 2px rgba(0,0,0,.05);
+  --shadow-pop:0 20px 56px rgba(0,0,0,.25);
+  --scrim:rgba(20,24,32,.5);
+  --focus:rgba(47,85,151,.25);
+  --font:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --page:#0F121B; --surface:#181C28; --surface-2:#1E2331;
-    --ink:#F2F4F9; --text:#D4D8E3; --muted:#A1A8BA; --faint:#8C94A9;
-    --line:#2B3244; --line-strong:#3C455C;
-    --brand:#8FAAF3; --brand-ink:#BDCBF8; --brand-tint:#1D2947; --on-brand:#0D1322;
-    --hero:#263C80; --hero-ink:#FFFFFF; --hero-soft:#D5DDF4; --hero-line:rgba(255,255,255,.24);
-    --cta:#F27674; --cta-hover:#F58B89; --on-cta:#2A0B0B; --cta-tint:#3A1D1F; --cta-ink:#F7A3A1; --cta-deep:#2B0F0F;
+  :root{
+    --page:#111317; --surface:#1A1D23; --surface-2:#20242B;
+    --ink:#F2F3F5; --text:#D5D8DE; --muted:#A2A8B3; --faint:#8D949F;
+    --line:#2E333C; --line-strong:#404752;
+    --brand:#8FAAF3; --brand-hover:#A9BEF6; --brand-ink:#BDCBF8; --brand-tint:#222B40; --on-brand:#0D1322;
     --l5:#4FC58D; --l4:#49C0C2; --l3:#9CA7C0; --l2:#E5A341; --l1:#F2707F; --on-level:#0D1322;
     --warn-bg:#32260E; --warn:#F1B95C; --danger:#F2707F;
     --shadow-card:none; --shadow-pop:0 20px 56px rgba(0,0,0,.6); --scrim:rgba(0,0,0,.62); --focus:rgba(143,170,243,.35);
     color-scheme:dark;
   }
 }
-:root[data-theme="dark"]{
-  --page:#0F121B; --surface:#181C28; --surface-2:#1E2331;
-  --ink:#F2F4F9; --text:#D4D8E3; --muted:#A1A8BA; --faint:#8C94A9;
-  --line:#2B3244; --line-strong:#3C455C;
-  --brand:#8FAAF3; --brand-ink:#BDCBF8; --brand-tint:#1D2947; --on-brand:#0D1322;
-  --hero:#263C80; --hero-ink:#FFFFFF; --hero-soft:#D5DDF4; --hero-line:rgba(255,255,255,.24);
-  --cta:#F27674; --cta-hover:#F58B89; --on-cta:#2A0B0B; --cta-tint:#3A1D1F; --cta-ink:#F7A3A1; --cta-deep:#2B0F0F;
-  --l5:#4FC58D; --l4:#49C0C2; --l3:#9CA7C0; --l2:#E5A341; --l1:#F2707F; --on-level:#0D1322;
-  --warn-bg:#32260E; --warn:#F1B95C; --danger:#F2707F;
-  --shadow-card:none; --shadow-pop:0 20px 56px rgba(0,0,0,.6); --scrim:rgba(0,0,0,.62); --focus:rgba(143,170,243,.35);
-  color-scheme:dark;
-}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--page);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-h1,h2,h3{font-family:var(--font-display);color:var(--ink);text-wrap:balance;margin:0}
+body{background:var(--page);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3{font-family:var(--font);color:var(--ink);text-wrap:balance;margin:0}
 p{margin:0}
 button,input,select,textarea{font:inherit}
 a{color:var(--brand)}
@@ -206,15 +188,13 @@ a{color:var(--brand)}
 .topbar{background:var(--surface);border-bottom:1px solid var(--line)}
 .topbar-in{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-height:68px;display:flex;align-items:center;gap:16px}
 body:has(#main.is-wide) .topbar-in{max-width:1120px}
-.brandlink{display:inline-flex;align-items:center;flex:none;color:var(--brand);border-radius:6px}
-.logo{display:block;height:30px;width:auto}
-.tool-name{display:none;font-family:var(--font-display);font-weight:600;font-size:14px;color:var(--muted);padding-left:16px;border-left:1px solid var(--line);white-space:nowrap}
+.tool-name{font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap}
 .steps{list-style:none;margin:0 0 0 auto;padding:0;display:flex;align-items:center;gap:4px;font-size:14px;font-weight:500;color:var(--muted)}
 .steps li{display:flex;align-items:center;gap:4px;white-space:nowrap}
 .steps li + li::before{content:"";width:14px;height:1.5px;background:var(--line-strong)}
 .step-btn{display:inline-flex;align-items:center;gap:8px;padding:6px 8px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;cursor:default;white-space:nowrap}
 .step-btn b{font-weight:inherit}
-.step-btn span{width:24px;height:24px;border-radius:7px;display:inline-grid;place-items:center;font-family:var(--font-display);font-size:12px;font-weight:700;border:1.5px solid var(--line-strong);color:var(--muted);background:var(--surface)}
+.step-btn span{width:24px;height:24px;border-radius:7px;display:inline-grid;place-items:center;font-family:var(--font);font-size:12px;font-weight:700;border:1.5px solid var(--line-strong);color:var(--muted);background:var(--surface)}
 .step-btn:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
 .steps li.is-open .step-btn{color:var(--brand-ink);cursor:pointer}
 .steps li.is-open .step-btn span{background:var(--brand-tint);border-color:var(--brand);color:var(--brand-ink)}
@@ -223,28 +203,12 @@ body:has(#main.is-wide) .topbar-in{max-width:1120px}
 .steps li.is-current .step-btn{color:var(--ink);font-weight:600}
 .steps li.is-current .step-btn span{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-@media (min-width:981px){body:has(#main.is-wide) .tool-name{display:block}}
-@media (max-width:640px){.step-btn b{display:none}.step-btn{padding:3px}.step-btn span{width:30px;height:30px;font-size:13px}.steps{gap:2px}.steps li + li::before{display:none}.brandlink{flex:0 1 auto;min-width:0}.logo{height:auto;width:150px;max-width:100%}.topbar-in{min-height:60px;gap:12px}}
-
-/* Hero band */
-.hero{position:relative;overflow:hidden;background:var(--hero);color:var(--hero-ink)}
-.hero-mark{position:absolute;top:50%;right:max(-220px,calc(50% - 860px));height:128%;width:auto;transform:translateY(-50%);color:var(--hero-ink);opacity:.3;pointer-events:none}
-.hero-in{position:relative;max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:52px 128px;display:flex;flex-direction:column;gap:16px}
-.hero .eyebrow{align-self:flex-start;font-size:14px;font-weight:600;color:var(--hero-ink);border:1.5px solid var(--hero-line);border-radius:6px;padding:3px 10px}
-.hero h1{font-size:clamp(34px,5.6vw,54px);line-height:1.08;font-weight:800;letter-spacing:-0.01em;color:var(--hero-ink)}
-.hero .sub{font-size:clamp(19px,2.4vw,23px);line-height:1.35;color:var(--hero-ink);max-width:30em}
-.hero-points{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:12px;max-width:36em;counter-reset:pt}
-.hero-points li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;color:var(--hero-soft);line-height:1.45;counter-increment:pt}
-.hero-points li::before{content:counter(pt);width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--cta);color:var(--cta-deep);font-family:var(--font-display);font-weight:700;font-size:14px}
-.hero .fine{font-size:14px;color:var(--hero-soft)}
-@media (max-width:900px){.hero-mark{top:-70px;right:-190px;height:400px;transform:none;opacity:.2}}
-@media (max-width:560px){.hero-in{padding-block:36px 116px}}
+@media (max-width:640px){.step-btn b{display:none}.step-btn{padding:3px}.step-btn span{width:30px;height:30px;font-size:13px}.steps{gap:2px}.steps li + li::before{display:none}.tool-name{display:none}.topbar-in{min-height:60px;gap:12px}}
 
 /* Page */
 .wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px;display:flex;flex-direction:column;gap:28px}
+.wrap{padding-top:28px}
 .wrap.is-wide{max-width:1120px;gap:24px}
-.hero:not([hidden]) + .wrap{position:relative;margin-top:-84px}
-.hero[hidden] + .wrap{padding-top:28px}
 .eyebrow{margin:0;font-size:15px;font-weight:600;color:var(--brand)}
 .banner{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:12px 16px;font-size:15px}
 
@@ -266,7 +230,7 @@ textarea.input{resize:vertical;min-height:120px;line-height:1.5}
 select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237C849A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:38px}
 .help{font-size:14px;color:var(--faint)}
 .field-lg{gap:12px}
-.field-lg > label{font-family:var(--font-display);font-size:clamp(22px,3.4vw,26px);line-height:1.2;font-weight:700}
+.field-lg > label{font-family:var(--font);font-size:clamp(22px,3.4vw,26px);line-height:1.2;font-weight:700}
 .field-lg .input{font-size:19px;padding:14px 15px}
 details.opt summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:var(--brand-ink);border-radius:6px;padding:2px 4px 2px 2px}
 details.opt summary::-webkit-details-marker{display:none}
@@ -288,14 +252,14 @@ details.opt summary .optional{display:inline-block}
 .seg input:focus-visible + span{outline:2px solid var(--brand);outline-offset:2px}
 @media (max-width:520px){.seg.wrap4{grid-template-columns:1fr 1fr}}
 .seg.score{grid-template-columns:repeat(5,48px);max-width:none}
-.seg.score span{min-height:48px;padding:0;font-family:var(--font-display);font-size:18px;font-weight:700}
+.seg.score span{min-height:48px;padding:0;font-family:var(--font);font-size:18px;font-weight:700}
 .seg.score input:checked + span{background:var(--brand);border-color:var(--brand);color:var(--on-brand);box-shadow:none}
 .seg.score label.is-suggested input:not(:checked) + span{border-style:dashed;border-color:var(--brand);color:var(--brand-ink)}
 
 /* Buttons */
-.btn{font-family:var(--font-body);font-size:17px;font-weight:600;line-height:1.2;border-radius:6px;padding:12px 22px;border:1.5px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:background-color .15s,border-color .15s,color .15s}
-.btn-primary{background:var(--cta);border-color:var(--cta);color:var(--on-cta);font-weight:700}
-.btn-primary:hover{background:var(--cta-hover);border-color:var(--cta-hover)}
+.btn{font-family:var(--font);font-size:17px;font-weight:600;line-height:1.2;border-radius:6px;padding:12px 22px;border:1.5px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:background-color .15s,border-color .15s,color .15s}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand);font-weight:700}
+.btn-primary:hover{background:var(--brand-hover);border-color:var(--brand-hover)}
 .btn-secondary{background:var(--surface);border-color:var(--brand);color:var(--brand-ink)}
 .btn-secondary:hover{background:var(--brand-tint)}
 .btn-plain{background:transparent;color:var(--brand);padding:8px 2px;text-decoration:underline;text-underline-offset:3px}
@@ -306,7 +270,6 @@ details.opt summary .optional{display:inline-block}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .btn svg{width:16px;height:16px;flex:none}
-.btn-ai svg{color:var(--cta)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .note{font-size:14px;color:var(--muted)}
 .note.is-error{color:var(--danger)}
@@ -367,7 +330,7 @@ details.opt > .picks{margin-top:14px}
 .cand .field > label{font-size:14px;color:var(--muted)}
 .cand-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;align-self:end;min-height:48px}
 details.instr{gap:0;padding-block:20px}
-details.instr summary{cursor:pointer;font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.instr summary{cursor:pointer;font-family:var(--font);font-size:17px;font-weight:700;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
 details.instr summary::-webkit-details-marker{display:none}
 details.instr summary::after{content:"";width:9px;height:9px;margin-right:4px;border-right:2px solid var(--brand);border-bottom:2px solid var(--brand);transform:rotate(45deg) translateY(-2px);transition:transform .2s;flex:none}
 details.instr[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
@@ -384,7 +347,7 @@ details.instr li::marker,.probes li::marker{color:var(--brand)}
 .label{display:block;font-size:15px;font-weight:600;color:var(--brand);margin:0 0 8px}
 .ask{background:var(--brand-tint);border-radius:10px;padding:16px 18px}
 .ask .label{color:var(--brand-ink)}
-.question{font-family:var(--font-display);font-size:19px;line-height:1.4;font-weight:600;color:var(--ink)}
+.question{font-family:var(--font);font-size:19px;line-height:1.4;font-weight:600;color:var(--ink)}
 .readaloud{border:1.5px dashed var(--line-strong);border-radius:10px;padding:14px 16px}
 .probes ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .notes textarea{min-height:170px;overflow:hidden}
@@ -392,14 +355,14 @@ details.instr li::marker,.probes li::marker{color:var(--brand)}
 .ai-status{font-size:14px;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
 .levels{display:flex;flex-direction:column;gap:14px}
 .level-head{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--lvl);margin-bottom:8px}
-.level-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--lvl);color:var(--on-level);font-family:var(--font-display);font-size:13px;font-weight:700}
+.level-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--lvl);color:var(--on-level);font-family:var(--font);font-size:13px;font-weight:700}
 .level .group{grid-template-columns:minmax(0,1fr);gap:6px}
 .level .row{font-size:15px;padding:10px 12px;--tick:var(--lvl);--tick-ink:var(--on-level);--row-tint:color-mix(in srgb,var(--lvl) 10%,var(--surface))}
 .evidence{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:flex-start}
-.evidence svg{width:12px;height:12px;flex:none;margin-top:4px;color:var(--cta)}
+.evidence svg{width:12px;height:12px;flex:none;margin-top:4px;color:var(--brand)}
 .scorebox{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:14px}
 .suggest{display:flex;align-items:center;gap:14px}
-.suggest-num{flex:none;width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-family:var(--font-display);font-size:28px;font-weight:800;line-height:1;background:var(--lvl,transparent);border:1.5px solid var(--lvl,var(--line-strong));color:var(--faint);font-variant-numeric:tabular-nums}
+.suggest-num{flex:none;width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-family:var(--font);font-size:28px;font-weight:800;line-height:1;background:var(--lvl,transparent);border:1.5px solid var(--lvl,var(--line-strong));color:var(--faint);font-variant-numeric:tabular-nums}
 .suggest[style*="--lvl"] .suggest-num{color:var(--on-level)}
 .suggest-text{display:flex;flex-direction:column;gap:2px;min-width:0}
 .suggest-text strong{font-size:17px;font-weight:700;color:var(--ink)}
@@ -436,30 +399,12 @@ details.instr li::marker,.probes li::marker{color:var(--brand)}
 .tbl .c{text-align:center;width:120px}
 .tbl tr.total td{font-weight:700;color:var(--ink);border-bottom:0}
 @media (max-width:520px){.tbl th,.tbl td{padding-left:6px;padding-right:6px}.tbl .c{width:76px}}
-.pill{display:inline-grid;place-items:center;min-width:32px;height:30px;padding:0 9px;border-radius:8px;font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--on-level);background:var(--lvl);font-variant-numeric:tabular-nums}
+.pill{display:inline-grid;place-items:center;min-width:32px;height:30px;padding:0 9px;border-radius:8px;font-family:var(--font);font-size:15px;font-weight:700;color:var(--on-level);background:var(--lvl);font-variant-numeric:tabular-nums}
 .pill.empty{background:transparent;color:var(--faint)}
 .pill.outline{background:transparent;color:var(--lvl);box-shadow:inset 0 0 0 1.5px var(--lvl)}
 .subhead{font-size:19px;font-weight:700}
 .more{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center}
-.second-opinion{text-align:center;color:var(--muted);font-size:16px;line-height:1.5;max-width:62ch;margin:0 auto}
-.second-opinion a{font-weight:700;overflow-wrap:anywhere}
-
-/* Contact band and footer */
-.cta{position:relative;overflow:hidden;background:var(--hero);color:var(--hero-ink);border-radius:14px;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.cta > *{position:relative}
-.cta .cta-mark{position:absolute;top:50%;right:-48px;height:170%;width:auto;transform:translateY(-50%);color:var(--hero-ink);opacity:.3;pointer-events:none}
-.cta .eyebrow{color:var(--hero-soft)}
-.cta h2{font-size:clamp(24px,3.2vw,30px);line-height:1.15;font-weight:800;color:var(--hero-ink)}
-.cta p{color:var(--hero-soft);max-width:58ch}
-.cta-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:8px}
-.contact{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:15px}
-.email{font-weight:700;color:var(--hero-ink);user-select:all;overflow-wrap:anywhere}
-.cta .btn-plain,.cta .link{color:var(--hero-ink)}
-.cta .btn:focus-visible,.cta a:focus-visible{outline-color:var(--hero-ink)}
 .foot{display:flex;flex-direction:column;gap:10px;color:var(--muted);font-size:14px;line-height:1.55;max-width:76ch}
-.foot strong{color:var(--ink);font-weight:700}
-.foot details.opt summary{font-size:14px;color:var(--muted)}
-.foot-body{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 
 /* Dialog and toast */
 .scrim{position:fixed;inset:0;background:var(--scrim);display:grid;place-items:center;z-index:50;padding:max(16px,env(safe-area-inset-left,0px))}
@@ -472,14 +417,9 @@ details.instr li::marker,.probes li::marker{color:var(--brand)}
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="ps-mark" viewBox="0 0 40.87 48"><path fill="currentColor" fill-rule="evenodd" d="M40.87 36L20.68 47.59L20.43 47.7L20.19 47.59L0 36L0 12.38L.5 12.1L20.21 .97L20.68 .7L21.16 .97L40.87 12.1L40.87 36ZM20.68 1.83L1 12.95L1 12.94V35.42L20.43 46.58L39.87 35.42V12.67L20.68 1.83Z"/><path fill="currentColor" fill-rule="evenodd" d="M21.45 1.45L30.7 17.39L40.04 12.03L40.49 12.91L31.2 18.25L40.84 34.84L40.83 35.76H20.93V47.16H19.94V35.76H0V34.9L.08 34.76L9.67 18.25L.21 12.82L.85 12.04L10.16 17.39L19.43 1.43L21.45 1.45ZM39.64 34.76L30.61 19.21L21.59 34.76H39.64ZM1.23 34.76H19.28L10.26 19.21L1.23 34.76ZM20.43 1.68L11.3 17.41H29.57L20.43 1.68ZM10.96 18.42L20.43 34.74L29.91 18.42H10.96Z"/><path fill="currentColor" d="M39.5 11.9h1v1h-1zM20.8 12.4h1v1h-1zM19.8 11.3h1v1h-1zM1.1 34.7h1v1h-1zM18.2 14.3h1v1h-1zM18 11.5h1v1h-1zM17.3 15.8h1v1h-1zM16.2 17.7h1v1h-1zM16 11.5h1v1h-1zM15.3 19.3h1v1h-1zM14.2 21.1h1v1h-1zM14.1 11.5h1v1h-1zM13.3 22.7h1v1h-1zM12.2 24.6h1v1h-1zM12.1 11.5h1v1h-1zM11.3 26.1h1v1h-1zM10.9 30.8h1v1h-1zM11.9 32.5h1v1h-1zM12.8 28.7h1v1h-1zM12.9 34.2h1v1h-1zM13.9 36h1v1h-1zM14.8 28.7h1v1h-1zM14.9 37.7h1v1h-1zM15.9 39.4h1v1h-1zM16.8 28.7h1v1h-1zM16.9 41.2h1v1h-1zM17.9 42.9h1v1h-1zM18.8 28.7h1v1h-1zM19 44.8h1v1h-1zM10.2 28.8h1v1h-1zM10.4 28.5h1v1h-1zM10.1 11.5h1v1h-1zM9.2 27.4h1v1h-1zM8 30.6h1v1h-1zM8 25.7h1v1h-1zM8.1 11.5h1v1h-1zM7.2 23.9h1v1h-1zM6.3 31.6h1v1h-1zM6.1 22.3h1v1h-1zM6.1 11.5h1v1h-1zM5.2 20.4h1v1h-1zM4.6 32.6h1v1h-1zM4.1 18.8h1v1h-1zM4.1 11.5h1v1h-1zM2.8 33.7h1v1h-1zM3.3 16.9h1v1h-1zM2.1 15.3h1v1h-1zM1.1 13.6h1v1h-1zM2.1 11.5h1v1h-1zM19.2 12.6h1v1h-1zM20 10h1v1h-1zM20 8h1v1h-1zM20 6h1v1h-1zM19.8 1.8h1v1h-1zM20 4h1v1h-1zM19.9 46.3h1v1h-1zM20.7 44.6h1v1h-1zM21.8 42.9h1v1h-1zM22.8 41.2h1v1h-1zM23.7 39.4h1v1h-1zM24.7 37.7h1v1h-1zM25.7 36h1v1h-1zM26.7 34.3h1v1h-1zM27.7 32.5h1v1h-1zM28.7 30.8h1v1h-1zM28.8 26.2h1v1h-1zM28 11.5h1v1h-1zM27.8 24.5h1v1h-1zM27 28.9h1v1h-1zM26.8 22.7h1v1h-1zM26 11.5h1v1h-1zM25.8 21h1v1h-1zM25 28.9h1v1h-1zM24.8 19.3h1v1h-1zM24 11.5h1v1h-1zM23.8 17.6h1v1h-1zM23 28.9h1v1h-1zM22.8 15.9h1v1h-1zM22 11.5h1v1h-1zM20.8 28.9h1v1h-1zM21.8 14.2h1v1h-1zM29.7 28.9h1v1h-1zM29.4 28.6h1v1h-1zM29.8 11.3h1v1h-1zM30.6 27.4h1v1h-1zM31.7 30.5h1v1h-1zM31.9 25.6h1v1h-1zM32 11.5h1v1h-1zM32.7 23.8h1v1h-1zM33.4 31.5h1v1h-1zM33.6 22.2h1v1h-1zM33.8 11.3h1v1h-1zM34.7 20.3h1v1h-1zM35.1 32.5h1v1h-1zM35.6 18.8h1v1h-1zM36.8 33.5h1v1h-1zM35.8 11.3h1v1h-1zM36.8 17h1v1h-1zM37.5 15.3h1v1h-1zM38.5 34.5h1v1h-1zM37.8 11.3h1v1h-1zM38.8 13.5h1v1h-1z"/></symbol><symbol id="ps-wire" viewBox="-1 -1 42.9 50.3"><g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path vector-effect="non-scaling-stroke" stroke-width="1.6" d="M20.43 .9L40.4 12.2V35.5L20.43 47.4L.5 35.5V12.2ZM20.43 .9L10.6 17.9M20.43 .9L30.3 17.9M10.6 17.9H30.3M10.6 17.9L.5 12.2M30.3 17.9L40.4 12.2M10.6 17.9L.5 35.5M30.3 17.9L40.4 35.5M10.6 17.9L20.43 35.5L30.3 17.9M.5 35.5H40.4M20.43 35.5V47.4"/><path vector-effect="non-scaling-stroke" stroke-width="1.2" stroke-dasharray="2 7" d="M.5 12.2H40.4M20.43 .9V12.2M20.43 12.2L10.6 29.4M20.43 12.2L30.3 29.4M10.6 29.4H30.3M10.6 29.4L20.43 47.4L30.3 29.4M10.6 29.4L.5 12.2M30.3 29.4L40.4 12.2M10.6 29.4L.5 35.5M30.3 29.4L40.4 35.5"/></g></symbol></defs></svg>
-
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brandlink" href="https://people-strategies.com/" target="_blank" rel="noopener" aria-label="People Strategies website">
-      <svg class="logo" viewBox="0 0 300 48" role="img" aria-label="People Strategies"><use href="#ps-mark" width="40.87" height="48"/><path fill="currentColor" d="M63.9 23.1H59.2V31.8H56.8V9.7H64.2C69.7 9.7 72 12.9 72 16.3C72 18.2 71.3 19.9 70 21.1C68.7 22.4 66.5 23.1 63.9 23.1ZM64.1 11.9H59.2V21H63.9C65.9 21 67.5 20.4 68.4 19.5C69.2 18.6 69.7 17.5 69.7 16.4C69.7 14.2 68.4 11.9 64.1 11.9ZM88.9 24.9H76.7C76.8 26.4 77.3 27.6 78.4 28.6C79.4 29.6 80.6 30.1 82.1 30.1C84.4 30.1 86.1 29 86.8 26.9L88.7 27.5C88.3 28.9 87.5 30 86.3 30.8C85.1 31.6 83.7 32 82.1 32C80.7 32 79.4 31.7 78.2 31C77 30.3 76.1 29.3 75.5 28.1C74.8 27 74.5 25.7 74.5 24.2C74.5 22.9 74.8 21.6 75.4 20.4C76 19.2 76.9 18.3 78 17.5C79.2 16.8 80.5 16.4 81.8 16.4C83.3 16.4 84.6 16.8 85.7 17.5C86.8 18.1 87.6 19.1 88.2 20.2C88.7 21.4 89 22.7 89 24.2C89 24.3 89 24.6 88.9 24.9ZM76.7 23H86.7C86.6 21.7 86.1 20.5 85.2 19.7C84.4 18.8 83.2 18.4 81.8 18.4C80.5 18.4 79.4 18.8 78.4 19.7C77.5 20.7 76.9 21.8 76.7 23ZM99.4 32C98 32 96.7 31.7 95.5 31C94.3 30.3 93.4 29.4 92.7 28.2C92 27 91.7 25.7 91.7 24.3C91.7 22.1 92.4 20.2 93.9 18.7C95.4 17.2 97.3 16.4 99.5 16.4C103.8 16.3 107.4 20 107.3 24.2C107.4 28.6 103.8 32.1 99.4 32ZM99.5 30.1C101.1 30.1 102.4 29.5 103.5 28.4C104.5 27.3 105 25.9 105 24.3C105 22.7 104.5 21.3 103.5 20.1C102.4 19 101.1 18.4 99.4 18.4C97.8 18.4 96.5 19 95.5 20.1C94.4 21.2 93.9 22.6 93.9 24.2C93.9 27.3 96.3 30.1 99.5 30.1ZM126.4 24.2C126.4 27 125.2 29.4 123 30.9C121.9 31.6 120.6 32 119.2 32C116.8 32 114.8 30.9 113.4 28.7V39.2H111.2V16.7H113.4V20C114.9 17.6 116.9 16.4 119.2 16.4C121.3 16.4 123.2 17.4 124.4 18.9C125.6 20.3 126.4 22.3 126.4 24.2ZM118.8 30.1C120.4 30.1 121.7 29.5 122.7 28.4C123.6 27.3 124.1 25.9 124.1 24.3C124.1 22.2 123.3 20.3 121.6 19.2C120.8 18.7 119.9 18.4 118.8 18.4C115.7 18.3 113.3 21.2 113.4 24.2C113.4 25.8 113.9 27.2 114.9 28.3C115.9 29.5 117.2 30.1 118.8 30.1ZM130.3 31.8V8.8H132.5V31.8H130.3ZM150.9 24.9H138.6C138.7 26.4 139.2 27.6 140.3 28.6C141.3 29.6 142.6 30.1 144 30.1C146.3 30.1 148 29 148.7 26.9L150.7 27.5C150.2 28.9 149.4 30 148.2 30.8C147 31.6 145.6 32 144.1 32C142.6 32 141.3 31.7 140.1 31C138.9 30.3 138 29.3 137.4 28.1C136.7 27 136.4 25.7 136.4 24.2C136.4 22.9 136.7 21.6 137.3 20.4C137.9 19.2 138.8 18.3 140 17.5C141.1 16.8 142.4 16.4 143.8 16.4C145.2 16.4 146.6 16.8 147.7 17.5C148.8 18.1 149.6 19.1 150.1 20.2C150.6 21.4 150.9 22.7 150.9 24.2C150.9 24.3 150.9 24.6 150.9 24.9ZM138.6 23H148.7C148.5 21.7 148 20.5 147.1 19.7C146.3 18.8 145.2 18.4 143.8 18.4C142.4 18.4 141.3 18.8 140.4 19.7C139.4 20.7 138.8 21.8 138.6 23ZM169.3 32C167.2 32 165.2 31.2 163.9 30C162.6 28.9 161.7 27.3 161.5 25.7L163.7 25.1C163.9 26.4 164.6 27.5 165.7 28.4C166.8 29.3 168 29.8 169.3 29.8C170.6 29.8 171.8 29.5 172.8 28.8C173.7 28.2 174.3 27.1 174.3 25.8C174.3 24.2 173.5 23.2 172.5 22.6C171.7 22.2 171.1 22 170.3 21.9L167.4 21.3C166.8 21.2 166.2 21 165.5 20.7C164.8 20.3 164.2 19.9 163.6 19.4C162.6 18.4 162.1 17.1 162.1 15.6C162.1 14.4 162.4 13.3 163.1 12.3C163.8 11.4 164.6 10.7 165.7 10.2C166.8 9.7 167.9 9.4 169.1 9.4C173.9 9.4 176 12.4 176.5 14.7L174.3 15.4C174 13.8 172.5 11.6 169.1 11.6C166.7 11.5 164.4 13.2 164.4 15.5C164.4 17.2 165.5 18.6 167.7 19L170.5 19.5C172.4 19.9 173.8 20.5 174.8 21.5C175.5 22.1 176 22.8 176.3 23.5C176.6 24.3 176.7 24.9 176.7 25.5C176.7 29.4 173.5 32.1 169.3 32ZM186.1 31.9C182.8 31.9 181.8 30.1 181.8 27.9V18.7H179V16.7H181.8V12.4H184V16.7H187.8V18.7H184V27.8C184 29.2 184.8 30 186.5 30C187 30 187.4 29.9 187.8 29.8V31.7C187.3 31.8 186.8 31.9 186.1 31.9ZM191.6 16.7H193.7V19.7C194.5 18.2 195.7 17.2 196.9 16.8C197.4 16.6 198 16.5 198.6 16.5C199 16.5 199.2 16.5 199.4 16.5V18.9C199.1 18.8 198.8 18.8 198.5 18.8C194.9 18.8 193.8 21.7 193.8 24.4V31.8H191.6V16.7ZM207.3 23.1H211.5V22.1C211.5 19.7 210.2 18.4 207.6 18.4C206.4 18.4 205.4 18.8 204.8 19.4C204.2 20 203.8 20.7 203.7 21.5L201.5 21C201.6 20.3 202.3 18.8 203.7 17.7C204.6 17 206.1 16.4 207.7 16.4C210.5 16.4 212.3 17.5 213.2 19.6C213.5 20.3 213.7 21.1 213.7 22V26.3C213.7 28.8 213.8 30.7 213.9 31.8H211.7C211.6 31.1 211.5 30.2 211.5 29.1C210.2 31.1 208.6 32 206.4 32C204.9 32 203.6 31.6 202.7 30.8C201.8 30 201.3 28.9 201.3 27.6V27.4C201.3 24.2 204.6 23.1 207.3 23.1ZM211.5 25.4V24.9H207.3C206.4 24.9 205.6 25 204.8 25.4C204 25.7 203.5 26.5 203.5 27.4C203.5 28.3 203.8 28.9 204.5 29.4C205.1 29.9 205.8 30.1 206.8 30.1C208.1 30.1 209.3 29.7 210.2 28.8C211 27.9 211.5 26.8 211.5 25.4ZM223.8 31.9C220.5 31.9 219.5 30.1 219.5 27.9V18.7H216.7V16.7H219.5V12.4H221.7V16.7H225.5V18.7H221.7V27.8C221.7 29.2 222.5 30 224.1 30C224.7 30 225.1 29.9 225.5 29.8V31.7C225 31.8 224.5 31.9 223.8 31.9ZM242.6 24.9H230.4C230.5 26.4 231 27.6 232.1 28.6C233.1 29.6 234.4 30.1 235.8 30.1C238.1 30.1 239.8 29 240.5 26.9L242.5 27.5C242 28.9 241.2 30 240 30.8C238.8 31.6 237.4 32 235.8 32C234.4 32 233.1 31.7 231.9 31C230.7 30.3 229.8 29.3 229.2 28.1C228.5 27 228.2 25.7 228.2 24.2C228.2 22.9 228.5 21.6 229.1 20.4C229.7 19.2 230.6 18.3 231.8 17.5C232.9 16.8 234.2 16.4 235.5 16.4C237 16.4 238.3 16.8 239.4 17.5C240.5 18.1 241.4 19.1 241.9 20.2C242.4 21.4 242.7 22.7 242.7 24.2C242.7 24.3 242.7 24.6 242.6 24.9ZM230.4 23H240.4C240.3 21.7 239.8 20.5 238.9 19.7C238.1 18.8 236.9 18.4 235.5 18.4C234.2 18.4 233.1 18.8 232.2 19.7C231.2 20.7 230.6 21.8 230.4 23ZM258.4 31.6V28.4C257 30.7 255 31.8 252.5 31.8C251.1 31.8 249.9 31.5 248.8 30.8C247.7 30.1 246.8 29.1 246.3 28C245.7 26.8 245.4 25.6 245.4 24.2C245.4 22.8 245.7 21.6 246.3 20.4C246.8 19.3 247.7 18.3 248.8 17.6C249.9 16.8 251.1 16.4 252.5 16.4C253.9 16.4 255.2 16.8 256.1 17.5C257.1 18.2 257.7 18.9 258.4 19.9V16.7H260.6V31.4C260.6 34 259.9 36 258.4 37.3C257 38.6 255.1 39.3 252.7 39.3C250.8 39.3 249.2 38.8 247.9 37.8C246.6 36.8 245.7 35.6 245.5 34.1L247.5 33.5C247.8 35 249.2 37.4 252.7 37.4C254.3 37.4 255.6 37 256.7 36C257.7 35.2 258.4 33.6 258.4 31.6ZM253 29.9C254.5 29.9 255.8 29.3 256.8 28.2C257.9 27.1 258.4 25.7 258.4 24.1C258.4 21.2 256 18.3 253 18.4C251.3 18.4 250 19 249.1 20C248.1 21.1 247.7 22.5 247.7 24.2C247.6 27.3 249.7 29.9 253 29.9ZM265.5 12.5C265.2 12.2 265 11.8 265 11.3C265 10.9 265.2 10.5 265.5 10.1C265.8 9.8 266.2 9.7 266.7 9.7C267.2 9.7 267.6 9.8 267.9 10.1C268.2 10.5 268.3 10.9 268.3 11.3C268.3 11.8 268.2 12.2 267.9 12.5C267.6 12.8 267.2 13 266.7 13C266.2 13 265.8 12.8 265.5 12.5ZM265.6 31.8V16.7H267.8V31.8H265.6ZM286.2 24.9H273.9C274 26.4 274.6 27.6 275.6 28.6C276.6 29.6 277.9 30.1 279.3 30.1C281.6 30.1 283.3 29 284 26.9L286 27.5C285.6 28.9 284.7 30 283.5 30.8C282.3 31.6 280.9 32 279.4 32C277.9 32 276.6 31.7 275.4 31C274.3 30.3 273.3 29.3 272.7 28.1C272 27 271.7 25.7 271.7 24.2C271.7 22.9 272 21.6 272.6 20.4C273.3 19.2 274.1 18.3 275.3 17.5C276.4 16.8 277.7 16.4 279.1 16.4C280.6 16.4 281.9 16.8 283 17.5C284.1 18.1 284.9 19.1 285.4 20.2C286 21.4 286.2 22.7 286.2 24.2C286.2 24.3 286.2 24.6 286.2 24.9ZM274 23H284C283.8 21.7 283.3 20.5 282.5 19.7C281.6 18.8 280.5 18.4 279.1 18.4C277.8 18.4 276.7 18.8 275.7 19.7C274.7 20.7 274.1 21.8 274 23ZM300 27.5C300 28.8 299.5 29.9 298.4 30.7C297.4 31.6 296.1 32 294.6 32C292.2 32 290.6 31 289.8 29.8C289.2 29 289 28.3 288.9 27.5L290.9 27C291.1 28.4 292.2 30.1 294.6 30.1C295.5 30.1 296.2 29.9 296.8 29.4C297.4 29 297.7 28.4 297.7 27.6C297.7 27 297.5 26.5 297 26.2C296.5 25.8 295.9 25.5 295.3 25.4L293 24.9C290.5 24.3 289.2 23 289.2 20.9C289.2 19.4 290 18.1 291.1 17.4C292.1 16.8 293.3 16.4 294.3 16.4C296.6 16.5 298.1 17.3 298.9 18.4C299.4 19.2 299.7 19.8 299.8 20.5L297.8 21C297.6 20.4 297.4 20 296.9 19.3C296.4 18.7 295.5 18.4 294.3 18.4C293.5 18.4 292.8 18.6 292.3 19.1C291.7 19.5 291.4 20.1 291.4 20.8C291.4 22 292.3 22.5 293.6 22.8L296 23.4C298 23.8 300 25.1 300 27.5Z"/></svg>
-    </a>
-    <span class="tool-name">Structured Interview Maker</span>
+    <span class="tool-name">Interview Guide</span>
     <ol class="steps" id="steps" aria-label="Steps">
       <li data-step="1" class="is-current"><button type="button" class="step-btn" data-go="1" aria-label="Step 1, Job"><span>1</span><b>Job</b></button></li>
       <li data-step="2"><button type="button" class="step-btn" data-go="2" aria-label="Step 2, What matters" disabled><span>2</span><b>What matters</b></button></li>
@@ -490,15 +430,6 @@ details.instr li::marker,.probes li::marker{color:var(--brand)}
     <span class="sr" id="stepMobile" role="status">Step 1 of 4</span>
   </div>
 </header>
-
-<section class="hero" id="hero" aria-labelledby="heroTitle">
-  <svg class="hero-mark" viewBox="-1 -1 42.9 50.3" aria-hidden="true"><use href="#ps-wire" x="-1" y="-1" width="42.9" height="50.3"/></svg>
-  <div class="hero-in">
-    <p class="eyebrow">Free hiring tool</p>
-    <h1 id="heroTitle">Structured Interview Maker</h1>
-    <p class="sub">Type a job title. Get the questions to ask every candidate and a rating scale for every answer.</p>
-  </div>
-</section>
 
 <main class="wrap" id="main">
   <div id="availability" class="banner" role="status" hidden></div>
@@ -534,7 +465,7 @@ details.instr li::marker,.probes li::marker{color:var(--brand)}
       <p id="roleLine"></p>
     </div>
     <div id="s2loading" class="working" hidden>
-      <div class="working-row"><span class="spinner" aria-hidden="true"></span><p>Claude is working out what this job comes down to. This takes a few seconds. If Claude asks for permission first, choose Allow.</p></div>
+      <div class="working-row"><span class="spinner" aria-hidden="true"></span><p>Waiting for your assistant to work out what this job comes down to.</p></div>
       <button type="button" class="btn btn-secondary btn-sm" id="stopAnalysis">Stop</button>
     </div>
     <div id="s2error" class="working" hidden>
@@ -578,7 +509,7 @@ details.instr li::marker,.probes li::marker{color:var(--brand)}
           <div class="card-head">
             <p class="eyebrow">Draft interview</p>
             <h2 id="rvTitle"></h2>
-            <p>Read it through. Ask Claude to change any question, follow-up or rating scale. When it reads right, finalize it.</p>
+            <p>Read it through. Ask for a change to any question, follow-up or rating scale. When it reads right, finalize it.</p>
           </div>
           <button type="button" class="btn btn-primary" id="finalize">Finalize the guide</button>
         </div>
@@ -647,7 +578,6 @@ details.instr li::marker,.probes li::marker{color:var(--brand)}
           <div class="table-wrap"><table class="tbl" id="compareTable"></table></div>
         </div>
       </div>
-      <p class="second-opinion" id="secondOpinion">Want a second opinion? Email your guide to <a href="mailto:David@people-strategies.com?subject=Second%20opinion%20on%20my%20interview%20guide" target="_blank" rel="noopener">David@people-strategies.com</a> and I'll send back what I would change.</p>
       <div class="more">
         <button type="button" class="btn btn-plain" id="toFinalize">Change a question</button>
         <button type="button" class="btn btn-plain" id="editAnswers">Change what it covers</button>
@@ -657,27 +587,9 @@ details.instr li::marker,.probes li::marker{color:var(--brand)}
     </div>
   </section>
 
-  <aside class="cta" id="cta" aria-labelledby="ctaTitle" hidden>
-    <svg class="cta-mark" viewBox="-1 -1 42.9 50.3" aria-hidden="true"><use href="#ps-wire" x="-1" y="-1" width="42.9" height="50.3"/></svg>
-    <p class="eyebrow">People Strategies</p>
-    <h2 id="ctaTitle">Want help putting the guide to work?</h2>
-    <p>Dave Dubin trains interviewers to use guides like this one. Once you have enough hires, he can also check whether higher interview scores go with better performance on the job.</p>
-    <div class="cta-actions">
-      <a class="btn btn-primary" href="https://app.reclaim.ai/m/david-people-strategies/30-minute-call-with-dave" target="_blank" rel="noopener">Book a 30-Minute Call</a>
-      <div class="contact"><span class="email" id="emailText">David@People-Strategies.com</span><button type="button" class="btn btn-plain btn-sm" id="copyEmail">Copy email</button><a class="link" href="https://people-strategies.com/" target="_blank" rel="noopener">people-strategies.com</a></div>
-    </div>
-  </aside>
-
   <footer class="foot">
-    <details class="opt" id="about">
-      <summary>About this tool and your data</summary>
-      <div class="foot-body">
-        <p><strong>Who built this.</strong> Dave Dubin holds a PhD in Industrial and Organizational Psychology and has built pre-hire assessments, structured interviews and selection systems for about 15 years. His advisor and mentor, Jim Campion, was one of the early researchers on structured interviewing.</p>
-        <p><strong>Why structured interviews.</strong> In a 2022 re-analysis of decades of hiring research, structured interviews had the strongest link to job performance of any hiring method studied (Sackett, Zhang, Berry and Lievens, Journal of Applied Psychology).</p>
-        <p><strong>How scoring works.</strong> Claude checks only the behaviors your notes give evidence for and shows the words it relied on. The suggested score comes from the boxes that are checked, and the interviewer chooses the final score.</p>
-        <p><strong>Your data.</strong> Notes and scores stay in this browser. This copy of the tool is a file on your computer. It does not call an AI and sends nothing anywhere. When a step needs an AI, it shows you the text to copy into your own assistant, so you see everything that leaves the page. Your guide, notes and company context are saved in this browser only. The candidate's name from the name field is never sent.</p>
-      </div>
-    </details>
+    <p>Method by Dave Dubin, PhD, of People Strategies, from the <a href="https://people-strategies.com/structured-interview-maker/" target="_blank" rel="noopener">Structured Interview Maker</a>.</p>
+    <p>Your guide, notes and scores stay in this browser. This page sends nothing anywhere. When a step needs an AI, it shows you the text to copy into your own assistant.</p>
   </footer>
 </main>
 
@@ -770,8 +682,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     'Score each question right after the interview, before you compare notes with anyone. Most candidates fall between 2 and 4.',
   ];
   const KEEP = 'Keep the scorecards. Once you have enough hires, you can check whether higher interview scores go with better performance on the job.';
-  const MADE = 'Made with the Structured Interview Maker from People Strategies (people-strategies.com).';
-  const SECOND = 'Want a second opinion? Email your guide to David@people-strategies.com and I\'ll send back what I would change.';
+  const CREDIT = 'Method by Dave Dubin, PhD, of People Strategies (people-strategies.com).';
   const ICON_CHECK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.3l2.4 2.4 5.2-5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const ICON_SPARK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0l1.6 4.4L14 6l-4.4 1.6L8 12 6.4 7.6 2 6l4.4-1.6zM13 10l.8 2.2L16 13l-2.2.8L13 16l-.8-2.2L10 13l2.2-.8z"/></svg>';
   const ICON_PLUS = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M1.5 6h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
@@ -867,7 +778,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   $('#confirmYes').addEventListener('click', () => { $('#confirm').hidden = true; const f = confirmAction; confirmAction = null; if (f) f(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#confirm').hidden) { $('#confirm').hidden = true; confirmAction = null; } });
 
-  /* Claude runtime */
+  /* Assistant (copy and paste) and downloads */
   const useCap = (name) => {
     try { return (window.claude && typeof window.claude.use === 'function') ? Promise.resolve(window.claude.use(name)).catch(() => null) : Promise.resolve(null); }
     catch (e) { return Promise.resolve(null); }
@@ -884,28 +795,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (sampleFn === null) { box.textContent = 'The tool is not available right now. Try again later.'; box.hidden = false; }
     else box.hidden = true;
   }
-  const ERR = {
-    daily_limit: 'You have reached today\'s limit for this free tool. Try again tomorrow.',
-    monthly_limit: 'This free tool has reached its limit for this month. Try again next month.',
-    unavailable: 'The tool is not available right now. Try again later.',
-    no_key: 'Add your Claude API key first. Open Settings at the top of the page.',
-    bad_key: 'Claude did not accept that API key. Open Settings and check it.',
-    busy: 'Claude is busy right now. Wait a minute, then try again.',
-    network: 'Could not reach the tool. Check your connection and try again.',
-    forbidden: 'This request could not be sent. Reload the page and try again.',
-    not_granted: 'This page needs your OK to use Claude on your account. Reload the page and choose Allow when Claude asks.',
-    sampling_disabled: 'Claude is not available on this account.',
-    capability_disabled: 'Claude is not available in this view. Open the page in claude.ai and try again.',
-    not_declared: 'Claude is not available in this view. Open the page in claude.ai and try again.',
-    capability_removed: 'This view of Claude is out of date. Reload the page or update the app.',
-    rate_limited: 'You have reached a Claude usage limit for now. Wait a few minutes, then try again.',
-    session_expired: 'Your Claude session has expired. Sign in again, then try again.',
-    prompt_too_large: 'There is too much text to send. Shorten the job description or notes and try again.',
-    refused: 'Claude could not do this one. Reword the text and try again.',
-    empty_completion: 'Claude sent back an empty answer. Try again.',
-    invalid_json: 'The answer came back incomplete. Try again.',
-  };
-  const errText = (e) => ERR[e && e.code] || (e && e.code === 'api' && e.message ? 'Claude sent back an error: ' + e.message : 'Something went wrong while reaching Claude. Try again.');
+  const errText = (e) => (e && e.code === 'invalid_json') ? 'That reply could not be read. Copy the whole reply and try again.' : 'Something went wrong. Try again.';
   let ctl = null;
 
   /* Prompts */
@@ -1018,8 +908,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     state.step = n;
     save();
     [1, 2, 3, 4].forEach((k) => { $('#step' + k).hidden = n !== k; });
-    $('#hero').hidden = n !== 1;
-    $('#cta').hidden = n !== 4;
     $('#main').classList.toggle('is-wide', n === 4);
     document.querySelectorAll('#steps li').forEach((li) => {
       const s = Number(li.dataset.step);
@@ -1098,10 +986,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     runAnalysis(key);
   });
 
-  /* Quick job analysis: Claude proposes what the job comes down to, job-specific and general, with its top picks checked, and the user confirms. */
+  /* Quick job analysis: the assistant proposes what the job comes down to, job-specific and general, with its top picks checked, and the user confirms. */
   async function runAnalysis(key) {
     const s = await getSample();
-    if (!s) { msg('#s1msg', 'Sign in to Claude to continue.', true); return; }
+    if (!s) { msg('#s1msg', 'This step is not available. Reload the page.', true); return; }
     state.analysis = null;
     state.picks = [];
     state.custom = [];
@@ -1181,7 +1069,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const groupOf = (label, comps, extra) => (comps.length || extra ? h('div', { class: 'pick-group' }, [label ? h('p', { class: 'pick-label', text: label }) : null, h('div', { class: 'group' }, [...comps.map(tile), extra || null])]) : null);
     const box = $('#compOpts'), more = $('#moreOpts');
     box.innerHTML = ''; more.innerHTML = '';
-    /* The ones Claude would build on show first. The rest wait behind one link. */
+    /* The ones the assistant would build on show first. The rest wait behind one link. */
     [groupOf(KIND_LABEL.job, a.job.filter((c) => start.has(c.name))), groupOf(KIND_LABEL.general, a.general.filter((c) => start.has(c.name)))].forEach((g) => { if (g) box.append(g); });
     const restJob = a.job.filter((c) => !start.has(c.name)), restGen = a.general.filter((c) => !start.has(c.name)), own = ownComps();
     const input = h('input', { type: 'text', maxlength: '80', placeholder: 'Add your own', 'aria-label': 'Add your own', id: 'addComp' });
@@ -1246,7 +1134,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
   async function runGuide(fresh) {
     const s = await getSample();
-    if (!s) { msg('#s2msg', 'Sign in to Claude to continue.', true); return; }
+    if (!s) { msg('#s2msg', 'This step is not available. Reload the page.', true); return; }
     const chosen = chosenComps();
     const n = chosen.length;
     if (n < PICK_MIN) { toPicks(); return; }
@@ -1264,7 +1152,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const data = await s.json(promptGuide(chosen), opts);
       const g = normalizeGuide(data);
       if (!g.comps.length) throw { code: 'invalid_json' };
-      /* Carry over which kind each competency is: by name, or by position when Claude kept the count. */
+      /* Carry over which kind each competency is: by name, or by position when the assistant kept the count. */
       g.comps.forEach((c, i) => { const m = chosen.find((x) => x.name.toLowerCase() === c.name.toLowerCase()) || (g.comps.length === chosen.length ? chosen[i] : null); c.kind = m ? m.kind : ''; });
       g.final = false;
       state.guide = g;
@@ -1311,7 +1199,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
   const entriesOf = (g) => [...g.comps.map((item, i) => ({ key: 'q' + (i + 1), item, label: 'Competency ' + (i + 1), isRjp: false })), ...(g.rjp ? [{ key: 'rjp', item: g.rjp, label: 'Final question', isRjp: true }] : [])];
 
-  /* Finalize: read the draft, change any part with Claude, then lock it in. Downloads come after this step. */
+  /* Finalize: read the draft, change any part with the assistant, then lock it in. Downloads come after this step. */
   const DIFFERENT = 'Write a different question that comes at this from another angle, with probes and anchors to match.';
   const undoStore = {};
   const entryOf = (key) => entriesOf(state.guide).find((x) => x.key === key);
@@ -1340,7 +1228,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       it.probes.length ? h('div', { class: 'probes' }, [h('span', { class: 'label', text: 'Follow-up probes' }), h('ul', null, it.probes.map((t) => h('li', { text: t })))]) : null,
       h('details', { class: 'opt rv-anchors' }, [h('summary', { text: 'Rating scale, 5 to 1' }), levels]),
       h('div', { class: 'rv-revise' }, [
-        h('label', { class: 'label', for: 'rv-in-' + k, text: 'Ask Claude to change this' }),
+        h('label', { class: 'label', for: 'rv-in-' + k, text: 'Ask your assistant to change this' }),
         h('div', { class: 'rv-row' }, [input, go]),
         h('div', { class: 'rv-more' }, [other]),
         h('div', { class: 'rv-status', id: 'rv-status-' + k, 'aria-live': 'polite' }),
@@ -1371,11 +1259,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const status = $('#rv-status-' + key);
       status.classList.remove('is-error');
       status.innerHTML = '';
-      if (!s) { status.classList.add('is-error'); status.textContent = 'Sign in to Claude to continue.'; return; }
+      if (!s) { status.classList.add('is-error'); status.textContent = 'This step is not available. Reload the page.'; return; }
       const e = entryOf(key);
       reviewControls().forEach((c) => { c.disabled = true; });
       const stop = h('button', { type: 'button', class: 'btn btn-plain btn-sm', text: 'Stop' });
-      status.append(h('span', { class: 'spinner sm', 'aria-hidden': 'true' }), h('span', { text: 'Claude is revising this. It takes a few seconds.' }), stop);
+      status.append(h('span', { class: 'spinner sm', 'aria-hidden': 'true' }), h('span', { text: 'Waiting for your assistant.' }), stop);
       ctl = new AbortController();
       stop.addEventListener('click', () => { if (ctl) ctl.abort(); });
       busy = true; updateStepNav();
@@ -1392,7 +1280,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         const changed = sig(next) !== sig(e.item);
         const note = clean(src.note).slice(0, 300);
         if (changed) { undoStore[key] = e.item; setItem(key, next); clearKey(key); save(); }
-        redrawReviewCard(key, note || (changed ? 'Revised.' : 'Claude left this as it was.'), changed);
+        redrawReviewCard(key, note || (changed ? 'Revised.' : 'Your assistant left this as it was.'), changed);
       } catch (err) {
         status.innerHTML = '';
         if (!(err && err.code === 'cancelled')) { status.classList.add('is-error'); status.textContent = errText(err); }
@@ -1572,7 +1460,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       num.textContent = '–';
       box.style.removeProperty('--lvl');
       strong.textContent = 'Suggested score';
-      sub.textContent = 'Check what you heard, or let Claude check it from your notes.';
+      sub.textContent = 'Check what you heard, or let your assistant check it from your notes.';
     }
     document.getElementById(p + 'flag-' + e.key).hidden = !(sug && sug.mixed);
     const miss = missText((c.missing || {})[e.key]);
@@ -1591,7 +1479,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
   async function scoreFromNotes(ctx, entries, statusEl, buttons) {
     const s = await getSample();
-    if (!s) { statusEl.textContent = 'Sign in to Claude to use this.'; return; }
+    if (!s) { statusEl.textContent = 'This step is not available. Reload the page.'; return; }
     const c = ctx.cand();
     const withNotes = entries.filter((e) => String((c.notes || {})[e.key] || '').trim().length >= 15);
     if (!withNotes.length) { statusEl.textContent = 'Write some notes first.'; return; }
@@ -1600,7 +1488,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const stop = h('button', { type: 'button', class: 'btn btn-plain btn-sm', text: 'Stop' });
     stop.addEventListener('click', () => ac.abort());
     statusEl.innerHTML = '';
-    statusEl.append(h('span', { class: 'spinner sm', 'aria-hidden': 'true' }), h('span', { text: withNotes.length > 1 ? 'Claude is reading your notes for ' + withNotes.length + ' questions. This can take a minute.' : 'Claude is reading your notes.' }), stop);
+    statusEl.append(h('span', { class: 'spinner sm', 'aria-hidden': 'true' }), h('span', { text: withNotes.length > 1 ? 'Waiting for your assistant to check ' + withNotes.length + ' questions.' : 'Waiting for your assistant.' }), stop);
     const guideAtStart = state.guide;
     try {
       const data = await s.json(promptScore(withNotes, c), { modelTier: 'default', signal: ac.signal });
@@ -1622,8 +1510,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       });
       ctx.save();
       ctx.changed();
-      if (ctx.cand() !== c) { statusEl.textContent = questions ? 'Claude finished checking the notes for ' + (c.name || 'the other candidate') + '.' : ''; return; }
-      statusEl.textContent = !questions ? 'Claude could not match your notes to the behaviors. Try again.' : withNotes.length > 1 ? 'Checked ' + total + ' behaviors across ' + questions + ' questions. Review them, then choose your scores.' : total ? 'Checked ' + total + (total === 1 ? ' behavior' : ' behaviors') + ' from your notes. Review them before you score.' : 'Your notes do not show enough to check any behavior yet.';
+      if (ctx.cand() !== c) { statusEl.textContent = questions ? 'Finished checking the notes for ' + (c.name || 'the other candidate') + '.' : ''; return; }
+      statusEl.textContent = !questions ? 'Your assistant could not match your notes to the behaviors. Try again.' : withNotes.length > 1 ? 'Checked ' + total + ' behaviors across ' + questions + ' questions. Review them, then choose your scores.' : total ? 'Checked ' + total + (total === 1 ? ' behavior' : ' behaviors') + ' from your notes. Review them before you score.' : 'Your notes do not show enough to check any behavior yet.';
     } catch (e) {
       statusEl.textContent = e && e.code === 'cancelled' ? 'Stopped. Nothing was changed.' : errText(e);
     } finally {
@@ -1703,7 +1591,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       [5, 4, 3, 2, 1].forEach((k) => { L.push(k + ' ' + LABELS[k]); (it.anchors[k] || []).forEach((t) => L.push('  [ ] ' + t)); });
       L.push('Your score (1 to 5): ____');
     });
-    L.push('', KEEP, '', MADE);
+    L.push('', KEEP, '', CREDIT);
     return L.join('\n');
   }
   const W_NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
@@ -1764,8 +1652,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       P.push(wp([wr('Your score (1 to 5): ', { b: true }), wr('______')], { before: 160 }));
     });
     P.push(wp(KEEP, { before: 240 }));
-    P.push(wp(SECOND, { before: 120 }));
-    P.push(wp([wr(MADE, { i: true, color: '6E6E73', sz: 18 })], { before: 120 }));
+    P.push(wp([wr(CREDIT, { i: true, color: '6E6E73', sz: 18 })], { before: 120 }));
     return P.join('');
   }
   function docxScored(g, c) {
@@ -1810,7 +1697,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if (miss) P.push(wp([wr(miss, { i: true })]));
     });
     P.push(wp(KEEP, { before: 240 }));
-    P.push(wp([wr(MADE, { i: true, color: '6E6E73', sz: 18 })], { before: 120 }));
+    P.push(wp([wr(CREDIT, { i: true, color: '6E6E73', sz: 18 })], { before: 120 }));
     return P.join('');
   }
   const DOCX_PARTS = {
@@ -1819,7 +1706,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     'word/_rels/document.xml.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/></Relationships>',
     'word/styles.xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="' + W_NS + '"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:after="160"/></w:pPr><w:rPr><w:b/><w:color w:val="1D1D1F"/><w:sz w:val="40"/><w:szCs w:val="40"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="360" w:after="120"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:color w:val="1D1D1F"/><w:sz w:val="30"/><w:szCs w:val="30"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="200" w:after="60"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:color w:val="6E6E73"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="ListParagraph"><w:name w:val="List Paragraph"/><w:basedOn w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:after="40"/><w:ind w:left="720"/></w:pPr></w:style></w:styles>',
     'word/numbering.xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:numbering xmlns:w="' + W_NS + '"><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>',
-    'docProps/app.xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Structured Interview Maker</Application></Properties>',
+    'docProps/app.xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Interview Guide</Application></Properties>',
   };
   async function buildDocx(g, body, title) {
     if (!window.JSZip) throw { code: 'no_zip' };
@@ -1857,12 +1744,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     try { await navigator.clipboard.writeText(text); toast('Copied'); }
     catch (e) { $('#copyFallback').hidden = false; const ta = $('#copyArea'); ta.value = text; ta.focus(); ta.select(); }
   });
-  $('#copyEmail').addEventListener('click', async () => {
-    const email = $('#emailText').textContent;
-    try { await navigator.clipboard.writeText(email); toast('Email copied'); }
-    catch (e) { const range = document.createRange(); range.selectNodeContents($('#emailText')); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range); toast('Email selected. Copy it from the page.'); }
-  });
-
   /* Start */
   function applySeed() {
     const r = obj(SEED.role);

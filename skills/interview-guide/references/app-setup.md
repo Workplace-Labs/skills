@@ -2,7 +2,7 @@
 
 The skill carries one page, `assets/interview-guide.html`. It is the Structured Interview Maker by Dave Dubin, PhD, of People Strategies, adapted to run as one file in the person's browser. It needs no account and no API key. It holds the whole flow: the draft guide with revisions, the interview with notes and checkboxes, suggested scores worked out by the page, a comparison of candidates, and Word downloads.
 
-Never retype or rewrite the page. It is about 240 KB. Copy the file and change only the blocks named below.
+Never retype or rewrite the page. It is about 220 KB. Copy the file and change only the blocks named below.
 
 ## How it works
 
@@ -13,6 +13,8 @@ You write the guide in this conversation. The page shows it, runs the interview 
 Follow the full guide steps in `SKILL.md` through step 3: the job, the competencies the person confirms, then the guide. Do not print the whole guide in the chat. Say in two or three lines what it covers, then make the page.
 
 ### 2. Make the page
+
+If the file is not on your disk, so you can read it but not copy it (this is so in ChatGPT), ask the person to [download it](https://github.com/Workplace-Labs/skills/releases/latest/download/interview-guide.html) and attach it to the conversation. Use the attached file wherever these steps say `assets/interview-guide.html`.
 
 1. Copy `assets/interview-guide.html` to a new file named for the job, for example `interview-scheduling-coordinator.html`. Put it where the person chooses, or create it as a file they can download.
 2. In the copy, put the guide between `<script id="guide-data" type="application/json">` and the `</script>` that follows it, as one JSON object in this shape:
@@ -54,7 +56,7 @@ page = fill(page, '<script id="company-context" type="text/plain">', company_con
 pathlib.Path(out_path).write_text(page)
 ```
 
-If you cannot create or copy files here, the page is not available in this conversation. Say so in one sentence and give the guide as text, in the layout in `guide-layout.md`.
+If you cannot create files here, the page is not available in this conversation. Say so in one sentence and give the guide as text, in the layout in `guide-layout.md`.
 
 ### 3. Hand it over
 
