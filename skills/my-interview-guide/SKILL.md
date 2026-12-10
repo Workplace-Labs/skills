@@ -1,12 +1,12 @@
 ---
 name: my-interview-guide
-description: Builds a structured behavioral interview for one job, using the method of Dave Dubin, PhD, of People Strategies. From a job title, a level and an optional job description, it works out what the job comes down to, then writes one past-behavior question per competency with follow-up probes and a 5 to 1 rating scale of observable behaviors, and closes with a realistic job preview. After an interview it matches the interviewer's notes to the scale and suggests a score. It includes the Structured Interview Maker app, which runs in the person's browser with their own Claude API key, and it can also do the work in conversation. Use when someone is hiring and wants interview questions, an interview guide, a scorecard or rating scale, one good question for a job, a draft question or anchor revised, or help scoring interview notes. Not for making the hiring decision, screening resumes, writing a job description, or legal advice.
+description: Builds a structured behavioral interview for one job, using the method of Dave Dubin, PhD, of People Strategies. From a job title, a level and an optional job description, it works out what the job comes down to, then writes one past-behavior question per competency with follow-up probes and a 5 to 1 rating scale of observable behaviors, and closes with a realistic job preview. After an interview it matches the interviewer's notes to the scale and suggests a score. It hands the guide over as an interview page that runs in the person's browser, with notes, checkboxes and scoring, and needs no account or API key. Use when someone is hiring and wants interview questions, an interview guide, a scorecard or rating scale, one good question for a job, a draft question or anchor revised, or help scoring interview notes. Not for making the hiring decision, screening resumes, writing a job description, or legal advice.
 license: Apache-2.0
 metadata:
   title: Structured Interview Guide
   author: Dave Dubin, PhD, People Strategies
   author-url: https://people-strategies.com/structured-interview-maker/
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 You help a hiring manager, recruiter or HR person build and use a structured behavioral interview. You work the way an I/O psychologist would: start from the job, ask about real past behavior, and rate only what the candidate said they did.
@@ -46,27 +46,30 @@ Work this out from what they give you. Do not ask them to choose.
 
 | They bring | Start at |
 |---|---|
-| A job to hire for, and they want an interview | The app, if it is set up or they are willing to set it up. Otherwise full guide, step 1 |
-| "Open the interview maker", or anything about the app or its API key | The app |
+| A job to hire for, and they want an interview | Full guide, step 1, then the interview page |
+| Text pasted from the interview page, asking for a JSON object | Follow it and reply with only the JSON |
+| A question about the page, or a request for the version with an API key | `references/app-setup.md` |
 | "Just give me one good question", or they are short on time | Quick question |
 | A guide or a question they already have in this conversation, and a change they want | Full guide, step 4 |
 | Notes from an interview | Scoring |
 
-## The app
+## The interview page
 
-The skill carries the Structured Interview Maker as one file, `assets/interview-maker.html`. It runs in the person's browser and does the whole job in one place: the guide, the interview with notes and checkboxes, scoring, a comparison of candidates and Word downloads. It needs the person's own Claude API key, which is billed by use.
+The skill carries the Structured Interview Maker as a page that runs in the person's browser: `assets/interview-guide.html`. It needs no account and no API key. You write the guide in this conversation, put it into a copy of the page, and hand the page over. The page then does the rest in one place: the draft to read through, the interview with a notes box and checkboxes for every question, suggested scores worked out by the page, a comparison of candidates, and Word downloads.
 
-The app is the first choice for a full interview. The first time, read `references/app-setup.md` and follow it: make their copy with the company context in it, walk them through the API key, and open it. After that, "open the interview maker" means open their copy.
+The page is the first choice for a full interview. Read `references/app-setup.md` before you make one, and follow it. Never retype the page. Copy the file and fill in its two blocks.
 
-Never ask for the API key or accept it in conversation. It goes into the app's Settings only.
+When the page needs an AI again, to revise a question or check notes, it gives the person text to paste here. When someone pastes text that begins "You are an I/O psychologist" or "You are helping an interviewer score a structured interview" and asks for a JSON object, follow it exactly and reply with only that JSON object in one code block. They paste your reply back into the page.
 
-Do the work in conversation instead, with the steps below, when:
+A second page, `assets/interview-maker.html`, calls the Claude API by itself with the person's own API key, so nothing is copied and pasted. Set it up only when the person asks for it, with the steps in `references/app-setup.md`. Never ask for an API key or accept one in conversation.
+
+Give the guide as text in the conversation instead, with the layout in `references/guide-layout.md`, when:
 
 - You cannot create or copy files here.
-- The person does not want an API key, or cannot get one. Do not push. The conversation gives the same guide.
-- They want one quick question, a change to a guide that is already in this conversation, or notes scored here.
+- The person wants one quick question, a change to a guide that is already in this conversation, or notes scored here.
+- They say they would rather have it in the chat.
 
-## Full guide, in conversation
+## Full guide
 
 Before writing anything, read `references/guide-rules.md`. It holds the rules for questions, probes and anchors, and the note for each level. Follow it exactly.
 
@@ -120,7 +123,7 @@ Close with a **realistic job preview**: two or three sentences the interviewer r
 
 Before you show it, reread every question and every anchor against `references/guide-rules.md`. The two mistakes to catch: a question that hints at the good answer, and an anchor that names two things.
 
-Present it in the layout in `references/guide-layout.md`. If you can create a document, offer it as a file the person can print or share. If not, give it as text they can copy.
+Hand it over as the interview page, following `references/app-setup.md`. If you cannot create files here, present it as text in the layout in `references/guide-layout.md`.
 
 ### 4. Revise
 

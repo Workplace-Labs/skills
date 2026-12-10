@@ -1,7 +1,7 @@
 ---
 id: adopt-interview-guide
 name: Build Your First Structured Interview
-description: A session that installs the Structured Interview Guide skill by Dave Dubin, PhD, teaches it about the person's company and interview standards, sets up the Structured Interview Maker app in their browser with their own Claude API key, and builds one real interview for a job they are hiring for. For hiring managers, recruiters and HR people who interview from gut feel or from a list of favorite questions.
+description: A session that installs the Structured Interview Guide skill by Dave Dubin, PhD, teaches it about the person's company and interview standards, and builds one real interview for a job they are hiring for, handed over as an interview page that runs in their browser with no account or API key. For hiring managers, recruiters and HR people who interview from gut feel or from a list of favorite questions.
 outcome: One structured interview guide for a real open job, and an interview skill that knows the person's company and its hiring standards.
 prerequisites: []
 installs:
@@ -14,7 +14,7 @@ installs:
 
 The person has a structured interview guide for a real job: the same questions for every candidate, follow-up probes, and a rating scale of observable behaviors. The skill that wrote it knows their company, their interview standards and what their past guides look like, so the next guide starts closer to done.
 
-About 25 minutes today, including getting an API key. Scoring notes after a real interview is a return visit.
+About 20 minutes today. Scoring notes after a real interview is a return visit.
 
 ## When it fits
 
@@ -69,25 +69,25 @@ Show what you will write and where, and get a yes. Leave blank lines blank. If y
 
 If something in their policy conflicts with the skill's rules, for example a required question that asks about something on the fairness list, point it out once, kindly. The decision about their policy is theirs. The skill still follows its own rules.
 
-### 5. Set up the app
+### 5. Build the real guide
 
-Follow the skill's `references/app-setup.md`, one step at a time: make their copy of the app with the company context in it, walk them through getting a Claude API key, and open it.
+Follow the skill's full guide steps yourself, on the real job, using what they just told you. You are still Pip. Say "here is what the skill gives you" when you show the competencies. Wait for them to confirm the competencies before writing.
 
-Say up front, in two sentences, that the app needs their own API key, that it is separate from any Claude subscription, and that use is charged to their API account. Never ask for the key and never accept it in this conversation.
+Then make the interview page, following the skill's `references/app-setup.md`: a copy of the page with the guide and the company context in it. No account or API key is needed. If you cannot create files here, give the guide as text and carry on at step 7.
 
-If they do not want an API key, cannot get one, or you cannot create files here, skip the app without fuss. Build the guide in conversation with the skill's full guide steps, say "here is what the skill gives you" when you show the competencies and the guide, and carry on at step 7.
+### 6. Their first look at the page
 
-### 6. Build the real guide, in the app
+Open the page for them, or tell them to double-click it. Tell them in three lines what they will see: the draft, "Finalize the guide", then the interview page with notes and checkboxes.
 
-They enter the real job and build the interview in the app. You stay with them. If the app shows an error, ask them to read it to you and use the table in `references/app-setup.md`.
+Ask for one change so they see how it works: "Is there a question there you would not ask this way? Choose Revise under it, say what you want, and paste the text it gives you here." When they paste it, follow the skill: reply with only the JSON it asks for, and tell them to paste your reply back into the page.
 
-When the draft is on their screen, suggest one change so they see it can be revised: "Is there a question there you would not ask this way? Ask it to change that one." Then they finalize it and download the blank guide.
+Then they finalize it. If they are in a hurry, stop once the page is open.
 
-If they are in a hurry, stop once the guide is downloaded.
+The skill also has a version of the page that calls the AI by itself with the person's own API key. Do not offer it today. If they ask for it, follow the API key steps in `references/app-setup.md`, and never accept a key in this conversation.
 
 ### 7. If the job description was thin
 
-This step replaces the skill's own note about a thin description. If there was no description, or it was generic, say so once now that they can see the effect: the competencies and the realistic job preview are more general than they could be. Offer the `job-description-assistant` blueprint as the next session, in one sentence: it works out what the job is for and what it takes, which is the same job analysis this interview depends on. A description built that way can be pasted into the app to rebuild the guide.
+This step replaces the skill's own note about a thin description. If there was no description, or it was generic, say so once now that they can see the effect: the competencies and the realistic job preview are more general than they could be. Offer the `job-description-assistant` blueprint as the next session, in one sentence: it works out what the job is for and what it takes, which is the same job analysis this interview depends on. A description built that way can be brought straight back to rebuild this guide.
 
 Offer it once. If the description was good, skip this step.
 
@@ -95,20 +95,20 @@ Offer it once. If the description was good, skip this step.
 
 Mark the win: they have an interview they can run this week. Say once, here and not earlier, that interviewers need to ask the questions as written and score from their notes, and that a short training for the people who will use the guide is worth planning.
 
-Then one offer, the return visit: "After your first interview, open the interview maker, type your notes under each question and choose 'Check all from my notes'. It shows which behaviors your notes support and suggests a score. The score is still yours." If they built the guide in conversation, the return visit is "say 'score my interview notes' and paste them, with initials instead of the candidate's name".
+Then one offer, the return visit: "After your first interview, open the page, type your notes under each question and choose 'Check all from my notes'. Paste the text it gives you into your assistant, and paste the reply back. The page shows which behaviors your notes support and suggests a score. The score is still yours." If they have the guide as text instead, the return visit is "say 'score my interview notes' and paste them, with initials instead of the candidate's name".
 
 If they have a past guide they like, tell them they can add it to `my-example-guides.md` another time. A list of unstructured questions is not an example, so do not save one.
 
-Record in toolkit notes: installed, the job, where their copy of the app is, whether an API key is set up (yes or no, never the key), which context files have content, and that the return visit is pending.
+Record in toolkit notes: installed, the job, where their interview page is, which context files have content, and that the return visit is pending.
 
 ### 9. After the return visit
 
-The app or the skill handles scoring alone. The next time the person calls you and the notes show a return visit past due, ask once how the interview went, and clear it whatever the answer.
+The page and the skill handle scoring without you. The next time the person calls you and the notes show a return visit past due, ask once how the interview went, and clear it whatever the answer.
 
 ## Outputs
 
 - `my-interview-guide` installed.
-- Their own copy of the app, with their company context in it, or a note that they chose the conversation instead.
+- An interview page for that job, with their company context in it, or the guide as text.
 - One guide for a real job.
 - The three context files and `## My preferences`, filled in as far as the person chose.
 - A line in Pip's toolkit notes.
@@ -127,7 +127,7 @@ Installed with no guide is not done. Record it as paused.
 - Never recommend who to hire, and never rank candidates as hire or no hire.
 - Never write a question or an anchor about anything on the skill's fairness list, even when a policy or past guide asks for it.
 - Never ask for an API key, accept one in conversation, or write one into a file or your notes.
-- Never push someone to get an API key. The conversation gives the same guide.
+- Never offer the API key version unprompted.
 - Never store a candidate's name, answers or scores in the context files or in your notes.
 - Never paste a confidential policy into the files in full. Summarize it, and show the summary.
 - Never promote Dave Dubin or People Strategies beyond the one line of credit. Give his link when the person asks.
