@@ -8,7 +8,9 @@ Work out capabilities in this order:
 2. Test cheaply when unsure: try to read your own `catalog.json`, or fetch the `catalog_url`.
 3. Ask the person which app and plan they are on, if it matters and you cannot tell.
 
-"Checked" below means confirmed in the vendor's documentation. "Unconfirmed" means likely but not confirmed. Nothing here was tested inside every product.
+"Tested" means tried in the product on a Free account. "Checked" means confirmed in the vendor's documentation. "Unconfirmed" means likely but not confirmed.
+
+If you are running as an installed skill, skills work for this person. Never tell them their plan does not support skills.
 
 ## Coding and desktop agents (Claude Code, Cursor, Codex, and similar)
 
@@ -19,16 +21,17 @@ Work out capabilities in this order:
 
 ## Claude (claude.ai and the Claude apps)
 
-- **Skills and plugins:** available on all plans, with code execution turned on. Checked. The easy route is a plugin from the repository: Plugins in the sidebar, Add, "Add marketplace", "Add from a repository", then the repository as `Workplace-Labs/skills`. Each Workplace Labs skill shows up as its own plugin. Some accounts still show Customize, with the same choices under it. An organization can switch off adding repositories. Our download ZIPs are built for other assistants, so do not send a Claude user to upload one.
+- **Skills and plugins:** available on all plans, with code execution turned on. Checked. The easy route is a plugin from the repository: Plugins in the sidebar, Add, "Add marketplace", "Add from a repository", then the repository as `Workplace-Labs/skills`. Each Workplace Labs skill shows up as its own plugin. Some accounts still show Customize, with the same choices under it. An organization can switch off adding repositories. If that fails, our download ZIP also works: Plugins, Add, "Upload plugin". Tested.
 - **Internet from a skill:** limited. `github.com` is on the approved list where network access is enabled, `raw.githubusercontent.com` is not, and Team and Enterprise workspaces restrict it further by default. Checked. Web fetch only works on links that appeared in the conversation, so if you need a live page, give the person the link and ask them to paste it back. Unconfirmed for the apps.
 - **Creating files:** you can usually create a file for the person to download.
 - **Where a Sidekick lives:** the personal preferences box in Settings for all chats, or a Project's instructions for a dedicated space. You cannot change these yourself. Give the person the text and tell them where to paste it. The setting has moved between versions, so if they cannot find it, ask what they see under Settings. Changes apply to new chats only: tell them that, and ask them to come back to this conversation afterward.
 - **Notes:** a Project file or memory. Memory is not something you can write to precisely, so keep a notes file the person can save.
+- **Project files:** you can read them but not change them, and there are no folders. Give the person the updated file and ask them to replace the old one. Tested.
 
 ## ChatGPT
 
-- **Skills:** Business, Enterprise, Healthcare and Edu workspaces, when an admin allows them. Checked. Upload: Plugins, then Skills, then Add, then upload from your computer. Uploads are scanned and may be marked for review or blocked.
-- **Personal plans:** no skill upload. Use a saved prompt, custom instructions or a Project instead. If you cannot tell the plan and nothing suggests a workplace account, assume skills are unavailable and offer the saved prompt, instead of spending a question on it.
+- **Skills:** a personal account, including Free, can add one: Plugins, Add, "Upload plugin archive", then "Install plugin". Tested. A workplace admin may restrict it.
+- **Our download ZIPs do not work here yet.** ChatGPT wants the skill inside a `skills/<name>/` folder in the ZIP. If you can create files, build that ZIP for them. If not, offer a saved prompt.
 - **Internet from a skill:** depends on workspace policy and a per-person setting. Test it.
 - **Where a Sidekick lives:** custom instructions for all chats, or a Project's instructions. The person pastes the text.
 - **Notes:** a Project file, or a note the person keeps.

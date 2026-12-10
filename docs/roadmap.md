@@ -16,11 +16,11 @@ What we chose to defer, and why. The rule for now: do what works for most people
 
 | Item | Why it is deferred | What we already know |
 |---|---|---|
-| Findings from outside research (December 2026) | Kept for when we revisit packaging | A bare `SKILL.md` is the only upload format Claude, Gemini and Copilot all document. Packs that target several products ship several ZIPs. A ZIP dropped into a Gemini chat fails for some users. ChatGPT personal plans have no skill upload, and a Project is the usual workaround. Other packs keep personal context outside the skill. Nobody was found to have tested one package across all four products |
+| Findings from outside research (December 2026) | Kept for when we revisit packaging | A bare `SKILL.md` is the only upload format Claude, Gemini and Copilot all document. Packs that target several products ship several ZIPs. A ZIP dropped into a Gemini chat fails for some users. Other packs keep personal context outside the skill. Nobody was found to have tested one package across all four products |
 | Scenario runs in the real chat products | The harness in `evals/sim/` reaches command-line assistants only. Adding the plugin in Claude and uploading a ZIP in Gemini or Copilot are still checked by hand | Plan: sign the Paseo browser in to dedicated test accounts for Claude, Gemini and Copilot, so an agent can drive the products and run the same scenarios there. Jonathan creates the accounts and signs in; no credentials go into the repository or a conversation. Alternative to weigh: Playwright with a saved browser profile, which is scriptable and repeatable without an agent but breaks when menus move and may be stopped by sign-in and bot checks. Start with the agent-driven browser, and script with Playwright only the steps that prove stable. Dropped: virtual machines on a separate computer, because a throwaway folder already gives a clean install and reset. Revisit only for Windows or parallel runs |
-| Try Pip in the real products | Needs hands-on time in Claude, ChatGPT, Copilot and Gemini | Nothing has been tried in a chat product. Start with the open questions in platform-support.md: adding the repository in Claude, and uploading a ZIP in Gemini |
+| Try Pip in Gemini and Copilot | Needs test accounts | Claude and ChatGPT were tried on Free accounts; results are in platform-support.md |
 | Pip's description length | Claude's help center gives a 200 character limit for a skill description. Pip's is about 700, within the open specification's 1024 | Unknown whether Claude's upload rejects it. Shorten it if so |
-| ChatGPT | Plugins need a command line or a workspace admin, and standalone skills are desktop only | A ChatGPT plugin package (`plugin.json` and `.agents/plugins/marketplace.json`) would be the next thing to add. Built once in another form and reverted (`a23be85`) |
+| A ZIP that works in ChatGPT | Not built yet | A Free account accepts a ZIP with `skills/<name>/SKILL.md`. Try adding `.claude-plugin/plugin.json` so one ZIP serves Claude too |
 | Named pathways and role pages | With seven sessions, tags and prerequisites are enough for Pip to work out an order | Decided December 2026: two shelves (Core and library), four tags (tier, roles, fluency, modes), order from `prerequisites`. Add hand-written tracks or a page per role when the library is large enough that a filtered list no longer fits on a screen. Skill-level prerequisites are not modeled yet |
 | Blueprint versions | Lets Pip offer improvements to something he built with the person earlier | Needs a `version` and a short "what changed" list in each blueprint, and the version recorded in Pip's notes |
 | Skill or blueprint guidance for contributors | We agreed the test is "does it do good work on day one for someone it knows nothing about" | Not yet written into `CONTRIBUTING.md` |
@@ -29,7 +29,7 @@ What we chose to defer, and why. The rule for now: do what works for most people
 
 ## Notes to flesh out
 
-What we learned in December 2026 and have not yet turned into guidance. Platform facts come from vendor documentation and were not tried in the products.
+What we learned in December 2026 and have not yet turned into guidance. Platform facts come from vendor documentation unless marked tested.
 
 ### Skill or blueprint
 
@@ -52,7 +52,7 @@ Skills stay directly installable and updatable. Blueprints are the reference Pip
 
 - Claude: skills need code execution turned on. The ZIP holds the skill folder.
 - Copilot: wants `SKILL.md` at the top of the ZIP.
-- ChatGPT: skill upload is for Business, Enterprise and Edu. Personal plans use plugins or a Project. Custom GPTs retire on 11 December 2026. Workspace admins can import a GitHub repository as a plugin marketplace.
+- ChatGPT: a Free account can upload a plugin archive (tested). Custom GPTs retire on 11 December 2026. Workspace admins can import a GitHub repository as a plugin marketplace.
 - Gemini: skills are replacing Gems. Uploads fail on hidden files.
 
 ### Test kit
