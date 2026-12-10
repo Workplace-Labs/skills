@@ -21,7 +21,12 @@ The block holds one JSON object:
   "competencies": [
     {"name": "", "definition": "", "question": "",
      "probes": ["", "", ""],
-     "anchors": {"5": [""], "4": [""], "3": [""], "2": [""], "1": [""]}}
+     "anchors": {
+       "5": ["Gave each person a named task", "Checked progress at set times", "Moved people before work fell behind"],
+       "4": ["Gave each person a task", "Checked progress more than once", "Moved people once work fell behind"],
+       "3": ["Split the work loosely", "Checked progress once", "Moved people when asked"],
+       "2": ["Let the crew sort out tasks", "Checked only at the end", "Kept the plan despite delays"],
+       "1": ["Could not say who did what", "Did not check progress", "Blamed the crew for delays"]}}
   ],
   "preview": {"name": "Realistic Job Preview", "readAloud": "", "question": "",
               "probes": ["", ""],
@@ -29,7 +34,8 @@ The block holds one JSON object:
 }
 ```
 
-- Put in the guide exactly as the person last saw it, every anchor included.
+- Copy the guide from the conversation word for word: every question, follow-up and anchor, as the person last saw it. Do not rewrite or summarize it.
+- Each anchor is its own string, because each one gets its own checkbox. A level with three anchors is a list of three strings, never one long sentence. The page works out the suggested score from these.
 - For a single quick question, give one item in `competencies` and leave out `preview`.
 - The JSON must not contain `</`. Write it as `<\/`.
 
@@ -47,7 +53,9 @@ Say this, briefly, in your own words:
 - Write down what they said and did, not what you thought of them.
 - Score right after each interview, before you talk it over with anyone.
 
-If others will interview, add that each person uses their own copy of the file, and that it helps to walk them through it first. Then end with the next step from `SKILL.md`.
+If others will interview, add that each person uses their own copy of the file, and that it helps to walk them through it first.
+
+End with this, word for word: "Want a Word copy of the guide too, to print or to send to anyone interviewing with you?"
 
 Notes and scores are saved in that browser, for that file.
 

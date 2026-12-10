@@ -38,18 +38,4 @@ The average for a candidate is the mean of the scores across the competencies, t
 
 ## How to show it
 
-Short enough to read in a minute. One table:
-
-| Question | Their score | Notes support | From the notes |
-|---|---|---|---|
-| [Competency] | [their score, or "yours?"] | [1 to 5, "mixed" if it applies, or "too thin"] | "[the words that show it, under 20]" |
-
-Then:
-
-- **Not in the notes:** up to three bullets, each naming a missing detail that would change a score.
-- At most one coaching point, if you see a reason for one (see "Coach them toward evidence" in `SKILL.md`).
-- The next step.
-
-Where they have not scored a question, ask them to. Do not fill it in for them. Where their checks and scores differ from yours, say what in the notes made you read it differently, in one line. Show the full list of behaviors you checked, or the arithmetic, only if they ask.
-
-No verdict on the candidate: nothing about whether they are strong, promising or worth hiring.
+Use the table and the order under "Scoring" in `SKILL.md`.
