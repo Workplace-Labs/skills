@@ -284,3 +284,9 @@ def test_marketplace_entries_declare_themselves_the_manifest(tmp_path):
     assert build.main([], root) == 0
     plugins = json.loads((root / ".claude-plugin" / "marketplace.json").read_text())["plugins"]
     assert plugins and all(p["strict"] is False for p in plugins)
+
+
+def test_marketplace_descriptions_fit_the_plugin_limit():
+    skill = {"id": "a", "description": "Short one. " + "y" * 600, "version": "1", "author": "A", "path": "skills/a"}
+    market = build.build_marketplace({"skills": [skill], "publisher": "P"})
+    assert market["plugins"][0]["description"] == "Short one."

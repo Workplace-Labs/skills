@@ -53,7 +53,7 @@ BUNDLE_FOLDERS = ("blueprints", "library")
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MAX_NAME = 64
 MAX_DESCRIPTION = 1024
-MAX_PLUGIN_DESCRIPTION = 500  # claude.ai rejects an uploaded plugin whose plugin.json says more
+MAX_PLUGIN_DESCRIPTION = 500  # claude.ai rejects or warns about a longer plugin description
 MAX_SKILL_LINES = 500
 BLUEPRINT_HEADINGS = ("## Outcome", "## When it fits", "## Facilitation", "## Done when", "## Never")
 ZIP_TIMESTAMP = (2026, 1, 1, 0, 0, 0)
@@ -315,7 +315,7 @@ def plugin_info(skill: dict) -> dict:
         author["url"] = skill["author_url"]
     return {
         "name": skill["id"],
-        "description": skill["description"],
+        "description": whole_sentences(skill["description"], MAX_PLUGIN_DESCRIPTION),
         "version": skill["version"],
         "author": author,
         "license": "Apache-2.0",
@@ -494,9 +494,7 @@ def write_zips(root: Path, catalog: dict) -> list[Path]:
             for source in sorted(folder.rglob("*"))
             if source.is_file() and source.name != ".DS_Store"
         }
-        info = plugin_info(skill)
-        info["description"] = whole_sentences(info["description"], MAX_PLUGIN_DESCRIPTION)
-        manifest = (json.dumps(info, indent=2, ensure_ascii=False) + "\n").encode()
+        manifest = (json.dumps(plugin_info(skill), indent=2, ensure_ascii=False) + "\n").encode()
         plugin = {".claude-plugin/plugin.json": manifest}
         plugin |= {f"skills/{skill['id']}/{name}": data for name, data in files.items()}
         written.append(write_zip(dist / f"{skill['id']}.zip", files))
