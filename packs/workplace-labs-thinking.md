@@ -27,7 +27,6 @@ Weigh the Options (three approaches, tradeoffs, when each fits), Premortem (assu
 ## Watch out
 - Plain text only. No scripts or network use in the kit file.
 - Weigh the Options and Premortem say "this" or "the options", so describe the situation first.
-- Decisions about named people can carry sensitive details. Use roles, not names.
 - Multiple Choice Me shares the keyword ;wlmc with a version in the Top 5 kit.
 - Read at Workplace-Labs/keypop f1cad33 (latest commit 2026-10-14); kit file last changed 2026-07-01.
 

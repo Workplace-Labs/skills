@@ -9,7 +9,7 @@ license: MIT
 roles: [hr, manager]
 fluency: use
 modes: [delegation, collaboration, preparation]
-verdict: with-care
+verdict: recommend
 reviewed: "2026-12-10"
 ---
 
@@ -21,14 +21,9 @@ HR / Mentor Me (step by step coaching), HR / Ship-Ready Check (ready or not, top
 - They are about to send a policy, plan or announcement and want it checked.
 
 ## Skip when
-- They need legal advice or a compliance decision.
-- Their material is about identifiable employees and they have no approved AI tool for it.
+- The task is not people work.
 
 ## Watch out
-- No prompt warns about employee data. Before pasting, remove names and identifying details and use only a tool the employer approves.
-- Focus Group Summary asks for quotes to go to a senior leader. Quotes can identify who spoke. Say to anonymize, paraphrase where needed, and never invent a quote.
-- Trust but Verify is not proof. An AI may say yes without opening the source. Ask for the exact passage and check it yourself.
-- Retention and AI risk answers are generic advice; check legal points with someone qualified.
 - Plain text only, no scripts. Read at Workplace-Labs/keypop f1cad33 (latest commit 2026-10-14); kit file last changed 2026-07-01.
 
 ## Start with

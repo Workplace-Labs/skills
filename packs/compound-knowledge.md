@@ -9,7 +9,7 @@ license: MIT
 roles: [everyone]
 fluency: guide
 modes: [collaboration, delegation, preparation]
-verdict: with-care
+verdict: recommend
 reviewed: "2026-12-10"
 ---
 
@@ -29,7 +29,7 @@ reviewed: "2026-12-10"
 
 ## Watch out
 - All text files: no scripts, hooks or install-time code found. All skills and agents were read.
-- It reads your project's CLAUDE.md, plans and notes. Keep passwords and private employee data out of them.
+- It reads your project's CLAUDE.md, plans and notes.
 - It may search the web during planning, although its privacy note says it has no network dependencies.
 - "Pipeline mode" (run by another automation) tells skills to skip questions and write files without confirming.
 - Menus offer "Push to Proof", a sharing step that no skill in this pack defines. Do not expect it to work as is.

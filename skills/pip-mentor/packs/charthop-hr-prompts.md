@@ -9,7 +9,7 @@ license: none stated (page footer reserves all rights)
 roles: [hr, manager]
 fluency: use
 modes: [delegation, collaboration, preparation]
-verdict: with-care
+verdict: recommend
 reviewed: "2026-12-10"
 ---
 
@@ -25,12 +25,8 @@ reviewed: "2026-12-10"
 
 ## Skip when
 - They want a finished workflow or skill. These are one-off prompts you adapt yourself.
-- They need legal or compliance guidance. The page is not that.
 
 ## Watch out
-- Remove names, pay, health and other personal details before pasting. The page says this too.
-- Some prompts invite risky use: one asks AI to pick out individuals and teams from leadership call transcripts, others predict who will resist a change. Check company policy and do not use the output to judge people.
-- AI summaries of surveys and exit notes can invent or reword quotes. Check them against the source.
 - It is marketing for ChartHop's own AI product, with claims about that product that were not checked.
 - Dated 2025-10-21; page data shows a December 2026 update. Read 2026-12-10. The downloadable version was not opened.
 

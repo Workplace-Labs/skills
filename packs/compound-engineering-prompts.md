@@ -9,7 +9,7 @@ license: MIT
 roles: [developer]
 fluency: guide
 modes: [collaboration, delegation]
-verdict: with-care
+verdict: recommend
 reviewed: "2026-12-10"
 ---
 
@@ -25,7 +25,7 @@ Goal, Strategy, Ideate, Brainstorm, Plan, Work, Review, Simplify, Capture and Pu
 - They can install plugins in their coding agent and want the full workflow: point them to the original.
 
 ## Watch out
-- Work says "work until complete", stopping only for product decisions or destructive actions. Use version control and keep permission prompts on.
+- Work says "work until complete", stopping only for product decisions or destructive actions.
 - Capture only prints the lesson. You have to save it somewhere the AI will see next time.
 - Plain text only, no scripts or installs.
 - Read at Workplace-Labs/keypop f1cad33 (latest commit 2026-10-14); kit file last changed 2026-07-11. Source README checked at ae7c28d (2026-12-08).

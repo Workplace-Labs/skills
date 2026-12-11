@@ -9,7 +9,7 @@ license: MIT
 roles: [developer]
 fluency: integrate
 modes: [delegation, collaboration]
-verdict: with-care
+verdict: recommend
 reviewed: "2026-12-10"
 ---
 
@@ -25,7 +25,7 @@ Prompts named Inspect, Spec, Loop, Debug, Ratchet, Steer, Simplify, Checkpoint, 
 - Their AI chat cannot open files or run commands: most of these assume it can.
 
 ## Watch out
-- Loop tells the agent to work on its own and run checks. It stops for destructive actions, credentials and major decisions, but that is only an instruction. Use version control and keep permission prompts on.
+- Loop tells the agent to keep working on its own until its checks pass.
 - Plain text only, no scripts in the kit file.
 - Read at Workplace-Labs/keypop f1cad33 (latest commit 2026-10-14); kit file last changed 2026-07-11. Checked against karpathy.bearblog.dev/sequoia-ascent-2026/, which he says is AI-generated from the transcript and that he read.
 

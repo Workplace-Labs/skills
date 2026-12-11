@@ -129,6 +129,7 @@ Rules:
 A card in `packs/<id>.md` is what Pip knows about a skill pack or prompt collection. Copy the shape of an existing card; the build checks it. Keep it to 30 lines of text.
 
 - Read the actual files before writing or updating a card, using the checklist in `skills/pip-mentor/references/installing-skills.md`. Set `reviewed` to that day and name the version or commit in "Watch out".
+- Assume the reader is an adult who knows their job. "Watch out" is for what would surprise them, not general advice about privacy or checking answers. Use `with-care` only for a pack that acts or sends data without asking.
 - Write about other people's work in our own words, with a link. Do not copy their text, and do not imply they endorse us.
 - Our own prompt kits are edited in [Keypop](https://github.com/Workplace-Labs/keypop). `packs/<id>.json` is a copy: never edit it here. Run `uv run scripts/sync_prompts.py`, then the build. To carry another kit, add it to `KITS` in that script and write its card.
 

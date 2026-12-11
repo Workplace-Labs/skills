@@ -337,7 +337,7 @@
         "collaboration",
         "preparation"
       ],
-      "verdict": "with-care",
+      "verdict": "recommend",
       "reviewed": "2026-12-10",
       "card": "packs/charthop-hr-prompts.md",
       "prompts": null
@@ -358,7 +358,7 @@
         "collaboration",
         "delegation"
       ],
-      "verdict": "with-care",
+      "verdict": "recommend",
       "reviewed": "2026-12-10",
       "card": "packs/compound-engineering-prompts.md",
       "prompts": null
@@ -402,7 +402,7 @@
         "delegation",
         "preparation"
       ],
-      "verdict": "with-care",
+      "verdict": "recommend",
       "reviewed": "2026-12-10",
       "card": "packs/compound-knowledge.md",
       "prompts": null
@@ -447,7 +447,7 @@
         "preparation",
         "delegation"
       ],
-      "verdict": "with-care",
+      "verdict": "recommend",
       "reviewed": "2026-12-10",
       "card": "packs/jwynia-agent-skills.md",
       "prompts": null
@@ -468,7 +468,7 @@
         "delegation",
         "collaboration"
       ],
-      "verdict": "with-care",
+      "verdict": "recommend",
       "reviewed": "2026-12-10",
       "card": "packs/karpathy-agentic-coding.md",
       "prompts": null
@@ -491,7 +491,7 @@
         "collaboration",
         "preparation"
       ],
-      "verdict": "with-care",
+      "verdict": "recommend",
       "reviewed": "2026-12-10",
       "card": "packs/workplace-labs-hr.md",
       "prompts": "packs/workplace-labs-hr.json"

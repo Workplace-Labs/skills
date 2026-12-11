@@ -27,7 +27,7 @@ Five one or two sentence prompts: Persona SuperPrompt (AI picks a role for your 
 
 ## Watch out
 - Plain text only. No scripts or network use in the kit file.
-- Bottle That Prompt says "match the structure of my other saved prompts". An AI chat does not have them: paste one in or delete that sentence. Check the saved prompt for names or private details before reusing it.
+- Bottle That Prompt says "match the structure of my other saved prompts". An AI chat does not have them: paste one in or delete that sentence.
 - Multiple Choice Me shares the keyword ;wlmc with a slightly different version in the Thinking kit.
 - Read at Workplace-Labs/keypop f1cad33 (latest commit 2026-10-14); kit file last changed 2026-07-03.
 

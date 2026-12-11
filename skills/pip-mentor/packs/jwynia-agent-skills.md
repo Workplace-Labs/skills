@@ -9,7 +9,7 @@ license: MIT (stated in nearly all skill files; no license file in the repositor
 roles: [writer, developer]
 fluency: integrate
 modes: [collaboration, preparation, delegation]
-verdict: with-care
+verdict: recommend
 reviewed: "2026-12-10"
 ---
 

@@ -20,11 +20,10 @@ reviewed: "2026-12-10"
 
 ## Recommend when
 - The person writes software in a git repository and wants a repeatable plan, build and review routine.
-- They are comfortable reading what an agent is about to run and managing permissions.
 
 ## Skip when
 - They do not write code. Suggest Compound Knowledge instead.
-- They are new to AI tools, or work somewhere that bars sending code to outside services without approval.
+- They are new to AI tools.
 
 ## Watch out
 - Many Python, shell and JavaScript scripts run when skills are used. No install-time hooks found in the plugin.
