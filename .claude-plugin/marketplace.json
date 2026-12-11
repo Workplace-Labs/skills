@@ -9,7 +9,7 @@
     {
       "name": "pip-mentor",
       "description": "Pip helps you set up your AI assistant and find, create and adopt skills, one step at a time.",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "author": {
         "name": "Workplace Labs",
         "url": "https://workplacelabs.io"
@@ -49,6 +49,21 @@
       "strict": false,
       "skills": [
         "./skills/meeting-partner"
+      ]
+    },
+    {
+      "name": "trello-triage",
+      "description": "Review Trello cards and draft next actions, checklists, and reviewer handoffs.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Workplace Labs",
+        "url": "https://workplacelabs.io"
+      },
+      "license": "Apache-2.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/trello-triage"
       ]
     }
   ]

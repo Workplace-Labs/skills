@@ -29,6 +29,7 @@ Ask Pip for any of these by name. He suggests one new thing a day, and more only
 | Pip | `pip-mentor` | Workplace Labs | everyone | use | collaboration, preparation |
 | Structured Interview Guide | `interview-guide` | Dave Dubin, PhD, People Strategies | hr, recruiter, hiring-manager | guide | collaboration |
 | Meeting Partner (Milo Mentor) | `meeting-partner` | Workplace Labs | everyone | guide | collaboration, preparation |
+| Trello Triage | `trello-triage` | Workplace Labs | everyone | use | collaboration, preparation |
 
 ## Packs and prompt kits
 
