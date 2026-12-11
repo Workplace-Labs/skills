@@ -14,7 +14,7 @@ jobs:
         with:
           enable-cache: false
       - run: uv run scripts/build.py --check
-      - run: uv run --with pyyaml --with pytest pytest scripts -q
+      - run: uv run --with pyyaml --with pytest --with-requirements blueprints/install-trello-relay/references/requirements.txt pytest scripts -q
 
   # Publishes every skill ZIP as a new release and marks it latest, so the
   # releases/latest/download links never change and are never missing a file.

@@ -1,0 +1,35 @@
+services:
+  relay:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      CALLBACK_URL: https://${RELAY_HOST:?set RELAY_HOST}/webhook
+      TRELLO_BOARD_ID: ${TRELLO_BOARD_ID:?set TRELLO_BOARD_ID}
+      TRELLO_SIGNING_SECRET: ${TRELLO_SIGNING_SECRET:?set TRELLO_SIGNING_SECRET}
+      RELAY_READ_TOKEN: ${RELAY_READ_TOKEN:?set RELAY_READ_TOKEN}
+    volumes:
+      - cues:/data
+    networks: [backend]
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      RELAY_HOST: ${RELAY_HOST:?set RELAY_HOST}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - caddy_config:/config
+    networks: [default, backend]
+networks:
+  backend:
+    internal: true
+volumes:
+  cues:
+  certificates:
+  caddy_config:

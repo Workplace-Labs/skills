@@ -1,6 +1,6 @@
 # How each assistant installs skills and plugins
 
-Our working notes on what each product supports, the sources we read, and the direction we chose. Last checked: 2026-12-10.
+Our working notes on what each product supports, the sources we read, and the direction we chose. Vendor documentation rechecked on 2026-12-15. Product tests are dated below.
 
 **Before you change how people install anything here, read the sources below again and update this file.** Menus, plans and formats in these products change month to month. Claude's help page showed "Updated today" on the day of this check, and its menu names had moved since the day before. Treat everything in this file as a dated snapshot, not a fact.
 

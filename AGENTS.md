@@ -8,7 +8,7 @@ Public library behind Pip, the personal AI toolkit mentor. Design and decisions:
 uv run scripts/build.py            # validate, regenerate catalog.json and Pip's bundled copy
 uv run scripts/build.py --check    # what CI runs: validate, fail if generated files are stale
 uv run scripts/build.py --zip      # also write the upload ZIPs in dist/
-uv run --with pyyaml --with pytest pytest scripts
+uv run --with pyyaml --with pytest --with-requirements blueprints/install-trello-relay/references/requirements.txt pytest scripts
 ```
 
 Run `uv run scripts/build.py` after any change under `skills/` or `blueprints/`, and commit the result. `evals/` holds test evidence and is not read by the build.
@@ -44,7 +44,7 @@ They are built from the frontmatter of every `SKILL.md`, `BLUEPRINT.md` and pack
 
 ## Adding a blueprint
 
-1. Create `blueprints/<id>/BLUEPRINT.md`. Supporting files go in `blueprints/<id>/references/`.
+1. Create `blueprints/<id>/BLUEPRINT.md`. Supporting files go in `blueprints/<id>/references/`. For executable starters, declare a `bundle-assets` list of exact relative reference file paths. Pip then carries the blueprint, optional research notes, and only those listed companions.
 2. Frontmatter:
 
    ```yaml

@@ -248,6 +248,30 @@ def load_skills(root: Path, problems: list[str]) -> list[dict]:
     return skills
 
 
+def load_bundle_assets(folder: Path, assets: object, problems: list[str]) -> list[str]:
+    """Validate an explicit list of blueprint companion files."""
+    if not isinstance(assets, list):
+        problems.append(f"{folder}: bundle-assets must be a list of reference file paths")
+        return []
+    selected = []
+    for entry in assets:
+        path = Path(entry) if isinstance(entry, str) else Path()
+        source = folder / path
+        if (
+            len(path.parts) < 2
+            or path.parts[0] != "references"
+            or ".." in path.parts
+            or path.as_posix() != entry
+            or not source.is_file()
+            or source.resolve() != folder.resolve() / path
+            or entry in selected
+        ):
+            problems.append(f"{folder}: invalid or duplicate bundle asset {entry!r}")
+        else:
+            selected.append(entry)
+    return sorted(selected)
+
+
 def load_blueprints(root: Path, skill_ids: set[str], problems: list[str]) -> list[dict]:
     base = root / "blueprints"
     for stray in base.rglob("SKILL.md"):
@@ -279,6 +303,11 @@ def load_blueprints(root: Path, skill_ids: set[str], problems: list[str]) -> lis
                 "outcome": " ".join(str(meta.get("outcome", "")).split()),
                 **load_tags(meta, blueprint_file, problems),
                 "prerequisites": list(meta.get("prerequisites") or []),
+                **(
+                    {"bundle_assets": load_bundle_assets(folder, meta["bundle-assets"], problems)}
+                    if "bundle-assets" in meta
+                    else {}
+                ),
                 "installs": list(installs),
                 "path": f"blueprints/{folder.name}/BLUEPRINT.md",
                 "url": f"{RAW_BASE}/blueprints/{folder.name}/BLUEPRINT.md",
@@ -509,9 +538,19 @@ def generated_files(root: Path, catalog: dict) -> dict[Path, bytes]:
         LIBRARY_FILE: build_library_page(catalog).encode(),
     }
     pip = Path("skills") / PIP_SKILL
-    for source in sorted((root / "blueprints").rglob("*")):
-        if source.is_file() and source.name != ".DS_Store":
-            files[pip / "blueprints" / source.relative_to(root / "blueprints")] = source.read_bytes()
+    for blueprint in catalog["blueprints"]:
+        folder = (root / blueprint["path"]).parent
+        if "bundle_assets" in blueprint:
+            sources = [folder / "BLUEPRINT.md"]
+            research = folder / "RESEARCH.md"
+            if research.is_file():
+                sources.append(research)
+            sources.extend(folder / asset for asset in blueprint["bundle_assets"])
+        else:
+            sources = sorted(folder.rglob("*"))
+        for source in sources:
+            if source.is_file() and source.name != ".DS_Store":
+                files[pip / source.relative_to(root)] = source.read_bytes()
     for source in sorted((root / "packs").glob("*")):
         if source.suffix in (".md", ".json"):
             files[pip / "packs" / source.name] = source.read_bytes()

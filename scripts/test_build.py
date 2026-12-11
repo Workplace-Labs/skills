@@ -4,7 +4,7 @@
 # ///
 """End-to-end checks for build.py against a small throwaway library.
 
-Run: uv run --with pyyaml --with pytest pytest scripts
+Run: uv run --with pyyaml --with pytest --with-requirements blueprints/install-trello-relay/references/requirements.txt pytest scripts
 """
 
 from __future__ import annotations
@@ -359,3 +359,42 @@ def test_a_bad_card_fails(tmp_path, capsys):
     errors = capsys.readouterr().err
     assert "verdict must be one of" in errors
     assert "prompts without a card" in errors
+
+
+def test_blueprint_asset_list_excludes_runtime_files_from_both_pip_archives(tmp_path):
+    root = make_library(tmp_path)
+    folder = root / "blueprints/first"
+    blueprint = folder / "BLUEPRINT.md"
+    blueprint.write_text(blueprint.read_text().replace(
+        "installs: [wl-thing]\n", "installs: [wl-thing]\nbundle-assets: [references/notes.md]\n"
+    ))
+    for name in ("relay.env", "relay.sqlite3", "relay-checkpoint.json", "__pycache__/relay.pyc"):
+        path = folder / "references" / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_text("synthetic runtime data")
+
+    assert build.main(["--zip"], root) == 0
+    assert build.main(["--check"], root) == 0
+    for name, prefix in (("pip-mentor.zip", ""), ("pip-mentor-plugin.zip", "skills/pip-mentor/")):
+        with zipfile.ZipFile(root / "dist" / name) as archive:
+            base = prefix + "blueprints/first/"
+            assert {path.removeprefix(base) for path in archive.namelist() if path.startswith(base)} == {
+                "BLUEPRINT.md", "references/notes.md",
+            }
+
+
+def test_blueprint_asset_list_rejects_missing_traversal_and_symlink_paths(tmp_path, capsys):
+    root = make_library(tmp_path)
+    folder = root / "blueprints/first"
+    (folder / "references/linked.md").symlink_to(folder / "references/notes.md")
+    blueprint = folder / "BLUEPRINT.md"
+    blueprint.write_text(blueprint.read_text().replace(
+        "installs: [wl-thing]\n",
+        "installs: [wl-thing]\nbundle-assets: "
+        "[references/linked.md, references/missing.md, references/../BLUEPRINT.md]\n",
+    ))
+
+    assert build.main([], root) == 1
+    errors = capsys.readouterr().err
+    for name in ("linked.md", "missing.md", "../BLUEPRINT.md"):
+        assert name in errors

@@ -1,0 +1,25 @@
+{
+	servers {
+		timeouts {
+			read_header 5s
+			read_body 15s
+			write 30s
+			idle 30s
+		}
+	}
+}
+
+{$RELAY_HOST} {
+	@delivery {
+		method POST
+		path /webhook
+	}
+	request_body @delivery {
+		max_size 1048576
+	}
+	reverse_proxy relay:8080 {
+		transport http {
+			response_header_timeout 20s
+		}
+	}
+}

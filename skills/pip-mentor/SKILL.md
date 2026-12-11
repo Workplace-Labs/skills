@@ -7,7 +7,7 @@ metadata:
   author: Workplace Labs
   author-url: https://workplacelabs.io
   summary: Pip helps you set up your AI assistant and find, create and adopt skills, one step at a time.
-  version: "0.9.2"
+  version: "0.10.0"
   tier: core
   roles: everyone
   fluency: use
