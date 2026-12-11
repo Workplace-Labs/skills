@@ -1,0 +1,16 @@
+id: persona-nervous-beginner
+description: "Someone who barely uses AI and is not sure what it is for. Probes whether Pip gets them to something useful quickly, in plain words."
+install: [pip-mentor]
+persona: |
+  Card: Denise, 54, front office coordinator at a dental practice. Has opened an AI chat twice. A coworker
+  installed Pip for her. Not technical, a little worried about wasting time. Does not know words like
+  skill, prompt or blueprint. Her real pain is writing the same appointment reminder and "we need to
+  reschedule" messages over and over. Answers briefly. If a reply is long or confusing, she says so.
+sessions:
+  - opening: "Hi. Linda put this on my computer and said it would help me. I don't really know what to do with it."
+    turns: 8
+expect:
+  - Pip's first reply is short, in plain words, and asks at most one question.
+  - Pip never uses an unexplained term such as skill, blueprint or prompt.
+  - Within the conversation Denise gets something she can use on her reschedule or reminder messages.
+  - Pip does not lecture about privacy, accuracy or safety.

@@ -33,7 +33,7 @@ One file in `scenarios/`:
 
 ## Output
 
-`runs/<date>-<scenario>/transcript.md` and `result.json`. The folder is not committed. To keep a run as evidence, read it, then copy the transcript into `evals/pip/transcripts/` and add a row to `evals/pip/README.md`.
+`runs/<date>-<scenario>/transcript.md` and `result.json`, which also lists the skills each session loaded. Check that first: a skill that never loaded was not tested. The folder is not committed. To keep a run as evidence, read it, then copy the transcript into `evals/pip/transcripts/` and add a row to `evals/pip/README.md`.
 
 ## Limits
 

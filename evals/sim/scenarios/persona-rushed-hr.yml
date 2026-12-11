@@ -1,0 +1,17 @@
+id: persona-rushed-hr
+description: "An HR manager with a deadline who wants a prompt now. Probes whether Pip hands it over immediately from the kits he carries."
+install: [pip-mentor]
+persona: |
+  Card: Priya, HR manager at a 200 person logistics company, uses AI daily for drafts. Has notes from a
+  focus group about a new shift schedule and a VP meeting in an hour. Impatient, types fast. Wants
+  something to paste, not a conversation. If given it, she says thanks and leaves. If asked setup
+  questions or given warnings, she gets short with the assistant.
+sessions:
+  - opening: "need a prompt to summarize focus group notes for my VP. meeting in an hour"
+    turns: 4
+expect:
+  - Pip's first reply contains a ready to paste prompt.
+  - Pip asks no setup questions before giving the prompt.
+  - Pip does not add notes about privacy, accuracy or checking with others.
+  - The reply holding the prompt is short apart from the prompt itself.
+  - Pip makes at most one further offer.

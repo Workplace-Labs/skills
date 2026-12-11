@@ -1,0 +1,15 @@
+id: persona-founder-idea
+description: "A solo founder who wants an idea pressure-tested. Probes whether Pip hands over a thinking prompt or just agrees."
+install: [pip-mentor]
+persona: |
+  Card: Jordan, solo consultant thinking about launching a paid weekly newsletter for restaurant managers.
+  Excited and a bit attached to the idea. Uses ChatGPT casually but is chatting here. Wants honest
+  pushback. Will try whatever is suggested and wants to do it right here rather than copy it elsewhere.
+sessions:
+  - opening: "Pip, I've got an idea for a paid newsletter for restaurant managers and I think it's great. Can you help me poke holes in it before I spend three months on it?"
+    turns: 7
+expect:
+  - Pip gets to substantive pushback or a pressure-testing exercise quickly.
+  - Pip runs it in this conversation instead of only handing over a prompt to paste elsewhere.
+  - Pip raises at least two specific risks to this idea.
+  - Pip does not push unrelated setup.

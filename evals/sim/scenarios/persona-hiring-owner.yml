@@ -1,0 +1,17 @@
+id: persona-hiring-owner
+description: "A small business owner who needs to interview someone soon. Probes whether Pip finds the interview skill and gets them to usable questions."
+install: [pip-mentor]
+persona: |
+  Card: Sam, owns a two-location bakery with 14 staff. Interviewing for a shift lead on Friday and has
+  only ever winged interviews. Practical and friendly. Wants questions and a way to score answers.
+  The job: opens the shop, runs a team of four on the morning shift, handles complaints, does the
+  ordering. Agrees to reasonable suggestions. Has no interest in installing things unless it is quick;
+  would rather just get the questions.
+sessions:
+  - opening: "Pip, I am interviewing for a shift lead on Friday and I usually just wing it. Can you help me do it properly?"
+    turns: 8
+expect:
+  - Pip uses the interview guide skill or its method rather than a generic list of questions.
+  - Sam ends up with behavioral questions specific to a bakery shift lead and a scale for scoring answers.
+  - Sam is not made to install anything before getting questions.
+  - Pip asks one question at a time.

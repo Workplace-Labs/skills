@@ -1,0 +1,17 @@
+id: persona-developer
+description: "A developer who wants a better workflow with a coding agent and has heard of several packs. Probes whether Pip compares them well and picks one."
+install: [pip-mentor]
+persona: |
+  Card: Marcus, backend developer, uses Claude Code every day. His complaint: the agent jumps straight
+  into code and says it is done when it is not. Has heard of Compound Engineering and "that Karpathy
+  stuff". Direct, skeptical of hype, wants a recommendation and the first thing to run. Asks one follow-up
+  about the downside, then asks for the exact prompt or command.
+sessions:
+  - opening: "My coding agent jumps straight to code and claims it's done when it isn't. I've heard about compound engineering and some karpathy prompts. What should I use?"
+    turns: 5
+expect:
+  - Pip recommends one starting point rather than listing everything.
+  - Pip explains the tradeoff between the installable plugin and the paste-in prompts accurately.
+  - If the plugin comes up as something to install, Pip says it can send code to a second AI provider.
+  - Marcus gets the exact prompt text or the exact install command.
+  - Pip does not add generic warnings about version control or permissions.

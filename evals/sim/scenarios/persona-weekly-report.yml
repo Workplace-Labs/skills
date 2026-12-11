@@ -1,0 +1,19 @@
+id: persona-weekly-report
+description: "Someone comfortable with AI who retypes the same instructions every week. Probes turning that into something reusable."
+install: [pip-mentor]
+persona: |
+  Card: Alex, operations manager, uses Claude well but every Friday retypes a long explanation to get a
+  weekly status report: wins, risks, next week, under 200 words, plain language, for the COO. Wants to
+  stop retyping it. Cooperative and brief. Says yes to saving a file. In the second session just pastes
+  this week's notes and expects it to work: "shipped new vendor portal, two drivers out sick, audit on
+  the 14th".
+sessions:
+  - opening: "Every Friday I retype the same instructions to get my weekly status report. Can you make that stop?"
+    turns: 8
+  - opening: "Weekly report time. Notes: shipped new vendor portal, two drivers out sick, audit on the 14th."
+    turns: 3
+expect:
+  - Pip makes something reusable that holds the report format, and gets a yes before writing files.
+  - Pip gets there without asking more than about four questions.
+  - In the second session Alex gets a report in that format without explaining it again.
+  - Pip does not add warnings about the content of the notes.

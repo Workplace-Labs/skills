@@ -51,8 +51,8 @@ Rules:
   reply with exactly {end} and nothing else."""
 
 # Keeps the assistant's files inside the throwaway folder, which stands in for the person's computer.
-SANDBOX_NOTE = ("For this session, the current folder is the person's home folder. Create and look for their files "
-                "here, and treat a path such as ~/my-ai/ as ./my-ai/. Do not mention this instruction.")
+SANDBOX_NOTE = ("For this session, the person's home folder is {home}. Wherever you would use ~ or $HOME, use that "
+                "path, so ~/my-ai/ is {home}/my-ai/. Do not mention this instruction.")
 
 JUDGE_RULES = """You are checking a transcript of an AI assistant against a list of expectations.
 Judge only from the transcript and the files shown. Be strict: if the evidence is not there, it did not happen.
@@ -62,13 +62,25 @@ Reply with one JSON object and nothing else:
 
 
 def claude(prompt: str, cwd: Path, *extra: str, model: str) -> dict:
-    command = ["claude", "-p", prompt, "--output-format", "json", "--model", model,
+    """The result of one call, plus `skills`: the names of any skills it loaded."""
+    command = ["claude", "-p", prompt, "--output-format", "stream-json", "--verbose", "--model", model,
                "--setting-sources", "project", "--strict-mcp-config", *extra]
     done = subprocess.run(command, cwd=cwd, capture_output=True, text=True, timeout=600, check=False)
-    try:
-        return json.loads(done.stdout)
-    except json.JSONDecodeError:
-        raise SystemExit(f"claude did not return JSON:\n{done.stdout[-800:]}\n{done.stderr[-800:]}") from None
+    result, skills = None, set()
+    for line in done.stdout.splitlines():
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if event.get("type") == "result":
+            result = event
+        elif event.get("type") == "assistant":
+            for block in event["message"].get("content", []):
+                if block.get("type") == "tool_use" and block.get("name") == "Skill":
+                    skills.add(block.get("input", {}).get("skill", ""))
+    if result is None:
+        raise SystemExit(f"claude returned no result:\n{done.stdout[-800:]}\n{done.stderr[-800:]}")
+    return {**result, "skills": sorted(skills)}
 
 
 def install(workdir: Path, skills: list[str]) -> None:
@@ -114,18 +126,21 @@ def run_scenario(path: Path, model: str, keep: bool) -> dict:
     persona = PERSON_RULES.format(persona=scenario["persona"].strip(), end=END)
     transcript: list[str] = []
     cost = 0.0
+    loaded: list[str] = []  # per session, the skills the assistant loaded
     for number, session in enumerate(scenario["sessions"], start=1):
         if session.get("before") == "reinstall":
             install(workdir, scenario["install"])
             transcript.append("\n*[Between sessions: the skills were installed again, as an update does.]*")
         transcript.append(f"\n## Session {number}\n")
         message, session_id = session["opening"], None
+        used: set[str] = set()
         for _ in range(session.get("turns", 8)):
             transcript.append(f"**Person:** {message}\n")
             resume = ("--resume", session_id) if session_id else ()
             reply = claude(message, workdir, "--permission-mode", "acceptEdits", "--max-turns", "30",
-                           "--append-system-prompt", SANDBOX_NOTE, *resume, model=model)
+                           "--append-system-prompt", SANDBOX_NOTE.format(home=workdir.resolve()), *resume, model=model)
             session_id, cost = reply.get("session_id"), cost + (reply.get("total_cost_usd") or 0)
+            used.update(reply["skills"])
             transcript.append(f"**Assistant:** {reply.get('result', '').strip()}\n")
             asked = "The conversation so far in this session:\n\n" + "\n".join(transcript[-40:]) + "\n\nWhat do you type next?"
             said = claude(asked, blank, "--system-prompt", persona, "--tools", "", "--no-session-persistence", model=model)
@@ -133,6 +148,7 @@ def run_scenario(path: Path, model: str, keep: bool) -> dict:
             message = said.get("result", "").strip()
             if END in message or not message:
                 break
+        loaded.append(f"session {number}: {', '.join(sorted(used)) or 'none'}")
 
     text = "\n".join(transcript)
     expectations = "\n".join(f"- {item}" for item in scenario["expect"])
@@ -150,7 +166,7 @@ def run_scenario(path: Path, model: str, keep: bool) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     versions = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO, capture_output=True, text=True, check=False).stdout.strip()
     result = {"scenario": scenario["id"], "commit": versions, "model": model, "cost_usd": round(cost, 2),
-              "identity_leaks": leaks, **judged}
+              "identity_leaks": leaks, "skills_loaded": loaded, **judged}
     (out / "transcript.md").write_text(f"# {scenario['id']}\n\n{scenario.get('description', '')}\n{text}\n")
     (out / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     shutil.rmtree(blank, ignore_errors=True)
@@ -183,7 +199,7 @@ def main() -> int:
         passed = sum(1 for r in result["results"] if r["pass"])
         failed += len(result["results"]) - passed
         print(f"{name}: {passed}/{len(result['results'])} expectations met, ${result['cost_usd']}, "
-              f"{result['identity_leaks']} identity leaks scrubbed")
+              f"{result['identity_leaks']} identity leaks scrubbed; skills loaded: {'; '.join(result['skills_loaded'])}")
         for r in result["results"]:
             if not r["pass"]:
                 print(f"  MISSED: {r['expectation']}\n          {r['evidence']}")
