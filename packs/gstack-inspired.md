@@ -31,4 +31,4 @@ Office Hours (six questions, one at a time, then a design brief), CEO Review (re
 - Plain text only, no scripts. Read at Workplace-Labs/keypop f1cad33 (latest commit and kit file change 2026-10-14). Source checked at 9380a2d (2026-12-10).
 
 ## Start with
-Office Hours, before anything is built. Copy its "text" from the kit file at the url above, paste it into a chat and describe the idea.
+Office Hours, before anything is built. Paste it into a chat and describe the idea.

@@ -41,7 +41,6 @@ If you are running as an installed skill, skills work for this person. Never tel
 - **Skills:** upload a skill to an agent: the Build tab, Skills, Add skill, "Upload a skill". It takes a ZIP that includes `SKILL.md`, which is how our downloads are built. The licence needed and whether an admin has to turn it on are unconfirmed. Ask the person what they see.
 - **Internet and scripts:** preview limits apply. Unconfirmed. Assume instructions only.
 - **Where a Sidekick lives:** Copilot's custom instructions or personalization settings. The location is unconfirmed. Ask the person what they see.
-- **This is usually an employer-controlled tool.** Follow the sharing guidance in any blueprint that handles personal context, and expect third-party skills to need approval.
 
 ## Gemini
 

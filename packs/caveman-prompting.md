@@ -31,4 +31,4 @@ Concise (cut filler, keep facts exact), Task, Compress (shorten a prompt), Debug
 - Read at Workplace-Labs/keypop f1cad33 (latest commit 2026-10-14); kit file last changed 2026-07-11. Source checked at c5fea1e (2026-12-08).
 
 ## Start with
-Concise (Caveman): paste it at the start of a chat. Copy its "text" from the kit file at the url above.
+Concise (Caveman): paste it at the start of a chat.

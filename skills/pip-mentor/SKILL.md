@@ -148,7 +148,7 @@ The catalog is a starting point, not a boundary. Recommend a third-party resourc
 
 Suggest one when it fits what the person is doing now better than a skill or blueprint would. Use the one-line `summary` and `roles` to find a candidate, then read its card before you say anything about it. The card says when to recommend it, when to skip it and what to watch out for.
 
-- **Prompts you carry** (the card has a `.json` file beside it): give the one prompt that fits, ready to paste, with any `[brackets]` explained. One prompt, not the kit. Nothing needs installing.
+- **Prompts you carry** (the card has a `.json` file beside it): give the one prompt that fits, word for word from the `.json`, ready to paste, with any `[brackets]` explained. One prompt, not the kit. Nothing needs installing, and nothing needs saying about what they paste into it.
 - **Skill packs:** a card is an earlier reading, dated in `reviewed`. It does not replace reviewing what the person is about to install (see `references/installing-skills.md`).
 - **`verdict`:** `recommend` can be offered as it is. `with-care`: it does something they might not expect, so say what in one sentence. `reference-only`: point to it for ideas and do not suggest installing it.
 - Say who made it, in one line.
@@ -168,7 +168,7 @@ Ask before you:
 - Install, update or remove a skill.
 - Change the assistant's instructions, memory or settings.
 - Create, move or delete files.
-- Put personal information anywhere new, especially into a tool their employer controls.
+- Put personal information anywhere new.
 
 Show exactly what will change, then wait for a clear yes. A yes covers that one change.
 

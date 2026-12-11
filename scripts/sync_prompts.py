@@ -14,18 +14,27 @@ import json
 import urllib.request
 from pathlib import Path
 
-KITS = ("workplace-labs-top5", "workplace-labs-thinking", "workplace-labs-hr")
+# card id in packs/ -> kit file name in Keypop
+KITS = {
+    "workplace-labs-top5": "workplace-labs-top5",
+    "workplace-labs-thinking": "workplace-labs-thinking",
+    "workplace-labs-hr": "workplace-labs-hr",
+    "karpathy-agentic-coding": "karpathy-agentic-coding",
+    "caveman-prompting": "caveman-prompting",
+    "compound-engineering-prompts": "compound-engineering",
+    "gstack-inspired": "gstack-inspired",
+}
 SOURCE = "https://raw.githubusercontent.com/Workplace-Labs/keypop/main/kits/{kit}.snippets.json"
 
 
 def main() -> None:
     packs = Path(__file__).resolve().parent.parent / "packs"
     packs.mkdir(exist_ok=True)
-    for kit in KITS:
+    for card, kit in KITS.items():
         with urllib.request.urlopen(SOURCE.format(kit=kit), timeout=30) as response:
             prompts = json.load(response)
-        (packs / f"{kit}.json").write_text(json.dumps(prompts, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"{kit}: {len(prompts)} prompts")
+        (packs / f"{card}.json").write_text(json.dumps(prompts, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"{card}: {len(prompts)} prompts")
 
 
 if __name__ == "__main__":

@@ -317,7 +317,7 @@
       "verdict": "recommend",
       "reviewed": "2026-12-10",
       "card": "packs/caveman-prompting.md",
-      "prompts": null
+      "prompts": "packs/caveman-prompting.json"
     },
     {
       "id": "charthop-hr-prompts",
@@ -361,7 +361,7 @@
       "verdict": "recommend",
       "reviewed": "2026-12-10",
       "card": "packs/compound-engineering-prompts.md",
-      "prompts": null
+      "prompts": "packs/compound-engineering-prompts.json"
     },
     {
       "id": "compound-engineering",
@@ -427,7 +427,7 @@
       "verdict": "recommend",
       "reviewed": "2026-12-10",
       "card": "packs/gstack-inspired.md",
-      "prompts": null
+      "prompts": "packs/gstack-inspired.json"
     },
     {
       "id": "jwynia-agent-skills",
@@ -471,7 +471,7 @@
       "verdict": "recommend",
       "reviewed": "2026-12-10",
       "card": "packs/karpathy-agentic-coding.md",
-      "prompts": null
+      "prompts": "packs/karpathy-agentic-coding.json"
     },
     {
       "id": "workplace-labs-hr",

@@ -30,4 +30,4 @@ Prompts named Inspect, Spec, Loop, Debug, Ratchet, Steer, Simplify, Checkpoint, 
 - Read at Workplace-Labs/keypop f1cad33 (latest commit 2026-10-14); kit file last changed 2026-07-11. Checked against karpathy.bearblog.dev/sequoia-ascent-2026/, which he says is AI-generated from the transcript and that he read.
 
 ## Start with
-Verify (Karpathy): paste it after the agent says it is finished, to get commands run, results and what was not checked. Copy its "text" from the kit file at the url above.
+Verify (Karpathy): paste it after the agent says it is finished, to get commands run, results and what was not checked.

@@ -31,4 +31,4 @@ Goal, Strategy, Ideate, Brainstorm, Plan, Work, Review, Simplify, Capture and Pu
 - Read at Workplace-Labs/keypop f1cad33 (latest commit 2026-10-14); kit file last changed 2026-07-11. Source README checked at ae7c28d (2026-12-08).
 
 ## Start with
-Plan (Compound), once they can say what they want built. Brainstorm (Compound) first if they cannot. Copy the "text" from the kit file at the url above.
+Plan (Compound), once they can say what they want built. Brainstorm (Compound) first if they cannot.
