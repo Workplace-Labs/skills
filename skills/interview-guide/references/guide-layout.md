@@ -10,8 +10,9 @@ Rating scale: 1 to 5, behaviorally anchored
 
 INSTRUCTIONS FOR THE INTERVIEWER
 - Ask every candidate the same questions, as written and in the same order.
+- Open by asking the candidate to answer with the situation, their task, what they did and the result.
 - Use the follow-up probes to get one specific example: what happened, what the candidate did, and how it turned out.
-- Write down what the candidate said and did, in their words where you can, rather than your impressions.
+- During the interview, listen and write down what the candidate said and did, in their words where you can, rather than your impressions. Save the scoring for afterward.
 - Rate only what the candidate shows they actually did, not their intentions or personality.
 - Score each question right after the interview, before you compare notes with anyone. Most candidates fall between 2 and 4.
 
@@ -58,7 +59,7 @@ Keep the scorecards. Once you have enough hires, you can check whether higher in
 Built with the method of the Structured Interview Maker from People Strategies (people-strategies.com).
 ```
 
-Print one copy per candidate, or keep one blank guide and a scorecard for each candidate. With a panel, each interviewer takes their own notes on their own copy and scores before comparing with the others.
+Print one copy per candidate, or keep one blank guide and a scorecard for each candidate. With a panel, agree beforehand who asks which question. Each interviewer takes their own notes on their own copy and scores before comparing with the others.
 
 ## Scorecard for comparing candidates
 

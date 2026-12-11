@@ -1,6 +1,6 @@
 # Rules for questions, probes and anchors
 
-These rules are the instructions behind the Structured Interview Maker by Dave Dubin, PhD, of People Strategies, kept close to his wording. Follow them exactly. They are what makes the interview structured.
+These rules are the instructions behind the Structured Interview Maker by Dave Dubin, PhD, of People Strategies, kept close to his wording, plus two from his December 2026 workshop in our words: no job-knowledge questions and no leading probes. Follow them exactly. They are what makes the interview structured.
 
 ## The level note
 
@@ -22,15 +22,25 @@ Describe only the situation the candidate faced, never the behavior you will rat
 
 No hypotheticals and no yes-or-no questions.
 
+No job-knowledge questions. They ask what the candidate knows, not what they did, and could have gone on the application.
+
+- Write: "Tell me about a time a customer account looked like it might not renew."
+- Not: "What early warning signs do you track to spot an account at risk?"
+
 ## The probes
 
 Three follow-up probes for a competency, two for the realistic job preview. They get the candidate to specifics: what they did themselves, how they did it, what happened as a result, and what they would do differently. At least one probe should draw out the detail that separates a 5 from a 3.
+
+Probes do not lead. Ask open questions that do not suggest the right answer.
+
+- Write: "Who else was involved, and what did you ask of them?"
+- Not: "Did you make sure to bring in your manager?"
 
 ## The anchors
 
 Rating anchors for 5, 4, 3, 2 and 1. The levels are named 5 Outstanding, 4 Strong, 3 Acceptable, 2 Weak, 1 Poor.
 
-Interviewers tick these as checkboxes while they listen, so write each anchor as one observable behavior that an answer either shows or does not show (for example "Named an owner for each step").
+Interviewers check these off against what the candidate said, so write each anchor as one observable behavior that an answer either shows or does not show (for example "Named an owner for each step").
 
 1. First pick the three or four aspects of a strong answer to this question, such as how early the candidate acted, how they planned, who they involved and what resulted.
 2. Then write one anchor for each aspect at every level, in the same order. Every level has the same number of anchors, and a rater can follow one aspect from 5 down to 1.

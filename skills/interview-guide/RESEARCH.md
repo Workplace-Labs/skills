@@ -14,6 +14,7 @@ Dave Dubin, PhD, of People Strategies, contributed this skill. It is based on hi
 
 - Dave Dubin, PhD, [Structured Interview Maker](https://people-strategies.com/structured-interview-maker/), People Strategies, 2026. Dave is an I/O psychologist with a PhD from the University of Houston and about 15 years in selection and validation work. The job analysis step, the rules for questions, probes and anchors, the level notes, the realistic job preview, the fairness rule, the instructions for the interviewer, the scoring rules and the scoring arithmetic all come from his tool.
 - The short prompt Dave shared for the Workplace Labs workshop "Structured Interviews Made Easy with AI" on December 9, 2026. The quick question mode follows it.
+- Dave Dubin's talk and demonstration in that workshop, which was streamed publicly ([recap](https://video.aiforhrmastermind.com/public/ai-for-hr-mastermind/structured-interviews-made-easy-with-ai-recap.pdf)). Added in 0.13.0: probes that do not lead, no job-knowledge questions, asking candidates for the situation, task, action and result, listening during the interview and scoring afterward, agreeing who asks what on a panel, the questions to put to people who do the job (the first two are his, the third is ours, from his point about people who leave early), and how he explains why structure matters.
 
 **Published guidance**
 
@@ -21,7 +22,7 @@ Dave Dubin, PhD, of People Strategies, contributed this skill. It is based on hi
 
 **Published research**
 
-- Sackett, Zhang, Berry and Lievens, 2022, Journal of Applied Psychology. Dave's tool cites this re-analysis of hiring research for the finding that structured interviews had the strongest link to job performance of the hiring methods studied. We repeat the citation as his tool gives it and did not re-read the paper for this skill.
+- Sackett, Zhang, Berry and Lievens, 2022, Journal of Applied Psychology. Dave's tool cites this re-analysis of hiring research for the finding that structured interviews had the strongest link to job performance of the hiring methods studied. The paper reports average validities of .42 for structured and .19 for unstructured interviews, which is the basis for "about twice". We checked those figures against published copies and summaries and did not re-read the whole paper.
 
 ## Design rationale
 
@@ -30,8 +31,11 @@ Dave Dubin, PhD, of People Strategies, contributed this skill. It is based on hi
 | Start from a quick job analysis, with job-specific and general competencies | A good interview covers both kinds, and the questions should come from the job | Dave's tool |
 | The person confirms three to six competencies before anything is written | The hiring manager knows the job, and the count sets the interview length | Dave's tool |
 | The question describes only the situation, never the behavior being rated | A question that hints at the good answer gets rehearsed answers | Dave's tool |
-| Anchors are single observable behaviors, the same aspects at every level | Interviewers tick them while listening, and can follow one aspect from 5 to 1 | Dave's tool |
+| Anchors are single observable behaviors, the same aspects at every level | Interviewers check them off one by one, and can follow one aspect from 5 to 1 | Dave's tool |
 | A realistic job preview closes the interview | It tests fit with the hardest parts of the job | Dave's tool |
+| Probes are open and do not suggest the answer | A leading probe hands the candidate the behavior being rated | Dave, workshop |
+| The interviewer listens and takes notes, then scores afterward | Full attention goes to the candidate first, then to the evidence | Dave, workshop |
+| Gives three questions to ask top performers when asked | Stories about what great people did sharpen the questions and anchors more than a job description | Dave, workshop |
 | Scoring uses only the notes, with quoted evidence, and leans to the lower level when unsure | Keeps the score tied to what the candidate said | Dave's tool |
 | The interviewer sets the final score, and the skill never recommends a hire | People make hiring decisions | Dave's tool, and a Workplace Labs guardrail |
 | The skill points out, once and kindly, when notes record an impression or a comparison instead of evidence | The point of structure is to leave less room for bias, and the moment of scoring is when it creeps in | Workplace Labs addition, drawing on the OPM guide |
@@ -62,8 +66,10 @@ These are single runs, so the next one may differ. Changes in 0.12.0 (unscored q
 
 Dave's hosted tool was demonstrated live in the workshop on December 9, 2026. That is evidence about his tool, not about this skill: the tool runs each step as a separate request, checks the output format in code and does the scoring arithmetic in code, while this skill asks the assistant to do that in conversation.
 
+The changes in 0.13.0 were checked in single command-line runs on Claude Haiku: a thin job request, a quick question, "why bother" and "what should I ask our best people". A full guide was run on an earlier draft of these changes.
+
 No validation study links guides made by this skill, or by the tool, to job performance. The research cited above is about structured interviews in general.
 
 ## Independence
 
-Dave Dubin gave permission to share his tool as a skill, and reviewed and approved version 0.1.0. The company context files and the rules for using them were added by Workplace Labs in 0.2.0, after his review. In 0.10.0 Workplace Labs replaced his tool's page with a much smaller scorecard that keeps his rating scale, his scoring arithmetic, his interviewer instructions in shortened form and a credit line. His company's branding is not on it. In 0.11.0 Workplace Labs added the coaching toward evidence and the handling of who-to-hire questions. All of these changes were made after his review, and he has not seen them. The authors of the cited paper have not reviewed or endorsed it. This skill is not legal advice.
+Dave Dubin gave permission to share his tool as a skill, and reviewed and approved version 0.1.0. The company context files and the rules for using them were added by Workplace Labs in 0.2.0, after his review. In 0.10.0 Workplace Labs replaced his tool's page with a much smaller scorecard that keeps his rating scale, his scoring arithmetic, his interviewer instructions in shortened form and a credit line. His company's branding is not on it. In 0.11.0 Workplace Labs added the coaching toward evidence and the handling of who-to-hire questions. In 0.13.0 Workplace Labs added points from his December 9 workshop, in our wording. All of these changes were made after his review, and he has not seen them. The authors of the cited paper have not reviewed or endorsed it. This skill is not legal advice.

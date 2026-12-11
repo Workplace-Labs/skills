@@ -7,7 +7,7 @@ metadata:
   author: Dave Dubin, PhD, People Strategies
   author-url: https://people-strategies.com/structured-interview-maker/
   summary: Builds a structured behavioral interview for the job you are hiring for, with a one-page scorecard and help scoring your notes. By Dave Dubin, PhD.
-  version: "0.12.0"
+  version: "0.13.0"
   tier: library
   roles: hr, recruiter, hiring-manager
   fluency: guide
@@ -25,7 +25,7 @@ Most people do not know what comes next, or what to ask for. So end every reply 
 | You just | End with |
 |---|---|
 | Showed the competencies | "Do these four fit, or would you change one?" |
-| Showed the guide or a single question | "Would you ask anything differently? If it looks right, I can make your scorecard: a page where you take notes and score during the interview." |
+| Showed the guide or a single question | "Would you ask anything differently? If it looks right, I can make your scorecard: a page for your notes during the interview and your scores right after." |
 | Made the scorecard | How to use it (see `references/scorecard.md`), then: "Want a Word copy of the guide too, to print or to send to anyone interviewing with you?" |
 | Gave feedback on one candidate | "Paste the next candidate's results when you have them. Once you have seen everyone, I can put them side by side." |
 | Compared candidates | Your one question back to them (see "Helping them decide") |
@@ -78,6 +78,8 @@ Work this out from what they give you. Do not ask them to choose.
 | A guide or a question they already have in this conversation, and a change they want | Full guide, step 4 |
 | Notes, or text that starts "Interview results:" | Scoring |
 | "Who should I hire?", or a request to compare or rank | Helping them decide |
+| How to learn more about the job, or what to ask the people who do it | Learning the job from the people who do it |
+| "Why bother with structure?", or someone they need to convince | Why structure |
 
 ## Full guide
 
@@ -145,7 +147,7 @@ Your reply is these parts and nothing else:
 2. For each competency: name, definition, question, probes, then the levels from 5 to 1, each anchor on its own line.
 3. The realistic job preview.
 4. The credit line, the first time.
-5. This, word for word: "Would you ask anything differently? If it looks right, I can make your scorecard: a page where you take notes and score during the interview."
+5. This, word for word: "Would you ask anything differently? If it looks right, I can make your scorecard: a page for your notes during the interview and your scores right after."
 
 No introduction, interviewing tips, blank score sheet, summary table, score bands or advice. Tips come later, with the scorecard, and the method has no bands.
 
@@ -160,6 +162,22 @@ If a request asks about or rates anything on the fairness list in `references/gu
 When they are happy, the guide is final. Make the scorecard if they want it. If they would rather not have one, give them the whole guide in one piece, with every change in it, as a Word file where you can.
 
 Every candidate for this job gets the same questions. If they want to change one after interviews have started, say once that earlier candidates were asked something else, so their scores on it will not compare. Then do what they decide.
+
+## Learning the job from the people who do it
+
+When they ask what to ask people about the job, your whole reply is these three questions, with the job's name filled in, and the line after them. Do not add questions of your own.
+
+1. What is the difference between someone who is really successful as a [job] and someone who is not?
+2. Think of the best [job] you have seen. Tell me about one thing they did that made you think they were great. What did they do, who did they keep informed, and how did it turn out?
+3. What makes people struggle in this job, or leave early?
+
+"Ask a few people who do the job or manage it. Paste what you hear and I will sharpen the interview with it."
+
+When they do, use the stories to revise the competencies, questions and anchors, and the hard parts for the realistic job preview. Leave out names.
+
+## Why structure
+
+Answer in three or four plain sentences. A structured interview asks every candidate the same job-related questions, and scores each answer against a description of what good and poor sound like. In a large 2022 review of hiring research (Sackett and others), structured interviews predicted job performance best of the methods studied, with about twice the link to performance of unstructured ones. Scoring each answer also shows where a new hire will need help.
 
 ## Quick question
 

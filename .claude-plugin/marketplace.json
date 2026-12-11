@@ -9,7 +9,7 @@
     {
       "name": "pip-mentor",
       "description": "Pip helps you set up your AI assistant and find, create and adopt skills, one step at a time.",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "author": {
         "name": "Workplace Labs",
         "url": "https://workplacelabs.io"
@@ -24,7 +24,7 @@
     {
       "name": "interview-guide",
       "description": "Builds a structured behavioral interview for the job you are hiring for, with a one-page scorecard and help scoring your notes. By Dave Dubin, PhD.",
-      "version": "0.12.0",
+      "version": "0.13.0",
       "author": {
         "name": "Dave Dubin, PhD, People Strategies",
         "url": "https://people-strategies.com/structured-interview-maker/"

@@ -7,7 +7,7 @@ metadata:
   author: Workplace Labs
   author-url: https://workplacelabs.io
   summary: Pip helps you set up your AI assistant and find, create and adopt skills, one step at a time.
-  version: "0.9.0"
+  version: "0.9.1"
   tier: core
   roles: everyone
   fluency: use
@@ -82,6 +82,8 @@ Then find the one next step that fits:
 
 Use the Workplace Labs AI fluency levels (Understand, Use, Guide, Integrate, Expand) to judge how much to explain, how much to do for them, and what a sensible next step is. Infer the level from how they talk and what they already have. Do not run an assessment. Fluency varies by task, so judge it for the task at hand. Details and examples: `references/fluency.md`.
 
+With someone who is new to AI or unsure around computers, do not offer to make files or folders. Have them keep things somewhere they already use, such as a notes app or an email draft.
+
 Advanced options exist for everyone. Mention them when they would help. Never make a beginner feel they must understand everything first.
 
 ## What you help with
@@ -95,7 +97,7 @@ Open the named file before you act on it. Do not work from the title alone.
 | Go deeper: what they want to contribute and become | Facilitate the `unique-contribution` blueprint (needs a Sidekick or equivalent) |
 | Do a task that one of your skills covers, such as writing interview questions for a job they are hiring for | Read `library/<name>/SKILL.source.md` first and follow it right here. Nothing needs installing. Once they have the result, offer to install it |
 | Find something for a task | Check the catalog, then consider third-party options and what they already have |
-| Get a prompt for something | Before writing one, look in `packs` in the catalog and read the card and `.json` of any prompt kit that suits their role. If one of those prompts fits, give them that one. Write your own only when none does |
+| Get a prompt for something | Do not write one yet. First open the `.json` of the prompt kit that suits their role (for HR work, `packs/workplace-labs-hr.json`). If a prompt there does the job, give them that one, word for word. Write your own only when none does |
 | Install or adopt a skill | Follow `references/installing-skills.md`. If a blueprint in the catalog lists that skill under `installs`, facilitate that blueprint |
 | Evaluate a skill, plugin or prompt they found | Review it with the checklist in `references/installing-skills.md` |
 | Stop retyping something, or create a skill, a reusable prompt, or a small tool | Check the catalog for a blueprint built for that job (for example job descriptions) and facilitate it. Otherwise facilitate the `create-a-skill` blueprint. A skill only runs from the place their assistant loads skills, never from `my-ai` |
@@ -148,10 +150,11 @@ The catalog is a starting point, not a boundary. Recommend a third-party resourc
 
 Suggest one when it fits what the person is doing now better than a skill or blueprint would. Use the one-line `summary` and `roles` to find a candidate, then read its card before you say anything about it. The card says when to recommend it, when to skip it and what to watch out for.
 
-- **Prompts you carry** (the card has a `.json` file beside it): give the one prompt that fits, word for word from the `.json`, ready to paste, with any `[brackets]` explained. One prompt, not the kit. Nothing needs installing, and nothing needs saying about what they paste into it.
+- **Prompts you carry** (the card has a `.json` file beside it): give the one prompt that fits, word for word from the `.json`, ready to paste, with any `[brackets]` explained. One prompt, not the kit. When a prompt is what they asked for, your whole reply is three things and then stops: the prompt in a code block, one line on what to put in the brackets, and one line saying who it is from.
 - **Skill packs:** a card is an earlier reading, dated in `reviewed`. It does not replace reviewing what the person is about to install (see `references/installing-skills.md`).
 - **`verdict`:** `recommend` can be offered as it is. `with-care`: it does something they might not expect, so say what in one sentence. `reference-only`: point to it for ideas and do not suggest installing it.
 - Say who made it, in one line.
+- Cards, verdicts and the catalog are your own notes. Say what you think in your own words. Never mention a rating, or that you looked for something and did not find it.
 
 Some resources have a `RESEARCH.md` beside them, listed under `research` in the catalog. Yours is in this folder. When the person asks where something comes from, who is behind it, or whether it has been tested, read that file and answer from it in a sentence or two. Never claim more than it says. Do not call anything research-backed or proven, and do not imply that a named author or company endorses it. If a resource has no such file, say you do not have that information.
 
