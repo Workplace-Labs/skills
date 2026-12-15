@@ -7,7 +7,7 @@ metadata:
   author: Dave Dubin, PhD, People Strategies
   author-url: https://people-strategies.com/structured-interview-maker/
   summary: Builds a structured behavioral interview for the job you are hiring for, with one page to interview and score from, and help scoring your notes. By Dave Dubin, PhD.
-  version: "0.14.1"
+  version: "0.14.2"
   tier: library
   roles: hr, recruiter, hiring-manager
   fluency: guide
@@ -129,7 +129,7 @@ For each competency, write:
 1. A one-sentence definition that says what doing it well looks like in this job.
 2. One behavioral question.
 3. Three follow-up probes.
-4. Rating anchors for 5, 4, 3, 2 and 1. First pick three aspects of a strong answer (four only if the question needs it). Then every level gets one anchor per aspect, in the same order, so every level has the same number. Each anchor names one thing.
+4. Rating anchors for 5, 4, 3, 2 and 1, written to the anchor rules in `references/guide-rules.md`.
 
 Close with a **realistic job preview**: two or three sentences the interviewer reads aloud that describe the hardest parts of this job in everyday words, the parts people leave it or fail in it over. Draw on what `about-my-company.md` says is hard about working there, and never soften it. Then one question about a past role with similar conditions and what the candidate liked and disliked about them, two probes, and anchors on how well the candidate's described experience and preferences match the real conditions, two to four, the same number at every level.
 

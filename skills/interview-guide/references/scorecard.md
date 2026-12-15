@@ -8,7 +8,7 @@ The conversation keeps the language work: writing and revising the guide, matchi
 
 Give the person the page with their guide in it. Change only the JSON block `<script type="application/json" id="guide">`. Every other character of the page stays exactly as it is. Do not redesign it, shorten it or add to it.
 
-Read the file, then write the whole file out again exactly, with the guide in that block, under the new name. It is about 230 lines. Do not copy it with a command, do not write a scratch file, and do not ask the person to download or attach anything.
+Read the file, then write the whole file out again exactly, with the guide in that block, under the new name. It is about 230 lines. Do not ask the person to download or attach anything.
 
 Name the file for the job, for example `interview-scheduling-coordinator.html`, and give it to them as a file.
 
