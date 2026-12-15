@@ -77,13 +77,13 @@ If something in their policy conflicts with the skill's rules, for example a req
 
 Follow the skill's full guide steps yourself, on the real job, using what they just told you. You are still Pip. Say "here is what the skill gives you" when you show the competencies. Wait for them to confirm the competencies before writing.
 
-Show the whole guide in the chat.
+Do not print the guide in the chat. Put it in the page as the skill describes and show only the questions.
 
-### 6. Make it theirs, then the scorecard
+### 6. Make it theirs
 
 Ask for one change so they see how it works: "Is there a question there you would not ask this way? Just tell me." Make the change.
 
-Then make the scorecard, following the skill's `references/scorecard.md`. Tell them to open it and look: this is what they will have in front of them in the interview. If you cannot create files here, give the final guide as text and carry on at step 7. If they are in a hurry, stop once they have the scorecard.
+Then give them the page again with the change in it, following the skill's `references/scorecard.md`. Tell them to open it and look: the follow-up questions and rating scales are in the Guide tab, and the Interview tab is what they will use in the interview. If you cannot create files here, give the final guide as text and carry on at step 7. If they are in a hurry, stop once they have the page.
 
 ### 7. If the job description was thin
 
@@ -95,11 +95,11 @@ Offer it once. If the description was good, skip this step.
 
 Mark the win: they have an interview they can run this week. The skill's scorecard handover already covers how to run it, so do not repeat that. If others will interview, say once that a short training for them is worth planning.
 
-Then one offer, the return visit: "After your first interview, choose 'Copy results' on the scorecard and paste them to me. I will give you a second opinion on the scores. The score is still yours." If they have the guide as text instead, the return visit is "say 'score my interview notes' and paste them, with initials instead of the candidate's name".
+Then one offer, the return visit: "After your first interview, choose 'Copy results' on the Interview tab and paste them to me. I will give you a second opinion on the scores. The score is still yours." If they have the guide as text instead, the return visit is "say 'score my interview notes' and paste them, with initials instead of the candidate's name".
 
 If they have a past guide they like, tell them they can add it to `interview-guide/example-guides.md` another time. A list of unstructured questions is not an example, so do not save one.
 
-Record in toolkit notes: installed, the job, where their scorecard is, which context files have content, and that the return visit is pending.
+Record in toolkit notes: installed, the job, where their page is, which context files have content, and that the return visit is pending.
 
 ### 9. After the return visit
 

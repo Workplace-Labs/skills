@@ -47,7 +47,8 @@ Dave Dubin, PhD, of People Strategies, contributed this skill. It is based on hi
 | No fixed competency library | The tool generates competencies for each job | Dave's tool |
 | Three context files for the company, its interview standards and past guides, kept in the person's own toolkit since 0.6.0 so an update cannot erase them | An I/O psychologist inside a company works from its values, its hiring policy and what it has used before. The tool starts from the job alone | Workplace Labs addition |
 | Company standards can add to the method and cannot relax it | The question, anchor and fairness rules are what make the interview structured | Workplace Labs addition |
-| The guide is written and revised in the chat, and the page is only a scorecard for the interview itself | The assistant already writes, revises, compares and makes documents. The page adds what a chat is bad at during an interview: checkboxes, notes that stay put and arithmetic done in code | Workplace Labs adaptation of Dave's tool |
+| The guide is written and revised in the chat, and the page holds the whole guide, the interview notes and scoring, and the side-by-side comparison (0.14.0) | The chat shows only the questions. Long anchor lists are hard to read in a chat, and the page adds what a chat is bad at: print, checkboxes, notes that stay put, arithmetic done in code and a table of candidates | Workplace Labs adaptation of Dave's tool |
+| When there is no job description, ask once what the business does and what a typical day is (0.14.0) | Questions come out generic without it. This adds an input to the job analysis | Workplace Labs addition, not reviewed by Dave |
 | The page is small enough for an assistant to write out from its text | ChatGPT cannot copy a file out of a skill, and asking the person to download and attach a blank page was too much work | Workplace Labs decision |
 | One page only, with no model call and no key. Earlier versions carried a larger page that held the whole flow | One path for most people | Workplace Labs decision |
 | A pointer to a better job description when the input is thin | The job analysis is only as good as what it starts from | Workplace Labs addition |
@@ -66,7 +67,7 @@ These are single runs, so the next one may differ. Changes in 0.12.0 (unscored q
 
 Dave's hosted tool was demonstrated live in the workshop on December 9, 2026. That is evidence about his tool, not about this skill: the tool runs each step as a separate request, checks the output format in code and does the scoring arithmetic in code, while this skill asks the assistant to do that in conversation.
 
-The changes in 0.13.0 were checked in single command-line runs on Claude Haiku: a thin job request, a quick question, "why bother" and "what should I ask our best people". A full guide was run on an earlier draft of these changes.
+The page-first changes in 0.14.0 were checked only in headless Chrome and command-line runs on Claude Haiku, not in claude.ai or ChatGPT, and Dave has not seen them. The changes in 0.13.0 were checked in single command-line runs on Claude Haiku: a thin job request, a quick question, "why bother" and "what should I ask our best people". A full guide was run on an earlier draft of these changes.
 
 No validation study links guides made by this skill, or by the tool, to job performance. The research cited above is about structured interviews in general.
 

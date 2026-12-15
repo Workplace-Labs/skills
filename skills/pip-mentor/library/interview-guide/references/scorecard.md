@@ -1,17 +1,16 @@
-# The scorecard
+# The page
 
-`assets/scorecard.html` is a small page for the interviewer, for notes during the interview and scoring right after: each question with its follow-ups, a notes box, the behaviors to check off, a suggested score, their own score, and a button that copies the results to paste back to you. It needs no account and no API key.
+`assets/scorecard.html` holds the whole guide and everything after it, in three tabs. Guide: every question with its follow-ups and rating scale, the realistic job preview, instructions for the interviewer, and a button to print or save as PDF. Interview: a notes box, the behaviors to check off, a suggested score and their own score for each question, per candidate. Compare: every candidate's scores side by side, with no ranking, and a button that copies all results to paste back to you. It needs no account and no API key.
 
-Everything else stays in the conversation: writing and revising the guide, a second opinion on scores, comparing candidates and Word documents.
+The conversation keeps the language work: writing and revising the guide, matching notes to the scale, evidence coaching, where candidates differ and what they still do not know.
 
 ## Make it
 
 Give the person the page with their guide in it. Change only the JSON block `<script type="application/json" id="guide">`. Every other character of the page stays exactly as it is. Do not redesign it, shorten it or add to it.
 
-- **If the file is on your disk:** copy it and replace the `{}` in that block with the guide.
-- **If you can read the file but not open it from code:** read it, then write the whole file out again exactly, with the guide in that block. It is short. Do not ask the person to download or attach anything.
+Read the file, then write the whole file out again exactly, with the guide in that block, under the new name. It is about 230 lines. Do not copy it with a command, do not write a scratch file, and do not ask the person to download or attach anything.
 
-Name the file for the job, for example `scorecard-scheduling-coordinator.html`, and give it to them as a file.
+Name the file for the job, for example `interview-scheduling-coordinator.html`, and give it to them as a file.
 
 The block holds one JSON object:
 
@@ -45,7 +44,7 @@ If you cannot create files here, say so in one sentence and give the guide as te
 
 Say this, briefly, in your own words:
 
-**How to use it:** Download the file and open it. During the interview, just listen and take notes. Right after, read your notes, check what you heard and pick a score. Then choose "Copy results" and paste them here. Use "New candidate" for the next person.
+**How to use it:** Download the file and open it. The Guide tab is for reading before the interview, and it prints. In the interview, use the Interview tab: listen and take notes. Right after, check what you heard and pick a score. Use "New candidate" for the next person. The Compare tab shows everyone side by side. Choose "Copy results" or "Copy all results" and paste them here for a second opinion.
 
 **Before your first interview:**
 
@@ -54,10 +53,8 @@ Say this, briefly, in your own words:
 - Write down what they said and did, not what you thought of them.
 - Score right after each interview, before you talk it over with anyone.
 
-Notes and scores are saved in that browser, for that file. If others will interview, add that each person uses their own copy, that you should agree beforehand who asks which question, and that it helps to walk them through it first.
-
-End with this, word for word: "Want a Word copy of the guide too, to print or to send to anyone interviewing with you?"
+Notes and scores are saved in that browser, for that exact guide, so change questions before the first interview. If others will interview, add that each person uses their own copy, that you should agree beforehand who asks which question, and that it helps to walk them through it first.
 
 ## When they paste results
 
-The text starts "Interview results:". It has, for each question, their notes, the behaviors they checked, the page's suggested score and their own score. Follow `scoring.md`.
+The text starts "Interview results:" for one candidate, or has several of those in a row for the Compare tab's "Copy all results". It has, for each question, their notes, the behaviors they checked, the page's suggested score and their own score. Follow `scoring.md`.

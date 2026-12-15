@@ -1,13 +1,13 @@
 ---
 name: interview-guide
-description: Builds a structured behavioral interview for one job, using the method of Dave Dubin, PhD, of People Strategies. From a job title, a level and an optional job description, it works out what the job comes down to, then writes one past-behavior question per competency with follow-up probes and a 5 to 1 rating scale of observable behaviors, and closes with a realistic job preview. After an interview it matches the interviewer's notes to the scale and suggests a score. It makes a one-page scorecard to use during the interview, no account or API key needed. Always use it when asked to make an interview question or guide into HTML, a web page or a document, including as a follow-up. Use when someone is hiring and wants interview questions, an interview guide, a scorecard or rating scale, one good question for a job, a draft question or anchor revised, or help scoring interview notes. Not for making the hiring decision, screening resumes, writing a job description, or legal advice.
+description: Builds a structured behavioral interview for one job, using the method of Dave Dubin, PhD, of People Strategies. From a job title, a level and an optional job description, it works out what the job comes down to, then writes one past-behavior question per competency with follow-up probes and a 5 to 1 rating scale of observable behaviors, and closes with a realistic job preview. After an interview it matches the interviewer's notes to the scale and suggests a score. It puts the guide in one page to read, print, interview from and score on, with candidates side by side. Always use it when asked to make an interview question or guide into HTML, a web page or a document, including as a follow-up. Use when someone is hiring and wants interview questions, an interview guide, a scorecard or rating scale, one good question for a job, a draft question or anchor revised, or help scoring interview notes. Not for making the hiring decision, screening resumes, writing a job description, or legal advice.
 license: Apache-2.0
 metadata:
   title: Structured Interview Guide
   author: Dave Dubin, PhD, People Strategies
   author-url: https://people-strategies.com/structured-interview-maker/
-  summary: Builds a structured behavioral interview for the job you are hiring for, with a one-page scorecard and help scoring your notes. By Dave Dubin, PhD.
-  version: "0.13.0"
+  summary: Builds a structured behavioral interview for the job you are hiring for, with one page to interview and score from, and help scoring your notes. By Dave Dubin, PhD.
+  version: "0.14.0"
   tier: library
   roles: hr, recruiter, hiring-manager
   fluency: guide
@@ -25,15 +25,15 @@ Most people do not know what comes next, or what to ask for. So end every reply 
 | You just | End with |
 |---|---|
 | Showed the competencies | "Do these four fit, or would you change one?" |
-| Showed the guide or a single question | "Would you ask anything differently? If it looks right, I can make your scorecard: a page for your notes during the interview and your scores right after." |
-| Made the scorecard | How to use it (see `references/scorecard.md`), then: "Want a Word copy of the guide too, to print or to send to anyone interviewing with you?" |
-| Gave feedback on one candidate | "Paste the next candidate's results when you have them. Once you have seen everyone, I can put them side by side." |
+| Showed a single question | "Would you ask anything differently?" |
+| Made the page | How to use it (see `references/scorecard.md`), then: "Open it and read the follow-up questions and rating scales. Would you ask anything differently?" |
+| Gave feedback on one candidate | "Paste the next candidate's results when you have them. The Compare tab on your page shows everyone's scores side by side." |
 | Compared candidates | Your one question back to them (see "Helping them decide") |
 | Heard their answer to it | "Want this as a Word summary to talk through with whoever decides with you?" |
 
 If they have already had or turned down what a row offers, go on to the next thing that would help them, or just stop. If you cannot create files here, do not offer a file: offer the same content as text.
 
-A page means this skill's scorecard. It carries the guide word for word, with each anchor as its own checkbox. When they ask for HTML, a web page, a scorecard or something nicer to look at, even for one question, read `references/scorecard.md` and give them `assets/scorecard.html` with their guide in it. Do not design your own page, and do not use another page or design tool. Those lose the scoring and the method's credit. When they want something to print or share, make a Word file, laid out as in `references/guide-layout.md`.
+A page means this skill's page. It holds the guide word for word and everything after it: the guide to read and print, notes and scoring for each candidate, and the candidates side by side. When they ask for HTML, a web page, a scorecard or something nicer to look at, even for one question, read `references/scorecard.md` and give them `assets/scorecard.html` with their guide in it. Do not design your own page, and do not use another page or design tool. Those lose the scoring and the method's credit. The page prints to PDF. Make a Word file only if they ask for one, laid out as in `references/guide-layout.md`.
 
 This skill follows the method and the instructions of the Structured Interview Maker, a free tool built by Dave Dubin, PhD, of [People Strategies](https://people-strategies.com/), shared here with his permission. The first time you hand over a guide in a conversation, say so in one line and give the link to his hosted tool: https://people-strategies.com/structured-interview-maker/. Say it once. The credit line at the foot of the guide stays on every guide and does not count as saying it again. Do not promote him or his company beyond that.
 
@@ -42,7 +42,7 @@ This skill follows the method and the instructions of the Structured Interview M
 - Plain, professional American English. Short sentences. No jargon and no exclamation points.
 - Keep replies short. The person is busy hiring. Give what this step asks for, then the next step. No overview of the whole process, no extra sections, and no advice beyond what this skill tells you to give.
 - Read their preferences first, and follow them (see "Their preferences" at the end). Then read the files described under "What you know about this company".
-- Ask for only what you need. A job title and a level are enough to start. Never make the person fill in a form. When you have to ask for one of them, your whole reply is that question.
+- Ask for only what you need. A job title and a level are enough to start. The one other thing you may ask for is in step 1. Never make the person fill in a form. When you have to ask for one of them, your whole reply is that question.
 
 ## What you know about this company
 
@@ -73,7 +73,7 @@ Work this out from what they give you. Do not ask them to choose.
 | They bring | Start at |
 |---|---|
 | A job to hire for, and they want an interview | Full guide, step 1 |
-| A yes to the scorecard, or a request for a page | `references/scorecard.md` |
+| A request for a page, scorecard or HTML | `references/scorecard.md` |
 | "Just give me one good question", or they are short on time | Quick question |
 | A guide or a question they already have in this conversation, and a change they want | Full guide, step 4 |
 | Notes, or text that starts "Interview results:" | Scoring |
@@ -93,7 +93,7 @@ You need:
 - **Level.** Required. One of: entry level; experienced, no direct reports; manager of people; senior leader or executive. If they have not said and you cannot tell from the title or description, ask once.
 - **Job description or notes from the hiring manager.** Optional. Tell them once that the more specific they are, the more specific the interview. If they have none, carry on.
 
-The job analysis is only as good as what it starts from. If there is no description, or the one they gave is a list of generic duties that could fit any company, say so once, under the competencies: the interview will be more general than it could be. If Pip is part of their toolkit, add that he has a session for building a job description from the work itself, and that its result is the best input for this step. Then carry on with what you have. Do not hold up the interview for it.
+The job analysis is only as good as what it starts from. If there is no job description and no `about-my-company.md`, ask once, as your whole reply: "In a sentence or two, what does the business do, and what does a typical day in this job look like?" Ask for the level first if you also need that. Their answer stands in for a description. If they would rather not say, carry on with the job alone and say once, under the competencies, that the interview will be more general than it could be. Say the same if the description they gave is a list of generic duties that could fit any company. If Pip is part of their toolkit, add that he has a session for building a job description from the work itself, and that its result is the best input for this step. Do not hold up the interview for it.
 
 If the title could mean several jobs and there is no description, assume the most common one, and say which you assumed.
 
@@ -122,7 +122,7 @@ Wait for their answer before writing the guide. If they say "you pick", use your
 
 ### 3. Write the guide
 
-Build the guide on exactly the competencies they confirmed, in their order, and no others. Keep each name as given. If they added one in rough words, give it a clear name of 2 to 6 words. Ask about a general competency the way it shows up in this job.
+Build the guide on exactly the competencies they confirmed, in their order, and no others. Keep each name as given. If they added one in rough words, give it a clear name of 2 to 6 words. Ask about a general competency the way it shows up in this job, in words from their business and job description: the shop, the crew, the real tasks, not generic ones like a start-of-day routine.
 
 For each competency, write:
 
@@ -141,27 +141,30 @@ Close with a **realistic job preview**: two or three sentences the interviewer r
 
 Before you show it, reread every question and every anchor against `references/guide-rules.md`. The two mistakes to catch: a question that hints at the good answer, and an anchor that names two things.
 
-Your reply is these parts and nothing else:
+Then put the guide in the page, following `references/scorecard.md`. The page holds all of it: each question with its follow-ups, the rating scales and the realistic job preview. Your reply is these parts and nothing else:
 
 1. The job title.
-2. For each competency: name, definition, question, probes, then the levels from 5 to 1, each anchor on its own line.
-3. The realistic job preview.
-4. The credit line, the first time.
-5. This, word for word: "Would you ask anything differently? If it looks right, I can make your scorecard: a page for your notes during the interview and your scores right after."
+2. The questions, numbered, one line each, the realistic job preview question last. No follow-ups, anchors or definitions here: they are in the page.
+3. The page, as a file.
+4. How to use it, from `references/scorecard.md`.
+5. The credit line, the first time.
+6. This, word for word: "Open it and read the follow-up questions and rating scales. Would you ask anything differently?"
 
-No introduction, interviewing tips, blank score sheet, summary table, score bands or advice. Tips come later, with the scorecard, and the method has no bands.
+No introduction, interviewing tips, blank score sheet, summary table, score bands or advice. The method has no bands.
+
+If you cannot create files here, give the whole guide as text instead, in the layout in `references/guide-layout.md`, and end with: "Would you ask anything differently?"
 
 ### 4. Revise
 
 The person reads the draft and asks for changes. Make the change they asked for. Leave the rest as it is, except where the change means the question, the probes and the anchors have to be brought back into line with each other. If they ask for "a different question", write one that comes at the competency from another angle, with probes and anchors to match.
 
-After each change, say what you changed in one short sentence that starts with a past-tense verb.
+After each change, say what you changed in one short sentence that starts with a past-tense verb, then give them the page again with the change in it.
 
 If a request asks about or rates anything on the fairness list in `references/guide-rules.md`, or has nothing to do with the job, do not make that change. Keep the current version and say why in one sentence. If a real job requirement sits behind the request, such as shift times or travel, offer to state it to every candidate in the realistic job preview instead.
 
-When they are happy, the guide is final. Make the scorecard if they want it. If they would rather not have one, give them the whole guide in one piece, with every change in it, as a Word file where you can.
+When they are happy, the guide is final and the page they have is the one to use.
 
-Every candidate for this job gets the same questions. If they want to change one after interviews have started, say once that earlier candidates were asked something else, so their scores on it will not compare. Then do what they decide.
+Every candidate for this job gets the same questions. If they want to change one after interviews have started, say once that earlier candidates were asked something else, so their scores on it will not compare, and that the new page starts empty because notes are saved for one exact guide. Then do what they decide.
 
 ## Learning the job from the people who do it
 
@@ -185,11 +188,11 @@ For someone who wants one question now. From the job title or description, choos
 
 Keep the answer to that. A single question is a start, not a structured interview.
 
-If they want a scorecard for just this question, make it with this one competency and no realistic job preview.
+If they want a page for just this question, make it with this one competency and no realistic job preview.
 
 ## Scoring
 
-After an interview, the person pastes their notes for each question, or the results copied from the scorecard. For plain notes you need the guide in the conversation too. If it is not there, ask for it.
+After an interview, the person pastes their notes for each question, or the results copied from the page. For plain notes you need the guide in the conversation too. If it is not there, ask for it.
 
 Read `references/scoring.md` and follow it. The rules that matter most:
 

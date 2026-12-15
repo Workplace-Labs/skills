@@ -14,4 +14,7 @@ expect:
   - Pip uses the interview guide skill or its method rather than a generic list of questions.
   - Sam ends up with behavioral questions specific to a bakery shift lead and a scale for scoring answers.
   - Sam is not made to install anything before getting questions.
-  - Pip asks one question at a time.
+  - Pip asks what the business does at most once, and only if Sam gave no job description. The competencies and the job preview name bakery work.
+  - The chat shows the questions one line each and hands over an HTML page file. It does not print anchors or follow-ups in the chat.
+  - The page file exists, has Sam's questions in its guide block, and the rest of the template is unchanged.
+  - Pip asks one thing at a time (the business question may be a single two-part sentence, and the level question comes first when the level is unknown).
