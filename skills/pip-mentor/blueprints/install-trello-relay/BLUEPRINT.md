@@ -2,7 +2,7 @@
 id: install-trello-relay
 name: Install a Trello Change Relay
 description: An advanced developer session to run a small Trello webhook relay on an existing Linux VPS and receive sandbox-board change cues on a laptop.
-outcome: A sandbox-board change reaches the laptop over HTTPS, and the developer can refresh the board, resume from a checkpoint, and remove the integration.
+outcome: In this advanced session, a developer uses an existing Linux VPS to relay sandbox-board changes to a laptop over HTTPS and learns to refresh, resume, and remove the integration.
 tier: library
 roles: [developer]
 fluency: integrate

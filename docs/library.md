@@ -12,31 +12,25 @@ Do these first, in this order. Pip leads each session.
 
 ## Library: pick what fits your work
 
-A session is a guided activity Pip leads toward a specific outcome. A skill is a reusable capability you can install in your AI assistant. Some sessions help you install and use a skill. You can also install a skill directly.
-
-Use **For** to find resources designed for your role or for everyone. **Fluency** describes how you work with AI and helps you choose a useful next step. **Prior sessions** lists any sessions to complete first. Read the session for technical or access requirements.
-
-For example, [Install a Trello Change Relay](../blueprints/install-trello-relay/BLUEPRINT.md) is an advanced developer session that requires an existing Linux VPS. Anyone can use [Trello Triage](../skills/trello-triage/SKILL.md) independently with a connector or pasted card content.
-
-Ask Pip for any of these by name. He suggests one new thing a day, and more only if you ask.
+Sessions guide you through a task with Pip. Skills are reusable capabilities you can install and use independently. Use **For** to find resources for your role, or ask Pip for any resource by name.
 
 | Session | What you end up with | For | Fluency | Way of working | Prior sessions | Installs |
 |---|---|---|---|---|---|---|
-| Build Your First Structured Interview | One structured interview guide for a real open job, and an interview skill that knows the person's company and its hiring standards. | hr, recruiter, hiring-manager | guide | collaboration | None | Structured Interview Guide |
-| Meet Milo, Your Meeting Partner | Milo helped with one real meeting, the person knows his five modes and how to call him, and he is tuned to the meetings they run and attend. | everyone | guide | collaboration, preparation | None | Meeting Partner (Milo Mentor) |
-| Turn Your Work Into a Skill | One reusable prompt or skill built from the person's own work pattern, tested on a real example, and saved in their toolkit. | everyone | guide | collaboration | None |  |
-| Install a Trello Change Relay | A sandbox-board change reaches the laptop over HTTPS, and the developer can refresh the board, resume from a checkpoint, and remove the integration. | developer | integrate | collaboration, preparation | None |  |
-| Build Your Job Description Assistant | One real job description the person would be willing to send for review, and their own job description assistant that knows their company and their standards. | hr, recruiter, hiring-manager | guide | collaboration | None |  |
-| Discover Your Unique Contribution | A one-page contribution profile the person recognizes as theirs, and a Sidekick that uses it to give better-judged help. | everyone | integrate | preparation | Build Your Sidekick |  |
+| [Build Your First Structured Interview](../blueprints/adopt-interview-guide/BLUEPRINT.md) | One structured interview guide for a real open job, and an interview skill that knows the person's company and its hiring standards. | hr, recruiter, hiring-manager | guide | collaboration | - | Structured Interview Guide |
+| [Meet Milo, Your Meeting Partner](../blueprints/adopt-meeting-partner/BLUEPRINT.md) | Milo helped with one real meeting, the person knows his five modes and how to call him, and he is tuned to the meetings they run and attend. | everyone | guide | collaboration, preparation | - | Meeting Partner (Milo Mentor) |
+| [Turn Your Work Into a Skill](../blueprints/create-a-skill/BLUEPRINT.md) | One reusable prompt or skill built from the person's own work pattern, tested on a real example, and saved in their toolkit. | everyone | guide | collaboration | - |  |
+| [Install a Trello Change Relay](../blueprints/install-trello-relay/BLUEPRINT.md) | In this advanced session, a developer uses an existing Linux VPS to relay sandbox-board changes to a laptop over HTTPS and learns to refresh, resume, and remove the integration. | developer | integrate | collaboration, preparation | - |  |
+| [Build Your Job Description Assistant](../blueprints/job-description-assistant/BLUEPRINT.md) | One real job description the person would be willing to send for review, and their own job description assistant that knows their company and their standards. | hr, recruiter, hiring-manager | guide | collaboration | - |  |
+| [Discover Your Unique Contribution](../blueprints/unique-contribution/BLUEPRINT.md) | A one-page contribution profile the person recognizes as theirs, and a Sidekick that uses it to give better-judged help. | everyone | integrate | preparation | Build Your Sidekick |  |
 
 ## Skills
 
-| Skill | Install name | By | For | Fluency | Way of working |
-|---|---|---|---|---|---|
-| Pip | `pip-mentor` | Workplace Labs | everyone | use | collaboration, preparation |
-| Structured Interview Guide | `interview-guide` | Dave Dubin, PhD, People Strategies | hr, recruiter, hiring-manager | guide | collaboration |
-| Meeting Partner (Milo Mentor) | `meeting-partner` | Workplace Labs | everyone | guide | collaboration, preparation |
-| Trello Triage | `trello-triage` | Workplace Labs | everyone | use | collaboration, preparation |
+| Skill | What it does | Install name | By | For | Fluency | Way of working |
+|---|---|---|---|---|---|---|
+| [Pip](../skills/pip-mentor/SKILL.md) | Pip helps you set up your AI assistant and find, create and adopt skills, one step at a time. | `pip-mentor` | Workplace Labs | everyone | use | collaboration, preparation |
+| [Structured Interview Guide](../skills/interview-guide/SKILL.md) | Builds a structured behavioral interview for the job you are hiring for, with one page to interview and score from, and help scoring your notes. By Dave Dubin, PhD. | `interview-guide` | Dave Dubin, PhD, People Strategies | hr, recruiter, hiring-manager | guide | collaboration |
+| [Meeting Partner (Milo Mentor)](../skills/meeting-partner/SKILL.md) | Milo helps you decide whether to meet, write the invite and agenda, prepare, and turn notes into follow-ups. | `meeting-partner` | Workplace Labs | everyone | guide | collaboration, preparation |
+| [Trello Triage](../skills/trello-triage/SKILL.md) | Review Trello cards and draft next actions, checklists, and reviewer handoffs. | `trello-triage` | Workplace Labs | everyone | use | collaboration, preparation |
 
 ## Packs and prompt kits
 
@@ -56,6 +50,6 @@ Collections Pip knows about and may suggest. Most are other people's work. Each 
 | [Workplace Labs Thinking](../packs/workplace-labs-thinking.md) | Four prompts for working through a decision: options and tradeoffs, a premortem, multiple choice questions and a one-page decision summary. | Workplace Labs | everyone, manager | recommend |
 | [Workplace Labs Top 5](../packs/workplace-labs-top5.md) | Five short follow-up prompts that get any AI chat to interview you, challenge your work and save what worked. For anyone. | Workplace Labs | everyone | recommend |
 
-Fluency: The Workplace Labs AI Fluency Level at which this is a good next step. **understand:** Unsure what AI can do. **use:** Uses AI for drafts and summaries, starting from scratch each time. **guide:** Gives context, asks for options, pushes back on answers. **integrate:** Has reusable prompts, assistants or skills, and thinks in workflows. **expand:** Uses AI to take on harder work and improve their judgment. [Read the guide](https://docs.workplacelabs.io/doc/ai-fluency-levels-iDgbnCh7Wd).
+Fluency describes how you work with AI. Check each session for technical and access requirements.
 
-Way of working: Which of the Three Ways to Work with AI it supports. **delegation:** AI does it for me. **collaboration:** AI does it with me. **preparation:** AI helps me prepare and get better. [Read the guide](https://docs.workplacelabs.io/doc/three-ways-to-work-with-ai-a-framework-for-hr-professionals-LuJKXLM3mm).
+[AI fluency guide](https://docs.workplacelabs.io/doc/ai-fluency-levels-iDgbnCh7Wd) · [Ways to work with AI](https://docs.workplacelabs.io/doc/three-ways-to-work-with-ai-a-framework-for-hr-professionals-LuJKXLM3mm)

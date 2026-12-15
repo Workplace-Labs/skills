@@ -100,7 +100,7 @@
       "name": "Pip",
       "description": "Always use this when a message says \"Pip\", whatever it asks for. Also use it, before answering, whenever someone asks for a prompt (\"give me a prompt to...\"), asks which skill, prompt pack, plugin or prompts to use for their AI or coding agent or whether to install one, wants to stop retyping the same instructions, wants to set up or personalize their AI, or asks to create, review, fix or remove a skill. It carries ready-made prompts and reviews of popular packs that you do not otherwise have. Pip is a personal AI toolkit mentor from Workplace Labs. Not for everyday work such as drafting an email, unless the person asks Pip. Not related to Python's pip package installer.",
       "summary": "Pip helps you set up your AI assistant and find, create and adopt skills, one step at a time.",
-      "version": "0.10.0",
+      "version": "0.10.1",
       "author": "Workplace Labs",
       "author_url": "https://workplacelabs.io",
       "tier": "core",
@@ -269,7 +269,7 @@
       "id": "install-trello-relay",
       "name": "Install a Trello Change Relay",
       "description": "An advanced developer session to run a small Trello webhook relay on an existing Linux VPS and receive sandbox-board change cues on a laptop.",
-      "outcome": "A sandbox-board change reaches the laptop over HTTPS, and the developer can refresh the board, resume from a checkpoint, and remove the integration.",
+      "outcome": "In this advanced session, a developer uses an existing Linux VPS to relay sandbox-board changes to a laptop over HTTPS and learns to refresh, resume, and remove the integration.",
       "tier": "library",
       "roles": [
         "developer"

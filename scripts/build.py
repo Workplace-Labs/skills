@@ -449,13 +449,6 @@ def build_marketplace(catalog: dict) -> dict:
     }
 
 
-def tag_note(tag: str) -> str:
-    """One line for people: what a tag means, its values, and the guide it comes from."""
-    entry = TAGS[tag]
-    values = " ".join(f"**{name}:** {note}" for name, note in entry["values"].items())
-    return f"{entry['meaning']} {values} [Read the guide]({entry['source']})."
-
-
 def build_library_page(catalog: dict) -> str:
     """The library for people to read: what everyone sets up first, then the rest."""
     names = {b["id"]: b["name"] for b in catalog["blueprints"]}
@@ -482,20 +475,8 @@ def build_library_page(catalog: dict) -> str:
         "",
         "## Library: pick what fits your work",
         "",
-        "A session is a guided activity Pip leads toward a specific outcome. "
-        "A skill is a reusable capability you can install in your AI assistant. "
-        "Some sessions help you install and use a skill. You can also install a skill directly.",
-        "",
-        "Use **For** to find resources designed for your role or for everyone. "
-        "**Fluency** describes how you work with AI and helps you choose a useful next step. "
-        "**Prior sessions** lists any sessions to complete first. "
-        "Read the session for technical or access requirements.",
-        "",
-        "For example, [Install a Trello Change Relay](../blueprints/install-trello-relay/BLUEPRINT.md) "
-        "is an advanced developer session that requires an existing Linux VPS. "
-        "Anyone can use [Trello Triage](../skills/trello-triage/SKILL.md) independently with a connector or pasted card content.",
-        "",
-        "Ask Pip for any of these by name. He suggests one new thing a day, and more only if you ask.",
+        "Sessions guide you through a task with Pip. Skills are reusable capabilities you can install and use independently. "
+        "Use **For** to find resources for your role, or ask Pip for any resource by name.",
         "",
         "| Session | What you end up with | For | Fluency | Way of working | Prior sessions | Installs |",
         "|---|---|---|---|---|---|---|",
@@ -503,18 +484,20 @@ def build_library_page(catalog: dict) -> str:
     for blueprint in catalog["blueprints"]:
         if blueprint["tier"] == "core":
             continue
-        needs = ", ".join(names[n] for n in blueprint["prerequisites"]) or "None"
+        needs = ", ".join(names[n] for n in blueprint["prerequisites"]) or "-"
         installs = ", ".join(skills[s]["name"] for s in blueprint["installs"]) or ""
-        lines.append(f"| {blueprint['name']} | {blueprint['outcome']} | {tags(blueprint)} | {needs} | {installs} |")
+        title = f"[{blueprint['name']}](../{blueprint['path']})"
+        lines.append(f"| {title} | {blueprint['outcome']} | {tags(blueprint)} | {needs} | {installs} |")
     lines += [
         "",
         "## Skills",
         "",
-        "| Skill | Install name | By | For | Fluency | Way of working |",
-        "|---|---|---|---|---|---|",
+        "| Skill | What it does | Install name | By | For | Fluency | Way of working |",
+        "|---|---|---|---|---|---|---|",
     ]
     for skill in sorted(catalog["skills"], key=lambda s: (s["tier"] != "core", s["id"])):
-        lines.append(f"| {skill['name']} | `{skill['id']}` | {skill['author']} | {tags(skill)} |")
+        title = f"[{skill['name']}](../{skill['path']}/SKILL.md)"
+        lines.append(f"| {title} | {skill['summary']} | `{skill['id']}` | {skill['author']} | {tags(skill)} |")
     if catalog["packs"]:
         lines += [
             "",
@@ -533,9 +516,9 @@ def build_library_page(catalog: dict) -> str:
             )
     lines += [
         "",
-        f"Fluency: {tag_note('fluency')}",
+        "Fluency describes how you work with AI. Check each session for technical and access requirements.",
         "",
-        f"Way of working: {tag_note('modes')}",
+        f"[AI fluency guide]({TAGS['fluency']['source']}) · [Ways to work with AI]({TAGS['modes']['source']})",
         "",
     ]
     return "\n".join(lines)
