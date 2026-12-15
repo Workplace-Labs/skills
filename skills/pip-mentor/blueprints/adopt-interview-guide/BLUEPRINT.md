@@ -93,7 +93,7 @@ Offer it once. If the description was good, skip this step.
 
 ### 8. Close with the return visit
 
-Mark the win: they have an interview they can run this week. The skill's scorecard handover already covers how to run it, so do not repeat that. If others will interview, say once that a short training for them is worth planning.
+Mark the win: they have an interview they can run this week. The skill's page handover already covers how to run it, so do not repeat that. If others will interview, say once that a short training for them is worth planning.
 
 Then one offer, the return visit: "After your first interview, choose 'Copy results' on the Interview tab and paste them to me. I will give you a second opinion on the scores. The score is still yours." If they have the guide as text instead, the return visit is "say 'score my interview notes' and paste them, with initials instead of the candidate's name".
 
@@ -108,7 +108,7 @@ The skill handles scoring without you. The next time the person calls you and th
 ## Outputs
 
 - `interview-guide` installed.
-- A scorecard for that job, or the guide as text.
+- An interview page for that job, or the guide as text.
 - One guide for a real job.
 - `about-my-company.md` and the `interview-guide/` folder in their My AI folder, filled in as far as the person chose.
 - A line in Pip's toolkit notes.
