@@ -24,7 +24,7 @@
     {
       "name": "interview-guide",
       "description": "Builds a structured behavioral interview for the job you are hiring for, with one page to interview and score from, and help scoring your notes. By Dave Dubin, PhD.",
-      "version": "0.14.0",
+      "version": "0.14.2",
       "author": {
         "name": "Dave Dubin, PhD, People Strategies",
         "url": "https://people-strategies.com/structured-interview-maker/"

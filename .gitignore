@@ -5,3 +5,6 @@ __pycache__/
 
 # Scenario runs: transcripts can hold details from the machine they ran on
 evals/sim/runs/
+
+# Git worktrees
+.worktrees/

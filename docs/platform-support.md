@@ -35,13 +35,13 @@ Claude rejects an uploaded plugin whose `plugin.json` description is over 500 ch
 
 In ChatGPT, uploading a plugin again under the same name fails. To update one, open it, then the "..." menu, Edit, "..." again, "Upload new version".
 
-ChatGPT can read a skill's files as text, but they are not on its working disk, so it cannot copy a file out of a skill. It can write a small one out again exactly: with `interview-guide` 0.10.0 and 0.10.1, the 7.7 KB scorecard it produced matched the original byte for byte in two runs out of two, apart from the data block. An earlier 190 KB page was too big for that, and the person had to download and attach it.
+ChatGPT can read a skill's files as text, but they are not on its working disk, so it cannot copy a file out of a skill. It can write a small one out again exactly: with `interview-guide` 0.10.0 and 0.10.1, the 7.7 KB scorecard it produced matched the original byte for byte in two runs out of two, apart from the data block. An earlier 190 KB page was too big for that, and the person had to download and attach it. The 0.14.0 page is 12.8 KB and has not been tried in ChatGPT.
 
 ChatGPT keeps attached and generated files in its Library and can reuse one in a later chat, including an out-of-date copy. Uploading a new plugin version needs a new version number.
 
 In Claude, a marketplace added from GitHub does not update by itself. "Sync automatically" is off until the person turns it on, under Plugins, Add, "Manage marketplaces", the "..." menu. Until then they keep the version from the day they added it, or choose "Check for updates". Syncing also warns about any plugin description over 500 characters.
 
-With `interview-guide` 0.11.2, Claude copied the scorecard from the skill's files, matched the original apart from the data block, and showed it working in a side panel. A Free account ran out of messages after about five turns of this.
+With `interview-guide` 0.11.2 (the smaller scorecard), Claude copied the page from the skill's files, matched the original apart from the data block, and showed it working in a side panel. A Free account ran out of messages after about five turns of this.
 
 Claude Projects (Free):
 

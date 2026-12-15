@@ -49,28 +49,24 @@ Dave Dubin, PhD, of People Strategies, contributed this skill. It is based on hi
 | Company standards can add to the method and cannot relax it | The question, anchor and fairness rules are what make the interview structured | Workplace Labs addition |
 | The guide is written and revised in the chat, and the page holds the whole guide, the interview notes and scoring, and the side-by-side comparison (0.14.0) | The chat shows only the questions. Long anchor lists are hard to read in a chat, and the page adds what a chat is bad at: print, checkboxes, notes that stay put, arithmetic done in code and a table of candidates | Workplace Labs adaptation of Dave's tool |
 | When there is no job description, ask once what the business does and what a typical day is (0.14.0) | Questions come out generic without it. This adds an input to the job analysis | Workplace Labs addition, reviewed by Dave |
-| The page is small enough for an assistant to write out from its text | ChatGPT cannot copy a file out of a skill, and asking the person to download and attach a blank page was too much work | Workplace Labs decision |
+| The assistant writes the page out again from the skill's text, so the page is kept as short as it can be | ChatGPT cannot copy a file out of a skill, and asking the person to download and attach a blank page was too much work. An earlier 7.7 KB page matched exactly in ChatGPT; the current 12 KB page matched exactly in one command-line run and has not been tried in ChatGPT or claude.ai | Workplace Labs decision |
 | One page only, with no model call and no key. Earlier versions carried a larger page that held the whole flow | One path for most people | Workplace Labs decision |
 | A pointer to a better job description when the input is thin | The job analysis is only as good as what it starts from | Workplace Labs addition |
 
 ## Validation
 
-Simulated only. Two scenario runs in which a model played both the assistant and a scripted user: the skill alone, with a guide, a refused request and scoring from notes, and the skill installed and tuned through Pip. They found gaps in the parts Workplace Labs added, which were fixed, and the fixes were not run again. See `evals/pip/` in the repository. No real person has used this skill.
+Simulated and hand-run only. No real person has used this skill.
 
-Run by hand on December 10, 2026, with made-up jobs and candidates:
+- **Simulated:** two scenario runs in which a model played both the assistant and a scripted user, one with the skill alone and one installed through Pip. They found gaps in the parts Workplace Labs added. Those were fixed and not run again. See `evals/pip/`.
+- **The page:** checked in headless Chrome with made-up jobs and candidates. The suggested score matches the formula, and the average, switching candidates, the comparison table, copying results and notes surviving a reload all work.
+- **ChatGPT Free and Claude Free:** hand runs on December 10, 2026, of versions up to 0.11.2. ChatGPT offered each next step, flagged an impression and a shared background in pasted notes, and answered "who should I hire?" with a side-by-side and no pick. Claude followed the reply formats but explained score gaps twice, offered its own scores in the comparison and treated a sick day as a health detail. Later versions addressed this and were checked only in command-line sessions.
+- **Command-line sessions on Claude Haiku:** the page-first flow, the business question, and the workshop additions (thin job request, quick question, "why bother", "what should I ask our best people", a full guide).
+- **Not tried:** the current page in ChatGPT or claude.ai. The assistant has to write it out again from the skill text there.
 
-- **The scorecard, in a browser:** the suggested score matched the formula, and the average, switching candidates, copying results and notes surviving a reload all worked.
-- **ChatGPT Free:** several runs, with the instructions tightened where it drifted (versions 0.10.0 to 0.11.2). By the end it offered each next step, flagged an impression and a shared background in pasted notes, and answered "who should I hire?" with a side-by-side and no pick. It wrote the scorecard out matching the template.
-- **Claude Free:** one run of 0.11.2, from competencies to a who-to-hire question. It followed the reply formats. It explained score gaps twice, offered its own scores in the comparison and treated a sick day as a health detail. 0.11.3 addressed these, checked only in a command-line session.
-
-These are single runs, so the next one may differ. Changes in 0.12.0 (unscored questions and the steps after a comparison) were checked only in command-line sessions on Claude Haiku.
-
-Dave's hosted tool was demonstrated live in the workshop on December 9, 2026. That is evidence about his tool, not about this skill: the tool runs each step as a separate request, checks the output format in code and does the scoring arithmetic in code, while this skill asks the assistant to do that in conversation.
-
-The page-first changes in 0.14.0 were checked only in headless Chrome and command-line runs on Claude Haiku, not in claude.ai or ChatGPT. Dave reviewed them and approved. The changes in 0.13.0 were checked in single command-line runs on Claude Haiku: a thin job request, a quick question, "why bother" and "what should I ask our best people". A full guide was run on an earlier draft of these changes.
+These are single runs, so the next one may differ. Dave's hosted tool was demonstrated live in the December 9, 2026 workshop. That is evidence about his tool, not this skill: the tool runs each step as a separate request and does the format checks and scoring arithmetic in code, while this skill asks the assistant to do that in conversation.
 
 No validation study links guides made by this skill, or by the tool, to job performance. The research cited above is about structured interviews in general.
 
 ## Independence
 
-Dave Dubin gave permission to share his tool as a skill, and reviewed and approved version 0.1.0 and, in December 2026, version 0.14.0. The company context files and the rules for using them were added by Workplace Labs in 0.2.0, after his review. In 0.10.0 Workplace Labs replaced his tool's page with a much smaller scorecard that keeps his rating scale, his scoring arithmetic, his interviewer instructions in shortened form and a credit line. His company's branding is not on it. In 0.11.0 Workplace Labs added the coaching toward evidence and the handling of who-to-hire questions. In 0.13.0 Workplace Labs added points from his December 9 workshop, in our wording. In 0.14.0 Workplace Labs moved the whole guide, the interview notes and the comparison into the page and added the one question about the business. The authors of the cited paper have not reviewed or endorsed it. This skill is not legal advice.
+Dave Dubin gave permission to share his tool as a skill, and reviewed and approved the first version and, in December 2026, the page-first version. Workplace Labs added, after or beyond his review: the company context files and the rules for using them, the coaching toward evidence, the handling of who-to-hire questions, and a much smaller page that keeps his rating scale, scoring arithmetic and interviewer instructions in shortened form, with a credit line and none of his company's branding. Points from his December 9 workshop are in our wording. The authors of the cited paper have not reviewed or endorsed it. This skill is not legal advice.
