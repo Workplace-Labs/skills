@@ -36,7 +36,7 @@ Sessions guide you through a task with Pip. Skills are reusable capabilities you
 
 Collections Pip knows about and may suggest. Most are other people's work. Each has a short card with when to use it and what to watch out for.
 
-Many of these packs inspired additions to Keypop. We built it at Workplace Labs because we wanted a prompt manager that was easy to install and automatically synced prompt shortcuts between Mac and iOS. Keypop uses Apple's Text Replacements, which sync through iCloud. [Keypop on GitHub](https://github.com/Workplace-Labs/keypop)
+Many of these packs inspired additions to Keypop. At Workplace Labs, our goal was a prompt manager that would be easy to install and would sync prompt shortcuts automatically between Mac and iOS. Keypop is in preview, and installing it currently requires some coding knowledge. Keypop uses Apple's Text Replacements, which sync through iCloud. [Keypop on GitHub](https://github.com/Workplace-Labs/keypop)
 
 | Pack | What it is | By | For | Our take |
 |---|---|---|---|---|
