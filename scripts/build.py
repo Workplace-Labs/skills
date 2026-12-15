@@ -512,13 +512,13 @@ def build_library_page(catalog: dict) -> str:
             "Keypop uses Apple's Text Replacements, which sync through iCloud. "
             "[Keypop on GitHub](https://github.com/Workplace-Labs/keypop)",
             "",
-            "| Pack | What it is | By | For | Our take |",
-            "|---|---|---|---|---|",
+            "| Pack | What it is | By | For |",
+            "|---|---|---|---|",
         ]
         for pack in catalog["packs"]:
             lines.append(
                 f"| [{pack['name']}](../{pack['card']}) | {pack['summary']} | {pack['by']} "
-                f"| {', '.join(pack['roles'])} | {pack['verdict']} |"
+                f"| {', '.join(pack['roles'])} |"
             )
     lines += [
         "",
