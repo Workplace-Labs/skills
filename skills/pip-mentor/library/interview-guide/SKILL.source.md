@@ -7,7 +7,7 @@ metadata:
   author: Dave Dubin, PhD, People Strategies
   author-url: https://people-strategies.com/structured-interview-maker/
   summary: Builds a structured behavioral interview for the job you are hiring for, with one page to interview and score from, and help scoring your notes. By Dave Dubin, PhD.
-  version: "0.14.0"
+  version: "0.14.1"
   tier: library
   roles: hr, recruiter, hiring-manager
   fluency: guide
@@ -122,20 +122,14 @@ Wait for their answer before writing the guide. If they say "you pick", use your
 
 ### 3. Write the guide
 
-Build the guide on exactly the competencies they confirmed, in their order, and no others. Keep each name as given. If they added one in rough words, give it a clear name of 2 to 6 words. Ask about a general competency the way it shows up in this job, in words from their business and job description: the shop, the crew, the real tasks, not generic ones like a start-of-day routine.
+Build the guide on exactly the competencies they confirmed, in their order, and no others. Keep each name as given. If they added one in rough words, give it a clear name of 2 to 6 words. Ask about a general competency the way it shows up in this job, in words from their business and job description, not generic ones.
 
 For each competency, write:
 
 1. A one-sentence definition that says what doing it well looks like in this job.
 2. One behavioral question.
 3. Three follow-up probes.
-4. Rating anchors for 5, 4, 3, 2 and 1. First pick three aspects of a strong answer (four only if the question needs it). Then every level gets one anchor per aspect, in the same order, so every level has the same number. Each anchor names one thing. For example:
-
-   - 5: Gave each person a named task. / Checked progress at set times. / Moved people before work fell behind.
-   - 4: Gave each person a task. / Checked progress more than once. / Moved people once work fell behind.
-   - 3: Split the work loosely. / Checked progress once. / Moved people when asked.
-   - 2: Let the crew sort out tasks. / Checked only at the end. / Kept the plan despite delays.
-   - 1: Could not say who did what. / Did not check progress. / Blamed the crew for delays.
+4. Rating anchors for 5, 4, 3, 2 and 1. First pick three aspects of a strong answer (four only if the question needs it). Then every level gets one anchor per aspect, in the same order, so every level has the same number. Each anchor names one thing.
 
 Close with a **realistic job preview**: two or three sentences the interviewer reads aloud that describe the hardest parts of this job in everyday words, the parts people leave it or fail in it over. Draw on what `about-my-company.md` says is hard about working there, and never soften it. Then one question about a past role with similar conditions and what the candidate liked and disliked about them, two probes, and anchors on how well the candidate's described experience and preferences match the real conditions, two to four, the same number at every level.
 

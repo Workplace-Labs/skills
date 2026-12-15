@@ -48,7 +48,7 @@ const BEFORE = [
   'If others will interview, agree beforehand who asks which question. Each person uses their own copy of this file.'
 ];
 const items = [...(G.competencies || []), ...(G.preview ? [G.preview] : [])];
-const KEY = 'scorecard:' + G.title + ':' + items.map(q => q.question).join('|');
+const KEY = 'scorecard:' + G.title + ':' + items.map(q => q.question + JSON.stringify(q.anchors)).join('|');
 const blank = () => ({name:'', notes:{}, checks:{}, scores:{}});
 let data = {list:[blank()], at:0};
 try { data = JSON.parse(localStorage.getItem(KEY)) || data; } catch (e) {}
