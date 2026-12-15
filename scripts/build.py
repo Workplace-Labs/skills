@@ -482,15 +482,28 @@ def build_library_page(catalog: dict) -> str:
         "",
         "## Library: pick what fits your work",
         "",
+        "A session is a guided activity Pip leads toward a specific outcome. "
+        "A skill is a reusable capability you can install in your AI assistant. "
+        "Some sessions help you install and use a skill. You can also install a skill directly.",
+        "",
+        "Use **For** to find resources designed for your role or for everyone. "
+        "**Fluency** describes how you work with AI and helps you choose a useful next step. "
+        "**Prior sessions** lists any sessions to complete first. "
+        "Read the session for technical or access requirements.",
+        "",
+        "For example, [Install a Trello Change Relay](../blueprints/install-trello-relay/BLUEPRINT.md) "
+        "is an advanced developer session that requires an existing Linux VPS. "
+        "Anyone can use [Trello Triage](../skills/trello-triage/SKILL.md) independently with a connector or pasted card content.",
+        "",
         "Ask Pip for any of these by name. He suggests one new thing a day, and more only if you ask.",
         "",
-        "| Session | What you end up with | For | Fluency | Way of working | Do first | Installs |",
+        "| Session | What you end up with | For | Fluency | Way of working | Prior sessions | Installs |",
         "|---|---|---|---|---|---|---|",
     ]
     for blueprint in catalog["blueprints"]:
         if blueprint["tier"] == "core":
             continue
-        needs = ", ".join(names[n] for n in blueprint["prerequisites"]) or "Core"
+        needs = ", ".join(names[n] for n in blueprint["prerequisites"]) or "None"
         installs = ", ".join(skills[s]["name"] for s in blueprint["installs"]) or ""
         lines.append(f"| {blueprint['name']} | {blueprint['outcome']} | {tags(blueprint)} | {needs} | {installs} |")
     lines += [

@@ -12,15 +12,21 @@ Do these first, in this order. Pip leads each session.
 
 ## Library: pick what fits your work
 
+A session is a guided activity Pip leads toward a specific outcome. A skill is a reusable capability you can install in your AI assistant. Some sessions help you install and use a skill. You can also install a skill directly.
+
+Use **For** to find resources designed for your role or for everyone. **Fluency** describes how you work with AI and helps you choose a useful next step. **Prior sessions** lists any sessions to complete first. Read the session for technical or access requirements.
+
+For example, [Install a Trello Change Relay](../blueprints/install-trello-relay/BLUEPRINT.md) is an advanced developer session that requires an existing Linux VPS. Anyone can use [Trello Triage](../skills/trello-triage/SKILL.md) independently with a connector or pasted card content.
+
 Ask Pip for any of these by name. He suggests one new thing a day, and more only if you ask.
 
-| Session | What you end up with | For | Fluency | Way of working | Do first | Installs |
+| Session | What you end up with | For | Fluency | Way of working | Prior sessions | Installs |
 |---|---|---|---|---|---|---|
-| Build Your First Structured Interview | One structured interview guide for a real open job, and an interview skill that knows the person's company and its hiring standards. | hr, recruiter, hiring-manager | guide | collaboration | Core | Structured Interview Guide |
-| Meet Milo, Your Meeting Partner | Milo helped with one real meeting, the person knows his five modes and how to call him, and he is tuned to the meetings they run and attend. | everyone | guide | collaboration, preparation | Core | Meeting Partner (Milo Mentor) |
-| Turn Your Work Into a Skill | One reusable prompt or skill built from the person's own work pattern, tested on a real example, and saved in their toolkit. | everyone | guide | collaboration | Core |  |
-| Install a Trello Change Relay | A sandbox-board change reaches the laptop over HTTPS, and the developer can refresh the board, resume from a checkpoint, and remove the integration. | developer | integrate | collaboration, preparation | Core |  |
-| Build Your Job Description Assistant | One real job description the person would be willing to send for review, and their own job description assistant that knows their company and their standards. | hr, recruiter, hiring-manager | guide | collaboration | Core |  |
+| Build Your First Structured Interview | One structured interview guide for a real open job, and an interview skill that knows the person's company and its hiring standards. | hr, recruiter, hiring-manager | guide | collaboration | None | Structured Interview Guide |
+| Meet Milo, Your Meeting Partner | Milo helped with one real meeting, the person knows his five modes and how to call him, and he is tuned to the meetings they run and attend. | everyone | guide | collaboration, preparation | None | Meeting Partner (Milo Mentor) |
+| Turn Your Work Into a Skill | One reusable prompt or skill built from the person's own work pattern, tested on a real example, and saved in their toolkit. | everyone | guide | collaboration | None |  |
+| Install a Trello Change Relay | A sandbox-board change reaches the laptop over HTTPS, and the developer can refresh the board, resume from a checkpoint, and remove the integration. | developer | integrate | collaboration, preparation | None |  |
+| Build Your Job Description Assistant | One real job description the person would be willing to send for review, and their own job description assistant that knows their company and their standards. | hr, recruiter, hiring-manager | guide | collaboration | None |  |
 | Discover Your Unique Contribution | A one-page contribution profile the person recognizes as theirs, and a Sidekick that uses it to give better-judged help. | everyone | integrate | preparation | Build Your Sidekick |  |
 
 ## Skills
