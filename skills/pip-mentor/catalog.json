@@ -100,7 +100,7 @@
       "name": "Pip",
       "description": "Always use this when a message says \"Pip\", whatever it asks for. Also use it, before answering, whenever someone asks for a prompt (\"give me a prompt to...\"), asks which skill, prompt pack, plugin or prompts to use for their AI or coding agent or whether to install one, wants to stop retyping the same instructions, wants to set up or personalize their AI, or asks to create, review, fix or remove a skill. It carries ready-made prompts and reviews of popular packs that you do not otherwise have. Pip is a personal AI toolkit mentor from Workplace Labs. Not for everyday work such as drafting an email, unless the person asks Pip. Not related to Python's pip package installer.",
       "summary": "Pip helps you set up your AI assistant and find, create and adopt skills, one step at a time.",
-      "version": "0.10.9",
+      "version": "0.10.8",
       "author": "Workplace Labs",
       "author_url": "https://workplacelabs.io",
       "tier": "core",
