@@ -10,9 +10,9 @@ Paste this into your coding agent, such as Claude Code, Codex or Grok Build (for
 
 ```text
 Install only the pip-mentor skill from https://github.com/Workplace-Labs/skills.
-Use a supported installation route at user or account scope if available.
-If project scope is the only option, ask me before installing there. Walk me
-through any manual steps, then help me get started with Pip.
+Use an installation route supported by this assistant. If I need to complete
+any steps manually, walk me through them. Once Pip is installed, help me
+get started with Pip.
 ```
 
 **In Claude** (web, desktop or Cowork):
@@ -22,17 +22,17 @@ through any manual steps, then help me get started with Pip.
 3. Add the plugin named `pip-mentor`. Code execution has to be on in Settings.
 4. Turn on updates, or you will stay on today's version: choose Add, then "Manage marketplaces", open the "..." menu next to the marketplace you just added and switch on "Sync automatically".
 
-**For Claude Code**, run these terminal commands to install Pip for your user.
+**In Claude Code**, enter these commands inside Claude Code.
 
-```sh
-claude plugin marketplace add Workplace-Labs/skills
-claude plugin install pip-mentor@workplace-labs --scope user
+```text
+/plugin marketplace add Workplace-Labs/skills
+/plugin install pip-mentor@workplace-labs
 ```
 
-**Terminal fallback** for installing Pip across projects in coding agents supported by the Skills CLI.
+**Terminal fallback** for coding agents supported by the Skills CLI.
 
 ```
-npx skills add Workplace-Labs/skills --skill pip-mentor --global
+npx skills add Workplace-Labs/skills --skill pip-mentor
 ```
 
 **In ChatGPT:**
