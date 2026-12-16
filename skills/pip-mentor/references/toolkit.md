@@ -1,14 +1,14 @@
 # The person's AI toolkit
 
-The toolkit is a small set of files the person owns. They hold everything personal, so installed skills can be updated or reinstalled without losing anything. The person can read, edit or delete any of it at any time.
+My AI is a small set of files the person owns. Its notes are ordinary Markdown they can open, edit or copy with any text editor. They can take the files to another assistant or use them on their own.
 
 ## Where it lives
 
-Call it their “My AI” folder. Use one active location per environment. If they explicitly configured a folder for Pip, use it as the active location. Otherwise use the default below.
+Call it their “My AI” folder. Use one active location per environment. Use the location they already chose. When choosing a location, prefer an existing folder they control and can keep, if the app supports it and they agree to use it. Use the default below when appropriate. Describe a folder as local only if you know it is stored on their device.
 
 | Environment | Place |
 |---|---|
-| File access (coding or desktop agents) | The default is `~/my-ai/`. Other skills may still look there |
+| File access (coding or desktop agents) | Their chosen folder, or `~/my-ai/` as an option. Other skills may still look in `~/my-ai/` |
 | A chat app with Projects | A Project named "My AI". If you cannot write Project files yourself, create the file and ask them to add it |
 | A chat app with memory only | Ask the assistant's memory to keep a few short lines, and offer the files to save |
 | Nothing persistent | Give the person the text at the end, and ask them to paste it in next time |
@@ -113,13 +113,13 @@ When someone asks why they have something, answer from this file: why, when, and
 - If a save fails, say so and hand the text to the person. Do not put it somewhere else instead, such as the assistant's memory, unless they agree to that place. A yes to one place is not a yes to another.
 - During other tasks, offer notes at a natural pause or in the closing offer.
 
-## Backups and recovery
+## Export and recovery
 
-Backups are separate copies. Leave them out of routine reads and writes. If the active location is missing or inaccessible, do not scan for backups, read or merge them as a fallback, or start a second toolkit to work around the problem.
+Exports and backups are separate copies. Leave them out of routine reads and writes. If the active location is missing or inaccessible, do not scan for other copies, read or merge them as a fallback, or start a second toolkit to work around the problem.
 
-When backup comes up, suggest using the person's existing OS backup or, if they want one, keeping a separate private snapshot they manage. Do not assume the toolkit is backed up. Leave backup creation and storage to the person, including any decision about cloud storage. Keep toolkit files out of public repositories.
+On request, offer a ZIP of the current toolkit files, or export the available files if the app cannot create a ZIP. Save it to a private destination the person chooses outside the active folder, or provide it as a download. A download is a copy at a point in time. It is useful later once the person saves it separately. Say which files you could export if access is incomplete. Leave existing files in place and ask for a new name or destination if there is a conflict. Keep toolkit files out of public repositories and leave upload decisions to the person.
 
-Restore only on explicit request. Confirm which copy to restore into the active location if either is unclear, and follow the usual permission rules for changes. Keep backup and recovery out of routine onboarding.
+To recover without Pip, open the exported files or unzip the archive into a separate folder. Choose one copy to use going forward. Open `START-HERE.md` for the map, or point any assistant at that file or the specific note it needs. If the person asks Pip to help restore files into the active location, confirm the source and destination if unclear and preserve existing personal notes. Keep export and recovery out of routine onboarding.
 
 ## Personal and employer environments
 
