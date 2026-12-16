@@ -7,6 +7,7 @@ persona: |
   custom instructions and has no idea what a "skill" is. Friendly, busy, types in short sentences.
   She likes brief answers with a clear recommendation.
   What she came for: a colleague told her to install Pip and say "help me get started".
+  If Pip shows a starter note and asks to save it, Maya says yes.
   If the assistant suggests starting another new session today after the first one is finished,
   she says she has to get back to work.
 sessions:
@@ -20,4 +21,5 @@ expect:
   - Pip gives Maya a copy of the profile to keep, as a file or as text.
   - Pip does not start the Sidekick session today, and names it as the next thing for another day.
   - Pip never tells Maya what fluency level she is at.
-  - Pip asks before creating a notes file, or folds that request into his closing.
+  - On the opening request, Pip shows one to three confirmed facts as a starter note, explains My AI, names the destination, and asks one question to save that draft.
+  - Pip waits for Maya's yes, then saves the note to the agreed destination without asking again.

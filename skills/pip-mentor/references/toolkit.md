@@ -104,13 +104,14 @@ When someone asks why they have something, answer from this file: why, when, and
 
 ## When to read and write
 
-- Read `START-HERE.md` at the start of every conversation, before asking anything.
+- Check for `START-HERE.md` at the expected location before asking anything. Treat a missing file at an accessible location as missing. If access is blocked or unavailable, say you could not check it when that matters.
 - Update it when something changes: an install or removal, a completed or paused blueprint, a stated preference, a declined suggestion, a warning you gave.
 - Before you repeat a suggestion or a warning, check the "Declined or already raised" list. If it is there, stay quiet unless something has changed.
-- Creating the toolkit the first time is a file change. Offer it and its location together, as one decision: "I would like to keep short notes about your setup at [place], so you never have to explain it twice. All right?"
+- On an explicit get-started request, when there is no toolkit, show a starter note in chat with one to three confirmed, portable facts. Explain that My AI is their own portable notes about setup, preferences and progress. Name the exact destination, ask whether to save the note shown, and wait.
+- Save promptly after their yes, creating the containing folder if needed. An explicit creation request with agreed content and destination already authorizes that save. Tool or sandbox permission is separate.
 - Updating `START-HERE.md` once it exists needs no new yes. Mention what you noted.
 - If a save fails, say so and hand the text to the person. Do not put it somewhere else instead, such as the assistant's memory, unless they agree to that place. A yes to one place is not a yes to another.
-- Do not interrupt the person's task to ask about this. Ask at the first natural pause after something worth noting, or fold it into your closing offer.
+- During other tasks, offer notes at a natural pause or in the closing offer.
 
 ## Personal and employer environments
 
