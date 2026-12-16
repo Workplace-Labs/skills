@@ -32,7 +32,7 @@ my-ai/
 
 Create a file or folder only when you have something to put in it. Most people start with two or three files.
 
-- **The short files at the top are what you know.** Keep each under a page. Every one starts with a title and one line saying what it is and who reads it, so someone opening it months later knows why it is there.
+- **The short files at the top are what you know.** Keep each under a page. Except for `about-me.md`, each starts with a title and one line saying what it is and who reads it, so someone opening it months later knows why it is there. For `about-me.md`, use the [profile format in Personalize Your AI Tool](../blueprints/personalization/BLUEPRINT.md#2-draft-the-profile) and put the purpose and readers in `START-HERE.md`.
 - **`documents/` is where it came from.** Originals stay as they are.
 - **A skill's folder holds everything that belongs to that skill alone**, including templates and examples. When the skill is removed, its folder can go with it.
 

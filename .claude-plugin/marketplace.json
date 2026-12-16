@@ -9,7 +9,7 @@
     {
       "name": "pip-mentor",
       "description": "Pip helps you set up your AI assistant and find, create and adopt skills, one step at a time.",
-      "version": "0.10.4",
+      "version": "0.10.5",
       "author": {
         "name": "Workplace Labs",
         "url": "https://workplacelabs.io"

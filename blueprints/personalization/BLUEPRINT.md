@@ -52,10 +52,18 @@ Skip anything you already know.
 
 ### 2. Draft the profile
 
-Write it in two short parts, ten lines at most in total:
+Keep the profile to ten lines at most. Use this Markdown shape for the draft and the saved `about-me.md`:
 
-- **About me:** role, organization, the work.
-- **How to respond:** their answer preferences, plus these three unless they object: ask a clarifying question when the request is unclear, say when something is a guess, and never invent a source.
+```markdown
+# About me
+[Role, organization and recurring work]
+## How to respond
+[Answer preferences]
+```
+
+Use each heading exactly once. Start the role and work text immediately below the title. Put preferences directly under “How to respond.” Leave out subtitles, labels and notes about the file's purpose or readers. Record its purpose and who reads it in `START-HERE.md`.
+
+Include three response preferences unless the person objects. Ask a clarifying question when the request is unclear, say when something is a guess, and never invent a source.
 
 Use their words. Include nothing they did not say or confirm. Show the draft and ask what is wrong or missing.
 
@@ -68,7 +76,7 @@ Find the right place in `references/platforms.md` in your skill folder: it is th
 
 If the tool also has a memory feature, say in one sentence how it differs: the profile is what they wrote and can read; memory is what the tool picks up by itself, and they can review or turn it off in settings. Do not change memory settings for them.
 
-Give them the same text as a copy named `about-me.md` to keep somewhere of their own.
+Keep both headings in the `about-me.md` copy they own. When the app's settings field already has its own title, you can omit `# About me` from the pasted text.
 
 ### 4. See the difference
 
