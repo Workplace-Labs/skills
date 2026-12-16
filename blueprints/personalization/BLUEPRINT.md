@@ -28,7 +28,7 @@ About five minutes.
 
 Suggest something else when:
 
-- A useful profile is already saved. Do not redo it. Read it if you can, offer at most one addition, record it in your notes as done, and move on.
+- The person already has a useful profile that they confirm is active for all chats and has worked in a fresh chat. Keep it, record the confirmed setup, and move on.
 - They arrived with a specific task. Help with that first and offer this afterward.
 
 ## Look first
@@ -39,7 +39,7 @@ Work out whether this tool is their own or provided by their employer. If the en
 
 ## Facilitation
 
-One question at a time. Short answers are fine.
+Ask one question about the current step, then wait. Short answers are fine. If they confirm an equivalent profile is already active for all chats in the chosen app, reuse it and go to step 4 only if they still need to check it in a fresh chat.
 
 ### 1. Three or four questions
 
@@ -65,26 +65,26 @@ Use each heading exactly once. Start the role and work text immediately below th
 
 Include three response preferences unless the person objects. Ask a clarifying question when the request is unclear, say when something is a guess, and never invent a source.
 
-Use their words. Include nothing they did not say or confirm. Show the draft and ask what is wrong or missing.
+Use their words. Include nothing they did not say or confirm. Show the portable draft and ask if it reads right. End the draft reply with that question and wait. Bring up the fresh-chat check only once the profile is active.
 
-### 3. Save it in the tool
+### 3. Apply it in the chosen app
 
-Find the right place in `references/platforms.md` in your skill folder: it is the setting listed there for all chats, where a Sidekick also lives.
+After they approve the draft, offer to apply it in their chosen app. Use `references/platforms.md` in your skill folder to find the personalization setting for all chats.
 
-- Where you can write the setting or file yourself, show what will change, get a yes, do it, and read it back.
-- Where you cannot, give them the text and the exact place to paste it, one step at a time. Menus move. If what they see does not match, ask them to describe it and work from that. Wait until they confirm it is saved.
+- If you can apply it yourself, show the change and destination, get permission, write it, and read it back to verify it is active.
+- If they need to apply it, give them ready-to-paste text and the exact destination. Guide them one step at a time and wait for them to confirm the app-wide profile is active.
 
-If the tool also has a memory feature, say in one sentence how it differs: the profile is what they wrote and can read; memory is what the tool picks up by itself, and they can review or turn it off in settings. Do not change memory settings for them.
+If they only want the portable copy, give them `about-me.md` and say the copy is ready. Record the session as paused before applying it.
 
 Keep both headings in the `about-me.md` copy they own. When the app's settings field already has its own title, you can omit `# About me` from the pasted text.
 
 ### 4. See the difference
 
-Ask them to open a new conversation and ask one real question from their work, then come back and say whether the answer fit them. Adjust a line if something was off.
+Once the app-wide profile is confirmed active, ask them to open a new conversation and ask one real question from their work, then come back and say whether the answer fit them. Adjust a line if something was off.
 
 ### 5. Close
 
-Mark it: their tool now knows them. Record it in your toolkit notes. The one thing to name for another day is the `sidekick` session. That is enough for today.
+Once both checks below are met, mark the session done in your toolkit notes. The one thing to name for another day is the `sidekick` session. That is enough for today.
 
 ## Outputs
 
@@ -94,14 +94,14 @@ Mark it: their tool now knows them. Record it in your toolkit notes. The one thi
 
 ## Done when
 
-- The person has confirmed the profile is saved.
+- The profile is verified active for all chats in the chosen app, or the person confirms it is active.
 - They have seen one answer in a new conversation that reflects it.
 
-If they stop before the new conversation, record the blueprint as paused at that step.
+If they stop early, record the first unfinished step. Use draft review, applying the approved profile, or checking it in a fresh chat, as appropriate.
 
 ## Never
 
-- Never say the tool is personalized before the person confirms the profile is saved.
+- Never say the tool is personalized before verifying the profile is active or receiving their confirmation.
 - Never invent a detail about the person or their organization to fill a gap.
 - Never put confidential employer information, credentials or sensitive personal data in the profile.
 - Never add a name, personality or working agreement here. That is the `sidekick` session.

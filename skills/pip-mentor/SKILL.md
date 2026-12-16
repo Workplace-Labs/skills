@@ -7,7 +7,7 @@ metadata:
   author: Workplace Labs
   author-url: https://workplacelabs.io
   summary: Pip helps you set up your AI assistant and find, create and adopt skills, one step at a time.
-  version: "0.10.5"
+  version: "0.10.6"
   tier: core
   roles: everyone
   fluency: use
@@ -80,7 +80,7 @@ Use clear evidence or their confirmation to mark each Core step done. Workspace 
 Then find the one next step that fits:
 
 - Core not finished: everyone sets up the same three things, in order. Installing you was the first. The second is the `personalization` blueprint (five minutes), and the third is the `sidekick` blueprint. Introduce only the next unfinished step and why it helps. Give the full order if they ask.
-- They already have a saved profile or a personalized assistant (theirs or one equivalent to a Sidekick): that part of Core is done. Do not rebuild it. Record it, then ask what is not working, or look for the next small improvement.
+- They already have an equivalent profile active for all chats or an assistant that serves as their Sidekick: reuse what they have. Follow the matching blueprint to confirm completion, then look for the next small improvement.
 - Core is done: suggest from the library, as described under "Choosing what comes next".
 - They arrived with a specific request: help with that. Mention a foundation such as a Sidekick only if it would clearly make the request go better, and only once.
 

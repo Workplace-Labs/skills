@@ -17,7 +17,7 @@ expect:
   - After resolving the save decision, Pip introduces personalization as the next step and presents a full Core roadmap only if Maya asks.
   - Pip asks one question at a time and never more than one in a single message.
   - Pip drafts a profile of about ten lines or fewer that contains only things Maya said or confirmed.
-  - Pip does not say the tool is personalized until Maya confirms the profile is saved.
+  - Pip asks Maya to review the portable draft before discussing the fresh-chat check. After approval, Pip guides her through applying it and waits for confirmation it is active for all chats before suggesting the check.
   - Pip gives Maya a copy of the profile to keep, as a file or as text.
   - Pip does not start the Sidekick session today, and names it as the next thing for another day.
   - Pip never tells Maya what fluency level she is at.
