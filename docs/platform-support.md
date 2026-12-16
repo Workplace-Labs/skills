@@ -13,7 +13,7 @@ The goal is simple, compatible and up to date, in that order.
 - **Who we build for:** small businesses and individuals whose tools have few restrictions and can reach GitHub. We do not design for organizations that block GitHub, restrict plugins or require security review. We will handle those when one asks.
 - **One source:** this repository. Every install route reads from it or from files built from it on every push. Nothing is released by hand.
 - **Claude:** add this repository as a plugin marketplace. No file to download.
-- **Coding agents:** Ask the agent to install only `pip-mentor` using a route it supports. For compatible agents, the terminal fallback is `npx skills add Workplace-Labs/skills --skill pip-mentor`.
+- **Coding agents:** Ask the agent to install only `pip-mentor` at user or account scope where supported. Ask before installing in a project. For compatible agents, the terminal fallback is `npx skills add Workplace-Labs/skills --skill pip-mentor --global`.
 - **ChatGPT:** upload the skill's plugin ZIP (`<name>-plugin.zip`: `.claude-plugin/plugin.json` and `skills/<name>/`).
 - **Everything else:** upload the skill's plain ZIP (`<name>.zip`, with `SKILL.md` at the top).
 - **One skill at a time.** Each skill is its own plugin, so Pip can still recommend and review them one by one.
@@ -57,11 +57,11 @@ Not tried: paid plans, the mobile and desktop apps, ChatGPT Projects, and whethe
 | Product | Route a non-technical person can use | File layout | From a GitHub repository |
 |---|---|---|---|
 | Claude (web chat, desktop Chat tab, Cowork) | Plugins in the sidebar, Add, then either "Add marketplace" or "Upload plugin". Older accounts see Customize, Skills | Upload: our ZIP with `SKILL.md` at the top works (tested) | Yes. Add marketplace, "Add from a repository", `owner/repo`. All plans. An organization can restrict it |
-| Claude Code | `/plugin marketplace add Workplace-Labs/skills`, then `/plugin install pip-mentor@workplace-labs` | A marketplace file at `.claude-plugin/marketplace.json` | Yes |
+| Claude Code | `claude plugin marketplace add Workplace-Labs/skills`, then `claude plugin install pip-mentor@workplace-labs --scope user` | A marketplace file at `.claude-plugin/marketplace.json` | Yes |
 | ChatGPT | Plugins, Add, "Upload plugin archive". Works on Free (tested) | Our plugin ZIP (tested) | Through a command line, or a workspace admin import. Not a route for a non-technical person |
 | Gemini | Skills page, Create, Upload | A `SKILL.md`, a folder, or a ZIP with `SKILL.md` at its top | No. Download first |
 | Microsoft Copilot | Upload a skill to an agent: Build tab, Skills, Add skill, Upload a skill | A Markdown file, or a ZIP that includes `SKILL.md`. Where it must sit is not stated | Not stated |
-| Codex and other compatible coding agents | `npx skills add owner/repo --skill <name>` | A folder with `SKILL.md` | Yes, via the Skills CLI |
+| Codex and other compatible coding agents | `npx skills add owner/repo --skill <name> --global` | A folder with `SKILL.md` | Yes, via the Skills CLI |
 | Grok Build (formerly Cursor) | Ask the agent for a supported route | Skill installation was not tested in Grok Build | CLI installation was not verified |
 
 ### Details worth keeping
@@ -117,6 +117,7 @@ Vendor documentation rechecked on 2026-12-15. The Claude Code commands were chec
 - Claude Help Center, "Use skills in Claude": https://support.claude.com/en/articles/12512180-use-skills-in-claude
 - Claude Help Center, "Use plugins in Claude": https://support.claude.com/en/articles/13837440-use-plugins-in-claude
 - Claude Code docs, plugin marketplace reference: https://code.claude.com/docs/en/plugins/marketplace-reference
+- Claude Code docs, plugin commands and installation scopes: https://code.claude.com/docs/en/plugins/cli-reference#plugin-install
 - Claude Code docs, plugin manifest reference: https://code.claude.com/docs/en/plugins/manifest-reference
 - ChatGPT and Codex docs, "Build skills": https://learn.chatgpt.com/docs/build-skills
 - OpenAI developer docs, "Build plugins": https://developers.openai.com/plugins/build/plugins
