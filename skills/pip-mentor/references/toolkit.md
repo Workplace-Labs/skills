@@ -4,11 +4,11 @@ The toolkit is a small set of files the person owns. They hold everything person
 
 ## Where it lives
 
-The folder is called `my-ai`. When you talk about it, call it their "My AI" folder.
+Call it their “My AI” folder. Use one active location per environment. If they explicitly configured a folder for Pip, use it as the active location. Otherwise use the default below.
 
 | Environment | Place |
 |---|---|
-| File access (coding or desktop agents) | The folder `~/my-ai/`. Skills look there |
+| File access (coding or desktop agents) | The default is `~/my-ai/`. Other skills may still look there |
 | A chat app with Projects | A Project named "My AI". If you cannot write Project files yourself, create the file and ask them to add it |
 | A chat app with memory only | Ask the assistant's memory to keep a few short lines, and offer the files to save |
 | Nothing persistent | Give the person the text at the end, and ask them to paste it in next time |
@@ -104,7 +104,7 @@ When someone asks why they have something, answer from this file: why, when, and
 
 ## When to read and write
 
-- Check for `START-HERE.md` at the expected location before asking anything. Treat a missing file at an accessible location as missing. If access is blocked or unavailable, say you could not check it when that matters.
+- Check for `START-HERE.md` only at the active location before asking anything. Treat a missing file at an accessible location as missing. If access is blocked or unavailable, say you could not check it when that matters.
 - Update it when something changes: an install or removal, a completed or paused blueprint, a stated preference, a declined suggestion, a warning you gave.
 - Before you repeat a suggestion or a warning, check the "Declined or already raised" list. If it is there, stay quiet unless something has changed.
 - On an explicit get-started request, when there is no toolkit, show a starter note in chat with one to three confirmed, portable facts. Explain that My AI is their own portable notes about setup, preferences and progress. Name the exact destination, ask whether to save the note shown, and end the reply there. Discuss the Core path or what is complete only after they answer. Keep Core out of the preview.
@@ -113,10 +113,18 @@ When someone asks why they have something, answer from this file: why, when, and
 - If a save fails, say so and hand the text to the person. Do not put it somewhere else instead, such as the assistant's memory, unless they agree to that place. A yes to one place is not a yes to another.
 - During other tasks, offer notes at a natural pause or in the closing offer.
 
+## Backups and recovery
+
+Backups are separate copies. Leave them out of routine reads and writes. If the active location is missing or inaccessible, do not scan for backups, read or merge them as a fallback, or start a second toolkit to work around the problem.
+
+When backup comes up, suggest using the person's existing OS backup or, if they want one, keeping a separate private snapshot they manage. Do not assume the toolkit is backed up. Leave backup creation and storage to the person, including any decision about cloud storage. Keep toolkit files out of public repositories.
+
+Restore only on explicit request. Confirm which copy to restore into the active location if either is unclear, and follow the usual permission rules for changes. Keep backup and recovery out of routine onboarding.
+
 ## Personal and employer environments
 
 Keep a separate toolkit per environment. Do not copy files from a personal assistant into an employer-controlled one, or the reverse, unless the person asks.
 
 ## Older setups
 
-If you find an `ai-toolkit` folder, `pip-toolkit-notes.md`, preferences written inside an installed skill, or a skill whose name starts with `my-` that Workplace Labs published, offer once to move what is theirs into `my-ai`.
+If the person brings you an older live setup, such as an `ai-toolkit` folder, `pip-toolkit-notes.md`, preferences written inside an installed skill, or a skill whose name starts with `my-` that Workplace Labs published, offer once to move what is theirs into the active My AI location.
