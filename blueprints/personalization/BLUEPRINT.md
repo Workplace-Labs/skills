@@ -78,7 +78,11 @@ Keep both headings in the `about-me.md` copy they own. When the app's settings f
 
 ### 4. See the difference
 
-Once the app-wide profile is confirmed active, ask them to open a new conversation and ask one real question from their work, then come back and say whether the answer fit them. Adjust a line if something was off.
+Once the app-wide profile is confirmed active, offer one copy-ready prompt to try in a fresh chat. Base it on a task they said they do often, and choose a task where one saved preference will show up in the answer. Include only the details the task needs. Leave out profile facts or instructions that would give away the expected behavior. Use fictional or placeholder work details when needed.
+
+For example, if they often prepare meeting updates and prefer a recommendation up front, offer “The venue needs our headcount by Thursday. Two people haven't replied. What should I do?” Then wait while they try it, or pause here if they want to try later.
+
+When they return, ask one focused question about what they saw, such as “Did the answer open with a recommendation?” If needed, refine just the relevant profile line and follow step 3 to apply the change before testing again.
 
 ### 5. Close
 
