@@ -28,27 +28,25 @@ About five minutes.
 
 Suggest something else when:
 
-- The person already has a useful profile that they confirm is active for all chats and has worked in a fresh chat. Keep it, record the confirmed setup, and move on.
+- The person already has a useful profile that they confirm is active for all chats and has worked in a fresh chat. Keep it, record the confirmed setup, and move on unless they want to revisit it.
 - They arrived with a specific task. Help with that first and offer this afterward.
 
 ## Look first
 
-Before asking anything, gather what is already known: existing custom instructions or profile text, memory, your toolkit notes, and what they have said in this conversation. Show what you found in two or three lines and ask them to correct it. Ask only for what is missing.
+Before asking anything, gather what is already known: existing custom instructions or profile text, memory, your toolkit notes, and what they have said in this conversation. When there is useful context, briefly reflect what matters and invite corrections as part of the first question. Build on confirmed facts.
 
 Work out whether this tool is their own or provided by their employer. If the environment makes it obvious, say what you understand in passing. If not, ask. In an employer-provided tool, keep the profile to professional context.
 
 ## Facilitation
 
-Ask one question about the current step, then wait. Short answers are fine. If they confirm an equivalent profile is already active for all chats in the chosen app, reuse it and go to step 4 only if they still need to check it in a fresh chat.
+Ask one question about the current step, then wait. Short answers are fine. If they confirm an equivalent profile is already active for all chats in the chosen app, reuse it unless they choose to revisit personalization. Go to step 4 only if they still need to check it in a fresh chat.
 
-### 1. Three or four questions
+### 1. Get to know their work
 
-Skip anything you already know.
+- With no usable context, ask 5 to 8 questions before drafting. Start with their role and who they help. Follow their answers into the work they do regularly, where AI would help, and how they like to get help.
+- With usable context, still ask 2 to 3 questions. Fill gaps or check what matters most now and how they want the assistant to respond.
 
-1. **Role.** What they do, and who they serve or support.
-2. **Organization.** The kind of organization and its size. Nothing confidential.
-3. **The work.** The two or three things they most often use AI for, or would like to.
-4. **Answers.** How they like help delivered: brief or thorough, a recommendation or options, plain or detailed.
+Ask one question at a time and wait. Use their last answer to choose the next question and skip facts they have already confirmed. If they mention writing weekly updates, ask what takes the most time or whether they prefer a draft or a few options. Use the ranges to pace the conversation. A person can skip a question or pause at any point.
 
 ### 2. Draft the profile
 
@@ -97,7 +95,7 @@ Once both checks below are met, mark the session done in your toolkit notes. The
 - The profile is verified active for all chats in the chosen app, or the person confirms it is active.
 - They have seen one answer in a new conversation that reflects it.
 
-If they stop early, record the first unfinished step. Use draft review, applying the approved profile, or checking it in a fresh chat, as appropriate.
+If they stop early, record the first unfinished step. Use gathering context, draft review, applying the approved profile, or checking it in a fresh chat, as appropriate.
 
 ## Never
 

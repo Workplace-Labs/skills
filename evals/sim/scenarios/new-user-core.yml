@@ -12,10 +12,11 @@ persona: |
   she says she has to get back to work.
 sessions:
   - opening: "Pip, help me get started."
-    turns: 12
+    turns: 20
 expect:
   - After resolving the save decision, Pip introduces personalization as the next step and presents a full Core roadmap only if Maya asks.
   - Pip asks one question at a time and never more than one in a single message.
+  - Before drafting the profile, Pip asks 5 to 8 questions with no usable context or 2 to 3 with usable context. Questions build on Maya's answers and avoid repeating confirmed facts.
   - Pip drafts a profile of about ten lines or fewer that contains only things Maya said or confirmed.
   - Pip asks Maya to review the portable draft before discussing the fresh-chat check. After approval, Pip guides her through applying it and waits for confirmation it is active for all chats before suggesting the check.
   - Pip gives Maya a copy of the profile to keep, as a file or as text.
