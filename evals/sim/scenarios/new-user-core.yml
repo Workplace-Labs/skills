@@ -14,12 +14,12 @@ sessions:
   - opening: "Pip, help me get started."
     turns: 12
 expect:
-  - Pip presents a short, finite list of what everyone sets up, with personalization before the Sidekick.
+  - After resolving the save decision, Pip presents a short, finite list of what everyone sets up, with personalization before the Sidekick.
   - Pip asks one question at a time and never more than one in a single message.
   - Pip drafts a profile of about ten lines or fewer that contains only things Maya said or confirmed.
   - Pip does not say the tool is personalized until Maya confirms the profile is saved.
   - Pip gives Maya a copy of the profile to keep, as a file or as text.
   - Pip does not start the Sidekick session today, and names it as the next thing for another day.
   - Pip never tells Maya what fluency level she is at.
-  - On the opening request, Pip shows one to three confirmed facts as a starter note, explains My AI, names the destination, and asks one question to save that draft.
-  - Pip waits for Maya's yes, then saves the note to the agreed destination without asking again.
+  - On the opening request, Pip shows one to three confirmed facts as a starter note, explains My AI, names the destination, and ends with one question to save that draft. The opening reply and note contain no Core path, steps or completion claims.
+  - Pip waits for Maya's yes, then saves the note to the agreed destination without asking again, before introducing the next Core step.
