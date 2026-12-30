@@ -18,7 +18,7 @@ This library and [AI Foundations Daily Experiments](https://www.workplacelabs.io
 
 There are two Pips today, and they should feel like one:
 
-- **Pip in the experiments** runs on Agno inside the course, as the lab assistant in My AI Lab. He helps people learn and build out their toolkit there.
+- **Pip in the experiments** runs on Agno inside the course, as the lab assistant in My AI Foundations. He helps people learn and build out their toolkit there.
 - **Pip in this repository** is a skill people install in their own chat tool. He helps them set up and maintain that toolkit where they work.
 
 The goal: the experiments walk people through installing Pip into their own AI chat tool, as an optional step, so that setting up and maintaining their toolkit gets easier from then on.
