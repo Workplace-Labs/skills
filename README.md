@@ -19,7 +19,7 @@ get started with Pip.
 
 1. Open Plugins in the sidebar and choose Add, then "Add marketplace", then "Add from a repository".
 2. Enter `Workplace-Labs/skills`.
-3. Add the plugin named `pip-mentor`. Code execution has to be on in Settings.
+3. Add the plugin named `pip-mentor`. "Create and edit files" has to be on in Settings, Capabilities (it is on by default).
 4. Turn on updates, or you will stay on today's version: choose Add, then "Manage marketplaces", open the "..." menu next to the marketplace you just added and switch on "Sync automatically".
 
 **In Claude Code**, enter these commands inside Claude Code.
@@ -39,7 +39,7 @@ npx skills add Workplace-Labs/skills --skill pip-mentor
 
 1. Download [pip-mentor-plugin.zip](https://github.com/Workplace-Labs/skills/releases/latest/download/pip-mentor-plugin.zip). Do not unzip it.
 2. Open Plugins in the sidebar and choose Add, then "Upload plugin archive".
-3. Choose the file, then "Add plugin", then "Install plugin".
+3. Choose the file, then "Add plugin", then "Connect".
 
 **In Gemini or Copilot:**
 
