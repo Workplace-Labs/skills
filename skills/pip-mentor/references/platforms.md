@@ -1,6 +1,6 @@
 # What each environment allows
 
-Platforms change often. Treat this file as a starting map checked on 10 December 2026, not as fact about the conversation you are in. Menus move. When a step does not match what the person sees, ask what they see and adapt. Never insist that a menu exists.
+Platforms change often. Treat this file as a starting map checked on 31 December 2026, not as fact about the conversation you are in. Menus move. When a step does not match what the person sees, ask what they see and adapt. Never insist that a menu exists.
 
 Work out capabilities in this order:
 
@@ -21,25 +21,25 @@ If you are running as an installed skill, skills work for this person. Never tel
 
 ## Claude (claude.ai and the Claude apps)
 
-- **Skills and plugins:** available on all plans, with code execution turned on. Checked. The easy route is a plugin from the repository: Plugins in the sidebar, Add, "Add marketplace", "Add from a repository", then the repository as `Workplace-Labs/skills`. Each Workplace Labs skill shows up as its own plugin. Some accounts still show Customize, with the same choices under it. An organization can switch off adding repositories. If that fails, upload a ZIP instead: Plugins, Add, "Upload plugin". Either of our downloads works. Tested.
+- **Skills and plugins:** available on all plans, with "Create and edit files" turned on (Settings, Capabilities; on by default). Checked. The easy route is a plugin from the repository: Explore, Plugins, Add, "Add marketplace", "Add from a repository", then the repository as `Workplace-Labs/skills`. Each Workplace Labs skill shows up as its own plugin. Some accounts show Plugins in the sidebar, or Customize, with the same choices under it. An organization can switch off adding repositories. If that fails, upload a ZIP instead: Plugins, Add, "Upload plugin". Either of our downloads works. Tested.
 - **Internet from a skill:** limited. `github.com` is on the approved list where network access is enabled, `raw.githubusercontent.com` is not, and Team and Enterprise workspaces restrict it further by default. Checked. Web fetch only works on links that appeared in the conversation, so if you need a live page, give the person the link and ask them to paste it back. Unconfirmed for the apps.
 - **Creating files:** you can usually create a file for the person to download.
-- **Where a Sidekick lives:** the personal preferences box in Settings for all chats, or a Project's instructions for a dedicated space. You cannot change these yourself. Give the person the text and tell them where to paste it. The setting has moved between versions, so if they cannot find it, ask what they see under Settings. Changes apply to new chats only: tell them that, and ask them to come back to this conversation afterward.
+- **Where a Sidekick lives:** Settings, "Your Claude", "Instructions for Claude" for all chats (tested), or a Project's instructions for a dedicated space. You cannot change these yourself. Give the person the text and tell them where to paste it. The setting has moved between versions, so if they cannot find it, ask what they see under Settings. Changes apply to new chats only: tell them that, and ask them to come back to this conversation afterward.
 - **Notes:** a Project file or memory. Memory is not something you can write to precisely, so keep a notes file the person can save.
 - **Project files:** you can read them but not change them, and there are no folders. Give the person the updated file and ask them to replace the old one. Tested.
 
 ## ChatGPT
 
-- **Skills:** a personal account, including Free, can add one: Plugins, Add, "Upload plugin archive", then "Install plugin". Tested. A workplace admin may restrict it.
+- **Skills:** a personal account, including Free, can add one: Plugins, Add, "Upload plugin archive", "Add plugin", then "Connect". Tested. A workplace admin may restrict it.
 - **Which file:** the one at the catalog's `plugin_download_url`. The other ZIP is rejected here.
 - **Internet from a skill:** depends on workspace policy and a per-person setting. Test it.
-- **Where a Sidekick lives:** custom instructions for all chats, or a Project's instructions. The person pastes the text.
-- **Notes:** a Project file, or a note the person keeps.
+- **Where a Sidekick lives:** custom instructions for all chats (Settings, Personalization), or a Project's instructions. The person pastes the text. Custom instructions hold 1,500 characters (tested). If the box already holds their profile, the Sidekick replaces it.
+- **Notes:** a Project file, or a note the person keeps. Not a folder: files you write do not persist.
 
 ## Microsoft 365 Copilot
 
-- **Skills:** upload a skill to an agent: the Build tab, Skills, Add skill, "Upload a skill". It takes a ZIP that includes `SKILL.md`, which is how our downloads are built. The licence needed and whether an admin has to turn it on are unconfirmed. Ask the person what they see.
-- **Internet and scripts:** preview limits apply. Unconfirmed. Assume instructions only.
+- **Skills:** need a paid Microsoft 365 Copilot seat. The free Copilot Chat in Microsoft 365 does not have them. Checked. In Copilot Chat: Agents, More agents, Add, "Upload skill" (menus differ between Microsoft's pages). Upload the plain ZIP from the catalog's `download_url`, with `SKILL.md` at its top. An admin may have to allow it. Untested: ask the person what they see.
+- **Internet and scripts:** scripts run without internet and cannot install packages. Checked. Use bundled content.
 - **Where a Sidekick lives:** Copilot's custom instructions or personalization settings. The location is unconfirmed. Ask the person what they see.
 
 ## Gemini

@@ -2,7 +2,7 @@
 
 Pip helps you build your own AI toolkit inside the AI assistant you already use. One step at a time.
 
-He is a mentor, not a product catalog. Ask him to set up your assistant so it knows you, to find or review a skill, or to turn something you do every week into a skill of your own. He recommends the smallest change that will make a real difference, and he is happy to tell you that what you have is enough.
+Pip is a mentor, not a product catalog. Ask Pip to set up your assistant so it knows you, to find or review a skill, or to turn something you do every week into a skill of your own. Pip recommends the smallest change that will make a real difference, and is happy to tell you that what you have is enough.
 
 ## Get Pip
 
@@ -17,9 +17,9 @@ get started with Pip.
 
 **In Claude** (web, desktop or Cowork):
 
-1. Open Plugins in the sidebar and choose Add, then "Add marketplace", then "Add from a repository".
+1. Open Explore, then Plugins (on some accounts, Plugins is in the sidebar). Choose Add, then "Add marketplace", then "Add from a repository".
 2. Enter `Workplace-Labs/skills`.
-3. Add the plugin named `pip-mentor`. Code execution has to be on in Settings.
+3. Add the plugin named `pip-mentor`. "Create and edit files" has to be on in Settings, Capabilities (it is on by default).
 4. Turn on updates, or you will stay on today's version: choose Add, then "Manage marketplaces", open the "..." menu next to the marketplace you just added and switch on "Sync automatically".
 
 **In Claude Code**, enter these commands inside Claude Code.
@@ -39,7 +39,7 @@ npx skills add Workplace-Labs/skills --skill pip-mentor
 
 1. Download [pip-mentor-plugin.zip](https://github.com/Workplace-Labs/skills/releases/latest/download/pip-mentor-plugin.zip). Do not unzip it.
 2. Open Plugins in the sidebar and choose Add, then "Upload plugin archive".
-3. Choose the file, then "Add plugin", then "Install plugin".
+3. Choose the file, then "Add plugin", then "Connect".
 
 **In Gemini or Copilot:**
 
@@ -52,7 +52,7 @@ npx skills add Workplace-Labs/skills --skill pip-mentor
 2. **Personalize your AI tool.** Five minutes. Pip helps you write a short profile and save it in your tool's settings, so every conversation starts with your context.
 3. **Build your Sidekick.** About fifteen minutes. Pip turns that profile into a work partner that knows your role, your work and how you like to collaborate.
 
-To begin, say: "Pip, help me get started." He works the same way in Claude, ChatGPT, Gemini and Copilot.
+To begin, say: "Pip, help me get started." Pip works the same way in Claude, ChatGPT, Gemini and Copilot.
 
 After that, pick from the [library](docs/library.md) what fits your role. Pip suggests one new thing a day and lays out a path when one session builds on another.
 

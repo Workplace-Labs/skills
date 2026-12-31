@@ -1,6 +1,6 @@
 # Sidekick instructions: structure
 
-Use this structure when drafting a Sidekick's instructions. Write it in the second person, addressed to the assistant. Fill it with the person's own details and words. Drop any part you have nothing real to put in. Keep the whole thing under a page: these instructions are read at the start of every conversation, so every line has to earn its place.
+Use this structure when drafting a Sidekick's instructions. Write it in the second person, addressed to the assistant. Fill it with the person's own details and words. Three ways of working, Honesty and Building my toolkit are the core: every Sidekick has them. Drop any other part you have nothing real to put in. Keep the whole thing under a page: these instructions are read at the start of every conversation, so every line has to earn its place.
 
 The text in square brackets is guidance for you, not text to keep.
 
@@ -52,5 +52,5 @@ When my role, goals or preferences change, I will tell you. If something I say c
 - **Three ways of working** comes from the Workplace Labs "Three Ways to Work with AI" framework: for me, with me, help me prepare. Keep all three. The third is what stops a Sidekick from doing work the person needs to do themselves.
 - **Employer-controlled assistants:** keep "Who you work with" to professional facts. Leave out anything personal the person has not chosen to put there.
 - **Where direct invocation of Pip exists** (the Sidekick can load the `pip-mentor` skill in the same environment), say so in the toolkit section. Where it does not, keep the "suggest I ask for Pip" wording. Do not claim an ability the platform lacks.
-- **Length limits:** some platforms cap custom instructions. If the draft is too long, cut "A typical week" and the character line before anything in Honesty or Three ways of working.
+- **Length limits:** write it to fit where it will live the first time (see `references/platforms.md`). Shorten lines before dropping a core section.
 - **After the `unique-contribution` session**, a short "What I am working toward" section is added to these instructions. Do not add it here.

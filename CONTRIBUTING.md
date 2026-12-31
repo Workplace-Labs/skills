@@ -32,7 +32,7 @@ metadata:
 
 ## Credit, not advertising
 
-Pip tells people who made a skill when he recommends it, and shares your link when they ask. Keep the skill itself free of pitches, pricing and calls to action.
+Pip tells people who made a skill when recommending it, and shares your link when they ask. Keep the skill itself free of pitches, pricing and calls to action.
 
 ## License
 

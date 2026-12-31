@@ -39,9 +39,9 @@ The original plan was for Pip to fetch the catalog and blueprints from GitHub at
 - Gemini skills cannot make external requests.
 - ChatGPT and Microsoft 365 Copilot depend on workspace policy.
 
-So Pip carries a generated copy and works with no network at all. Where fetching does work, he prefers the live catalog. The cost: people on locked-down platforms get new blueprints only when they install a newer Pip.
+So Pip carries a generated copy and works with no network at all. Where fetching does work, Pip prefers the live catalog. The cost: people on locked-down platforms get new blueprints only when they install a newer Pip.
 
-Pip also carries the other Workplace Labs skills (as `SKILL.source.md`). A scenario test showed that without them he could not review a skill, or offer it as a saved prompt, on a platform with no network and no skill support. If the library grows large, bundle a marked subset instead of everything.
+Pip also carries the other Workplace Labs skills (as `SKILL.source.md`). A scenario test showed that without them Pip could not review a skill, or offer it as a saved prompt, on a platform with no network and no skill support. If the library grows large, bundle a marked subset instead of everything.
 
 ## Installing skills
 
