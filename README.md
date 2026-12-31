@@ -17,7 +17,7 @@ get started with Pip.
 
 **In Claude** (web, desktop or Cowork):
 
-1. Open Plugins in the sidebar and choose Add, then "Add marketplace", then "Add from a repository".
+1. Open Explore, then Plugins (on some accounts, Plugins is in the sidebar). Choose Add, then "Add marketplace", then "Add from a repository".
 2. Enter `Workplace-Labs/skills`.
 3. Add the plugin named `pip-mentor`. "Create and edit files" has to be on in Settings, Capabilities (it is on by default).
 4. Turn on updates, or you will stay on today's version: choose Add, then "Manage marketplaces", open the "..." menu next to the marketplace you just added and switch on "Sync automatically".
