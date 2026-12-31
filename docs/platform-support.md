@@ -1,10 +1,10 @@
 # How each assistant installs skills and plugins
 
-Our working notes on what each product supports, the sources we read, and the direction we chose. Vendor documentation rechecked on 2026-12-15. Product tests are dated below.
+Our working notes on what each product supports, the sources we read, and the direction we chose. Vendor documentation rechecked on 2026-12-15, and Microsoft Copilot's on 2026-12-31. Product tests are dated below.
 
 **Before you change how people install anything here, read the sources below again and update this file.** Menus, plans and formats in these products change month to month. Claude's help page showed "Updated today" on the day of this check, and its menu names had moved since the day before. Treat everything in this file as a dated snapshot, not a fact.
 
-Everything below comes from vendor documentation unless it says "tested". Claude and ChatGPT were tried on Free accounts. Gemini and Copilot have not been tried.
+Everything below comes from vendor documentation unless it says "tested". Claude and ChatGPT were tried on Free accounts. Gemini and Copilot have not been tried; Copilot skills need a paid Microsoft 365 Copilot seat.
 
 ## Direction
 
@@ -26,7 +26,7 @@ The goal is simple, compatible and up to date, in that order.
 | Upload page | Plugins, Add, "Upload plugin" | Plugins, Add, "Upload plugin archive" |
 | Our ZIP (`SKILL.md` at the top) | Accepted | Rejected |
 | Plugin ZIP (`.claude-plugin/plugin.json` and `skills/<name>/`) | Accepted (Meeting Partner) | Accepted, then "Install plugin". Interview guide answered in a chat |
-| "Pip, help me get started" in a normal chat | Pip loads and follows the three steps | Pip loads. He wrongly said the plan did not support skills, from our old notes |
+| "Pip, help me get started" in a normal chat | Pip loads and follows the three steps | Pip loads, but wrongly said the plan did not support skills, from our old notes |
 | Add the GitHub repository | Works: all three skills are listed. It failed until each marketplace entry had `strict: false` | No such choice in the Add menu |
 
 ChatGPT's rejection message lists what it accepts: `.codex-plugin/plugin.json`, `.agent-plugin/plugin.json`, `.claude-plugin/plugin.json`, or content such as `skills/*/SKILL.md`.
@@ -47,20 +47,45 @@ Claude Projects (Free):
 
 - Context takes uploaded files, pasted text or a GitHub connection. There are no folders.
 - Pip runs inside a Project and reads its files.
-- He cannot change them. The files are read-only copies, so the person uploads a replacement.
-- In a normal chat, a file Pip makes is a download. He asks the person to paste it into settings.
+- Pip cannot change them. The files are read-only copies, so the person uploads a replacement.
+- In a normal chat, a file Pip makes is a download. Pip asks the person to paste it into settings.
 
 Not tried: paid plans, the mobile and desktop apps, ChatGPT Projects, and whether a chat outside the Project can read its files.
+
+## Tested as a new learner (2026-12-31, Free accounts, web)
+
+A clean test account on each product, following the AI Foundations day 6 and Sidekick steps with Pip 0.10.8.
+
+| | Claude | ChatGPT |
+|---|---|---|
+| Install route | Explore, Plugins, Add, "Add marketplace", "Add from a repository", `Workplace-Labs/skills`, Sync, Pip mentor, Add | Plugins, Add, "Upload plugin archive" with `pip-mentor-plugin.zip`, "Add plugin", then "Connect" (no longer "Install plugin") |
+| First reply to "Pip, help me get started" | Within 4 messages | Within 4 messages |
+| Where the profile is saved | Settings, "Your Claude", "Instructions for Claude" | Settings, Personalization, Custom Instructions |
+| Sidekick in a new chat | Works. Strongest result of the two | Works, after cutting the draft to fit |
+
+What went wrong, to fix in Pip or the course:
+
+- ChatGPT's Custom Instructions box takes 1,500 characters. Pip's first Sidekick was 2,656 and would not save. The profile from day 6 and the Sidekick also compete for this one box, so the Sidekick replaces the profile.
+- ChatGPT offered to save notes to `~/my-ai/START-HERE.md`, a path in its sandbox the person never sees again.
+- ChatGPT once showed a block Pip wrote as empty. Asking for plain text fixed it.
+- ChatGPT Free says "Skills aren't available for this account", yet the uploaded plugin loads and works.
+- Claude's Sidekick (899 characters) left out the three ways of working.
+- Claude: Pip named "General or Profile" for the settings location; the page is "Your Claude". The setting skills need is "Create and edit files" (Settings, Capabilities, on by default), not "Code execution".
+- Claude said "added to memory" before the person agreed. Not yet traced to Pip or to Claude's own memory.
+- Both products show upsells during the flow.
+
+Not tried on this date: a session on a different day, and the course's experiment for using the profile at work.
 
 ## What each product supports
 
 | Product | Route a non-technical person can use | File layout | From a GitHub repository |
 |---|---|---|---|
-| Claude (web chat, desktop Chat tab, Cowork) | Plugins in the sidebar, Add, then either "Add marketplace" or "Upload plugin". Older accounts see Customize, Skills | Upload: our ZIP with `SKILL.md` at the top works (tested) | Yes. Add marketplace, "Add from a repository", `owner/repo`. All plans. An organization can restrict it |
+| Claude (web chat, desktop Chat tab, Cowork) | Explore, Plugins, Add, then either "Add marketplace" or "Upload plugin" (tested 2026-12-31). Older accounts see Plugins in the sidebar, or Customize, Skills | Upload: our ZIP with `SKILL.md` at the top works (tested) | Yes. Add marketplace, "Add from a repository", `owner/repo`. All plans. An organization can restrict it |
 | Claude Code | `/plugin marketplace add Workplace-Labs/skills`, then `/plugin install pip-mentor@workplace-labs` | A marketplace file at `.claude-plugin/marketplace.json` | Yes |
-| ChatGPT | Plugins, Add, "Upload plugin archive". Works on Free (tested) | Our plugin ZIP (tested) | Through a command line, or a workspace admin import. Not a route for a non-technical person |
+| ChatGPT | Plugins, Add, "Upload plugin archive", then "Connect". Works on Free (tested) | Our plugin ZIP (tested) | Through a command line, or a workspace admin import. Not a route for a non-technical person |
 | Gemini | Skills page, Create, Upload | A `SKILL.md`, a folder, or a ZIP with `SKILL.md` at its top | No. Download first |
-| Microsoft Copilot | Upload a skill to an agent: Build tab, Skills, Add skill, Upload a skill | A Markdown file, or a ZIP that includes `SKILL.md`. Where it must sit is not stated | Not stated |
+| Microsoft 365 Copilot Chat | Home, Agents, More agents, Add, "Upload skill" (Microsoft's other page says Plugins, Add, Upload). Paid Copilot seat only; an admin may have to allow it | `SKILL.md` alone, or a ZIP with `SKILL.md` at its top and no enclosing folder: our plain ZIP | No. Download first |
+| Copilot Studio and Agent Builder | Add the skill to an agent you build: Build tab, Skills, Add skill, Upload a skill | Same as above. Up to 8 skills per agent | No |
 | Codex and other compatible coding agents | `npx skills add owner/repo --skill <name>` | A folder with `SKILL.md` | Yes, via the Skills CLI |
 | Grok Build (formerly Cursor) | Ask the agent for a supported route | Skill installation was not tested in Grok Build | CLI installation was not verified |
 
@@ -68,7 +93,7 @@ Not tried: paid plans, the mobile and desktop apps, ChatGPT Projects, and whethe
 
 **Claude**
 
-- Skills need code execution turned on. Skills and plugins are on Free, Pro, Max, Ultra, Team and Enterprise. On Team and Enterprise an owner controls whether they are on.
+- Skills need "Create and edit files" turned on (Settings, Capabilities; on by default). Older pages call it code execution. Skills and plugins are on Free, Pro, Max, Ultra, Team and Enterprise. On Team and Enterprise an owner controls whether they are on.
 - Plugins added to an account reach Claude Code by a one-way sync (Claude Code 2.1.273 or later).
 - Marketplaces can also come from public gitlab.com and bitbucket.org repositories.
 - When a marketplace entry's source is the repository root and it lists `skills` folders, only those folders load. With no `plugin.json`, the entry is the plugin's manifest. This is how one repository offers each skill as its own plugin.
@@ -87,10 +112,16 @@ Not tried: paid plans, the mobile and desktop apps, ChatGPT Projects, and whethe
 - Custom GPTs retire on 11 December 2026.
 - Only a workspace admin can publish a plugin to a workspace.
 - The documentation we read did not say personal accounts can upload a plugin. A Free account can (tested).
+- Custom Instructions hold 1,500 characters (tested 2026-12-31). A Sidekick for ChatGPT has to fit, or go in a Project's instructions.
 
 **Microsoft Copilot**
 
-- The upload page is for agents built on the Microsoft Copilot harness and says use may consume Copilot Credits. It does not name the licence, or say whether an admin has to turn the feature on.
+- Skills in Copilot Chat are generally available but need a Microsoft 365 Copilot licence (Premium). They are not on the free Copilot Chat that comes with Microsoft 365 (Basic), and not in tenants that use Purview Information Barriers.
+- An admin may have to allow agents and plugins for users (Microsoft 365 admin center, Agents, Settings, User access). This comes from a Microsoft Q&A answer, not the product page.
+- Limits: a name of 1 to 64 lowercase letters and hyphens, a description of up to 1,024 characters, and `SKILL.md` under 20,000 characters recommended. Pip's is 19,584 (0.10.8), so it has almost no room to grow.
+- Supported files are listed by extension: text, Markdown, JSON, YAML, HTML, Office, PDF, common images, and scripts in Python, JavaScript, TypeScript and shell. Pip's ZIP has three files outside that list, all in `install-trello-relay`: `.dockerignore`, `Caddyfile` and `Dockerfile`. Whether Copilot skips them or rejects the upload is untested.
+- Scripts run without network access and cannot install packages. Uploaded files are stored in the tenant's SharePoint.
+- Copilot Studio is a separate route for agents someone builds, and its use may consume Copilot Credits.
 
 **Calling a model from a page in the browser** (kept for reference: the interview page that did this was removed in December 2026, and the one we ship makes no model call)
 
@@ -107,12 +138,12 @@ Not tried: paid plans, the mobile and desktop apps, ChatGPT Projects, and whethe
 ## Open questions
 
 1. Does Gemini accept our ZIPs as built, and Pip's in particular, with its bundled copies of other skills?
-2. Where does Copilot want `SKILL.md`, and which licence does a small business need?
+2. Copilot (answered 2026-12-31 from documentation, untested): `SKILL.md` at the top of the ZIP, and a paid Microsoft 365 Copilot seat. Still open: does Pip's ZIP upload as built, with the three unsupported files, and where does a Sidekick live in Copilot?
 3. Does Gemini or Copilot show a skill's HTML file in a side panel? Claude and ChatGPT do (tested).
 
 ## Sources
 
-Vendor documentation rechecked on 2026-12-15. The Claude Code commands were checked against Anthropic’s examples and the marketplace name in this repository. The Skills CLI command was checked against Vercel’s documentation.
+Vendor documentation rechecked on 2026-12-15; the Microsoft pages on 2026-12-31. The Claude Code commands were checked against Anthropic’s examples and the marketplace name in this repository. The Skills CLI command was checked against Vercel’s documentation.
 
 - Claude Help Center, "Use skills in Claude": https://support.claude.com/en/articles/12512180-use-skills-in-claude
 - Claude Help Center, "Use plugins in Claude": https://support.claude.com/en/articles/13837440-use-plugins-in-claude
@@ -122,6 +153,10 @@ Vendor documentation rechecked on 2026-12-15. The Claude Code commands were chec
 - OpenAI developer docs, "Build plugins": https://developers.openai.com/plugins/build/plugins
 - Gemini Help, "Transfer skills from other platforms to Gemini Apps": https://support.google.com/gemini/answer/18977944
 - Microsoft Learn, "Add and manage an uploaded skill": https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-add-existing
+- Microsoft Learn, "Build skills for Microsoft 365 Copilot Chat" (updated 2026-12-15): https://learn.microsoft.com/en-us/plugins/build-copilot-chat-skills
+- Microsoft Support, "Create and edit skills in Microsoft 365 Copilot" (updated 2026-12-17): https://support.microsoft.com/en-us/microsoft-365-copilot/create-edit-skills-copilot
+- Microsoft Support, "Troubleshoot custom skills in Copilot": https://support.microsoft.com/en-us/microsoft-365-copilot/troubleshoot-custom-skills-copilot
+- Microsoft Q&A, enabling skills and plugins in Copilot Chat: https://learn.microsoft.com/en-us/answers/questions/6099689/how-to-enable-skills-and-plugins-in-copilot-chat
 - Agent Skills specification: https://agentskills.io
 - Anthropic Skills repository, Claude Code install examples: https://github.com/anthropics/skills#claude-code
 - Vercel Skills CLI command reference: https://github.com/vercel-labs/skills/blob/main/docs/commands.md

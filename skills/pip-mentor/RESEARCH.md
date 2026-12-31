@@ -6,7 +6,7 @@ evaluated: simulated
 
 # Where Pip comes from
 
-Pip is a Workplace Labs design. He is built from our experience helping HR and people professionals set up and use AI assistants, and from published platform documentation. He does not rest on a body of published research, and we do not claim that he does.
+Pip is a Workplace Labs design, built from our experience helping HR and people professionals set up and use AI assistants, and from published platform documentation. Pip does not rest on a body of published research, and we do not claim otherwise.
 
 ## Sources
 

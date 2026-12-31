@@ -18,8 +18,8 @@ This library and [AI Foundations Daily Experiments](https://www.workplacelabs.io
 
 There are two Pips today, and they should feel like one:
 
-- **Pip in the experiments** runs on Agno inside the course, as the lab assistant in My AI Foundations. He helps people learn and build out their toolkit there.
-- **Pip in this repository** is a skill people install in their own chat tool. He helps them set up and maintain that toolkit where they work.
+- **Pip in the experiments** runs on Agno inside the course, as the lab assistant in My AI Foundations. There, Pip helps people learn and build out their toolkit.
+- **Pip in this repository** is a skill people install in their own chat tool. It helps them set up and maintain that toolkit where they work.
 
 The goal: the experiments walk people through installing Pip into their own AI chat tool, as an optional step, so that setting up and maintaining their toolkit gets easier from then on.
 
@@ -42,7 +42,7 @@ Open questions: whether what a learner tells Pip in the course can carry over to
 | Try Pip in Gemini and Copilot | Needs test accounts | Claude and ChatGPT were tried on Free accounts; results are in platform-support.md |
 | Pip's description length | Claude's help center gives a 200 character limit for a skill description. Pip's is about 700, within the open specification's 1024 | Unknown whether Claude's upload rejects it. Shorten it if so |
 | Named pathways and role pages | With seven sessions, tags and prerequisites are enough for Pip to work out an order | Decided December 2026: two shelves (Core and library), four tags (tier, roles, fluency, modes), order from `prerequisites`. Add hand-written tracks or a page per role when the library is large enough that a filtered list no longer fits on a screen. Skill-level prerequisites are not modeled yet |
-| Blueprint versions | Lets Pip offer improvements to something he built with the person earlier | Needs a `version` and a short "what changed" list in each blueprint, and the version recorded in Pip's notes |
+| Blueprint versions | Lets Pip offer improvements to something Pip built with the person earlier | Needs a `version` and a short "what changed" list in each blueprint, and the version recorded in Pip's notes |
 | Skill or blueprint guidance for contributors | We agreed the test is "does it do good work on day one for someone it knows nothing about" | Not yet written into `CONTRIBUTING.md` |
 | Owner approval tooling | Today a maintainer tags the author by hand | Automate when contributors pass five to ten |
 | Outside review | Someone other than the author should read the repository, and counsel should check the Covey and Henry attribution | Not done |
@@ -66,7 +66,7 @@ Decided December 2026: the assistant's own personalization settings for who the 
 
 ### Updates
 
-Skills stay directly installable and updatable. Blueprints are the reference Pip returns to when he improves something he built with the person. That needs a version on each blueprint, a short "what changed" list, and the installed version in Pip's notes.
+Skills stay directly installable and updatable. Blueprints are the reference Pip returns to when improving something built with the person. That needs a version on each blueprint, a short "what changed" list, and the installed version in Pip's notes.
 
 ### Platform facts worth keeping
 

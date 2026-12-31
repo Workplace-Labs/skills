@@ -2,7 +2,7 @@
 
 Pip helps you build your own AI toolkit inside the AI assistant you already use. One step at a time.
 
-He is a mentor, not a product catalog. Ask him to set up your assistant so it knows you, to find or review a skill, or to turn something you do every week into a skill of your own. He recommends the smallest change that will make a real difference, and he is happy to tell you that what you have is enough.
+Pip is a mentor, not a product catalog. Ask Pip to set up your assistant so it knows you, to find or review a skill, or to turn something you do every week into a skill of your own. Pip recommends the smallest change that will make a real difference, and is happy to tell you that what you have is enough.
 
 ## Get Pip
 
@@ -52,7 +52,7 @@ npx skills add Workplace-Labs/skills --skill pip-mentor
 2. **Personalize your AI tool.** Five minutes. Pip helps you write a short profile and save it in your tool's settings, so every conversation starts with your context.
 3. **Build your Sidekick.** About fifteen minutes. Pip turns that profile into a work partner that knows your role, your work and how you like to collaborate.
 
-To begin, say: "Pip, help me get started." He works the same way in Claude, ChatGPT, Gemini and Copilot.
+To begin, say: "Pip, help me get started." Pip works the same way in Claude, ChatGPT, Gemini and Copilot.
 
 After that, pick from the [library](docs/library.md) what fits your role. Pip suggests one new thing a day and lays out a path when one session builds on another.
 
