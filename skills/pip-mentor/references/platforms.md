@@ -30,12 +30,11 @@ If you are running as an installed skill, skills work for this person. Never tel
 
 ## ChatGPT
 
-- **Skills:** a personal account, including Free, can add one: Plugins, Add, "Upload plugin archive", "Add plugin", then "Connect". Tested. The page may say skills are not available on the account; the plugin still works. A workplace admin may restrict it.
+- **Skills:** a personal account, including Free, can add one: Plugins, Add, "Upload plugin archive", "Add plugin", then "Connect". Tested. A workplace admin may restrict it.
 - **Which file:** the one at the catalog's `plugin_download_url`. The other ZIP is rejected here.
 - **Internet from a skill:** depends on workspace policy and a per-person setting. Test it.
-- **Where a Sidekick lives:** custom instructions for all chats (Settings, Personalization), or a Project's instructions. The person pastes the text. Custom instructions hold 1,500 characters (tested), so write the Sidekick to fit the first time. That box may already hold their profile; if so, write one text that keeps the profile's essentials and replaces it.
-- **Notes:** a Project file, or a note the person keeps. Never a path such as `~/my-ai/`: files you write there stay in a sandbox the person cannot reach later.
-- **Display:** a block you write can show as empty. If the person says it is blank, give it again as plain text.
+- **Where a Sidekick lives:** custom instructions for all chats (Settings, Personalization), or a Project's instructions. The person pastes the text. Custom instructions hold 1,500 characters (tested). If the box already holds their profile, the Sidekick replaces it.
+- **Notes:** a Project file, or a note the person keeps. Not a folder: files you write do not persist.
 
 ## Microsoft 365 Copilot
 

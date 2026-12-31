@@ -52,6 +52,5 @@ When my role, goals or preferences change, I will tell you. If something I say c
 - **Three ways of working** comes from the Workplace Labs "Three Ways to Work with AI" framework: for me, with me, help me prepare. Keep all three. The third is what stops a Sidekick from doing work the person needs to do themselves.
 - **Employer-controlled assistants:** keep "Who you work with" to professional facts. Leave out anything personal the person has not chosen to put there.
 - **Where direct invocation of Pip exists** (the Sidekick can load the `pip-mentor` skill in the same environment), say so in the toolkit section. Where it does not, keep the "suggest I ask for Pip" wording. Do not claim an ability the platform lacks.
-- **Length limits:** before drafting, check where it will live (`references/platforms.md`) and write it to fit the first time. ChatGPT's custom instructions hold 1,500 characters: shorten every line rather than drop a core section, and cut "A typical week" and the character line first. If the box already holds the person's profile, the Sidekick replaces it, so carry over the essentials.
-- **Before handing it over,** check the draft still has all three ways of working, and say its length when the platform has a limit.
+- **Length limits:** write it to fit where it will live the first time (see `references/platforms.md`). Shorten lines before dropping a core section.
 - **After the `unique-contribution` session**, a short "What I am working toward" section is added to these instructions. Do not add it here.

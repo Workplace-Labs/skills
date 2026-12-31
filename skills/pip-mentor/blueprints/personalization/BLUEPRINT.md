@@ -33,9 +33,9 @@ Suggest something else when:
 
 ## Look first
 
-Before asking anything, gather what is already known: existing custom instructions or profile text, memory, your toolkit notes, and what they have said in this conversation. When there is useful context, briefly reflect what matters and invite corrections as part of the first question. Build on confirmed facts. Facts the person gives you themselves, such as a summary pasted from a course, are confirmed: use them and do not ask for them again.
+Before asking anything, gather what is already known: existing custom instructions or profile text, memory, your toolkit notes, and what they have said in this conversation. When there is useful context, briefly reflect what matters and invite corrections as part of the first question. Build on confirmed facts. Facts the person gives you, such as a summary from a course, are confirmed.
 
-Ask what name they want used. Do not take it from the account: shared, test and work accounts often carry another name.
+Ask what name to use; the account name may not be theirs.
 
 Work out whether this tool is their own or provided by their employer. If the environment makes it obvious, say what you understand in passing. If not, ask. In an employer-provided tool, keep the profile to professional context.
 
